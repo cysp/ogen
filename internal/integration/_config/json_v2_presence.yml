@@ -1,0 +1,7 @@
+generator:
+  filters:
+    path_regex: "^/testIssue1461$"
+  features:
+    disable_all: true
+    enable:
+      - "schema/json_v2_hooks"

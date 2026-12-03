@@ -212,6 +212,10 @@ var (
 		`Applies initialism rules (ID, URL, HTTP, ...) to camelCase identifiers, ` +
 			`e.g. "userId" becomes "UserID". Opt-in, since it changes generated names.`,
 	}
+	SchemaJSONV2Hooks = Feature{
+		"schema/json_v2_hooks",
+		"Generate Go 1.27 JSON v2 streaming methods for supported fixed objects and named arrays of those objects",
+	}
 	SchemaOptionalPointers = Feature{
 		"schema/optional_pointers",
 		`Generates New<Type>FromPtr constructors and Ptr methods for optional and nullable ` +
@@ -249,4 +253,5 @@ var AllFeatures = []Feature{
 	FormatStdlibUUID,
 	NamingCamelInitialisms,
 	SchemaOptionalPointers,
+	SchemaJSONV2Hooks,
 }

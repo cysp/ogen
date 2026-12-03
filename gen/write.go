@@ -22,21 +22,24 @@ import (
 )
 
 type TemplateConfig struct {
-	Package           string
-	Operations        []*ir.Operation
-	DefaultOperations []*ir.Operation
-	OperationGroups   []*ir.OperationGroup
-	Webhooks          []*ir.Operation
-	MediaTypes        []*ir.MediaType
-	Types             map[string]*ir.Type
-	Interfaces        map[string]*ir.Type
-	Error             *ir.Response
-	ErrorType         *ir.Type
-	Servers           ir.Servers
-	Securities        map[string]*ir.Security
-	Router            Router
-	WebhookRouter     WebhookRouter
-	Imports           map[string]string
+	Package              string
+	Operations           []*ir.Operation
+	DefaultOperations    []*ir.Operation
+	OperationGroups      []*ir.OperationGroup
+	Webhooks             []*ir.Operation
+	MediaTypes           []*ir.MediaType
+	Types                map[string]*ir.Type
+	JSONV2Objects        map[string]*ir.Type
+	JSONV2Arrays         map[string]*ir.Type
+	JSONV2HasArrayFields bool
+	Interfaces           map[string]*ir.Type
+	Error                *ir.Response
+	ErrorType            *ir.Type
+	Servers              ir.Servers
+	Securities           map[string]*ir.Security
+	Router               Router
+	WebhookRouter        WebhookRouter
+	Imports              map[string]string
 
 	PathsClientEnabled        bool
 	PathsServerEnabled        bool
@@ -348,6 +351,9 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		// Unused for now.
 		skipTestRegex: nil,
 	}
+	if features.Has(SchemaJSONV2Hooks) {
+		cfg.selectJSONV2Types()
+	}
 	if cfg.Error != nil {
 		if len(cfg.Error.Contents) != 1 {
 			panic(unreachable("error type must have exactly one content type"))
@@ -402,6 +408,7 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		{"schemas", true},
 		{"uri", g.hasURIObjectParams()},
 		{"json", g.hasJSON()},
+		{"json_v2", len(cfg.JSONV2Objects) != 0},
 		{"interfaces", len(interfaces) > 0},
 		{"parameters", g.hasParams()},
 		{"handlers", genServer},
