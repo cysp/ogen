@@ -1,10 +1,9 @@
 {{- /*gotype: github.com/ogen-go/ogen/gen.TemplateConfig*/ -}}
 
 {{ define "json/body" }}
-{{- range $_, $t := $.Types }}
+{{- range $_, $t := json_models $.Types }}
 	{{- if $t.HasFeature "json" }}
 	{{- template "json/encoders" $t }}
-	{{- template "json/stdmarshaler" $t }}
 	{{- end }}
 {{- end }}
 {{ end }}

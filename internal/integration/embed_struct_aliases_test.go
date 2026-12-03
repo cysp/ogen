@@ -2,10 +2,10 @@ package integration
 
 import (
 	"context"
+	jsonv2 "encoding/json/v2"
 	"net/http/httptest"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_embed_struct_aliases"
@@ -44,12 +44,12 @@ func TestEmbedStructAliases(t *testing.T) {
 		a := require.New(t)
 
 		v := api.CreatePetOK{Pet: pet}
-		e := jx.GetEncoder()
-		v.Encode(e)
-		a.JSONEq(`{"name":"Rex","tag":"dog"}`, e.String())
+		data, err := jsonv2.Marshal(v)
+		require.NoError(t, err)
+		a.JSONEq(`{"name":"Rex","tag":"dog"}`, string(data))
 
 		var got api.CreatePetOK
-		a.NoError(got.Decode(jx.DecodeBytes(e.Bytes())))
+		a.NoError(jsonv2.Unmarshal(data, &got))
 		a.Equal(v, got)
 		a.Equal("Rex", got.GetName())
 	})

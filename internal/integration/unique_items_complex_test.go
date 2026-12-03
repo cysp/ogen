@@ -1,9 +1,9 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_unique_items_complex"
@@ -61,7 +61,7 @@ func TestUniqueItemsComplex(t *testing.T) {
 			decode := func(t *testing.T, input string) api.Payload {
 				t.Helper()
 				var p api.Payload
-				require.NoError(t, p.Decode(jx.DecodeStr(input)))
+				require.NoError(t, jsonv2.Unmarshal([]byte(input), &p))
 				return p
 			}
 

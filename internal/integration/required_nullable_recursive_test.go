@@ -1,9 +1,9 @@
 package integration_test
 
 import (
+	jsonv2 "encoding/json/v2"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_required_nullable_recursive"
@@ -16,8 +16,8 @@ import (
 // See https://github.com/ogen-go/ogen/issues/1791.
 func TestRequiredNullableRecursive(t *testing.T) {
 	type decoder interface {
-		Decode(d *jx.Decoder) error
-		MarshalJSON() ([]byte, error)
+		jsonv2.UnmarshalerFrom
+		jsonv2.MarshalerTo
 	}
 	tests := []struct {
 		name    string
@@ -42,14 +42,14 @@ func TestRequiredNullableRecursive(t *testing.T) {
 			a := require.New(t)
 
 			v := tt.newVal()
-			err := v.Decode(jx.DecodeStr(tt.input))
+			err := jsonv2.Unmarshal([]byte(tt.input), v)
 			if tt.wantErr {
 				a.Error(err)
 				return
 			}
 			a.NoError(err)
 
-			data, err := v.MarshalJSON()
+			data, err := jsonv2.Marshal(v)
 			a.NoError(err)
 			a.JSONEq(tt.input, string(data))
 		})

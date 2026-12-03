@@ -4,6 +4,8 @@ import (
 	"encoding"
 	"encoding/base64"
 	stdjson "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"net"
 	"net/netip"
 	"net/url"
@@ -12,11 +14,8 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/go-faster/jx"
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
-
-	"github.com/ogen-go/ogen/json"
 )
 
 func ToInt(s string) (int, error) {
@@ -231,7 +230,7 @@ func ToStringDecimal(s string) (decimal.Decimal, error) {
 
 type (
 	ogenUnmarshaler[T any] interface {
-		json.Unmarshaler
+		jsonv2.UnmarshalerFrom
 		*T
 	}
 	textUnmarshaler[T any] interface {
@@ -255,12 +254,17 @@ func toBytes(s string) []byte {
 
 func ToNative[T any, P ogenUnmarshaler[T]](s string) (T, error) {
 	var v T
-	err := P(&v).Decode(jx.DecodeBytes(toBytes(s)))
+	err := jsonv2.Unmarshal(toBytes(s), P(&v))
 	return v, err
 }
 
 func ToStringNative[T any, P ogenUnmarshaler[T]](s string) (T, error) {
-	return ToNative[T, P](strconv.Quote(s))
+	data, err := jsontext.AppendQuote(nil, s)
+	var v T
+	if err == nil {
+		err = jsonv2.Unmarshal(data, P(&v))
+	}
+	return v, err
 }
 
 func ToText[T any, P textUnmarshaler[T]](s string) (T, error) {

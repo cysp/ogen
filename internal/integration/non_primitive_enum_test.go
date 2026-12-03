@@ -1,9 +1,9 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_non_primitive_enum"
@@ -26,8 +26,7 @@ func TestNonPrimitiveEnum(t *testing.T) {
 			for _, tt := range tests {
 				t.Run(tt.name, func(t *testing.T) {
 					var obj api.ObjectEnum
-					d := jx.DecodeStr(tt.json)
-					err := obj.Decode(d)
+					err := jsonv2.Unmarshal([]byte(tt.json), &obj)
 					require.NoError(t, err)
 					require.Equal(t, tt.wantType, obj.Type)
 				})
@@ -41,10 +40,10 @@ func TestNonPrimitiveEnum(t *testing.T) {
 				Value: 1,
 			})
 
-			var enc jx.Encoder
-			obj.Encode(&enc)
-			require.Contains(t, enc.String(), `"type":"foo"`)
-			require.Contains(t, enc.String(), `"value":1`)
+			data, err := jsonv2.Marshal(obj)
+			require.NoError(t, err)
+			require.Contains(t, string(data), `"type":"foo"`)
+			require.Contains(t, string(data), `"value":1`)
 		})
 
 		t.Run("Getters", func(t *testing.T) {

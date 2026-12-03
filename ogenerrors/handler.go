@@ -2,10 +2,11 @@ package ogenerrors
 
 import (
 	"context"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/validate"
@@ -43,12 +44,8 @@ func DefaultErrorHandler(ctx context.Context, w http.ResponseWriter, r *http.Req
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(code)
 
-	e := jx.GetEncoder()
-	e.ObjStart()
-	e.FieldStart("error_message")
-	e.StrEscape(err.Error())
-	e.ObjEnd()
-
-	_, _ = w.Write(e.Bytes())
-	jx.PutEncoder(e)
+	// An arbitrary Go error may contain invalid UTF-8.
+	_ = jsonv2.MarshalWrite(w, struct {
+		Message string `json:"error_message"`
+	}{err.Error()}, jsontext.AllowInvalidUTF8(true))
 }

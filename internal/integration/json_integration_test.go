@@ -1,21 +1,21 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"net/netip"
 	"net/url"
 	"strconv"
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 
 	"github.com/ogen-go/ogen/conv"
 	api "github.com/ogen-go/ogen/internal/integration/sample_api"
 	"github.com/ogen-go/ogen/internal/integration/techempower"
 	singleEndpoint "github.com/ogen-go/ogen/internal/integration/test_single_endpoint"
-	"github.com/ogen-go/ogen/json"
 )
 
 // Ensure that convenient errors triggered on single endpoint.
@@ -80,7 +80,7 @@ func TestExampleJSON(t *testing.T) {
 
 	for _, tc := range []struct {
 		Name     string
-		Value    json.Marshaler
+		Value    jsonv2.MarshalerTo
 		Expected string
 	}{
 		{
@@ -123,7 +123,8 @@ func TestExampleJSON(t *testing.T) {
 	} {
 		// Make range value copy to prevent data races.
 		t.Run(tc.Name, func(t *testing.T) {
-			encode := json.Encode(tc.Value)
+			encode, err := jsonv2.Marshal(tc.Value)
+			require.NoError(t, err)
 			t.Logf("%s", encode)
 			require.True(t, jx.Valid(encode), "invalid json")
 			if tc.Expected != "" {
@@ -138,12 +139,9 @@ func TestTechEmpowerJSON(t *testing.T) {
 		ID:           10,
 		RandomNumber: 2134,
 	}
-	e := &jx.Encoder{}
-	hw.Encode(e)
+	data, err := jsonv2.Marshal(hw)
+	require.NoError(t, err)
 	var parsed techempower.WorldObject
-	d := jx.GetDecoder()
-	d.ResetBytes(e.Bytes())
-	t.Log(e)
-	require.NoError(t, parsed.Decode(d))
+	require.NoError(t, jsonv2.Unmarshal(data, &parsed))
 	require.Equal(t, hw, parsed)
 }

@@ -68,8 +68,11 @@ func (e ExternalEncoding) Has(kind ExternalEncoding) bool {
 	return e&kind != 0
 }
 
+// Native reports whether the type implements a streaming JSON method.
+func (e ExternalEncoding) Native() bool { return e.Has(ExternalNative) }
+
 const (
-	// ExternalNative indicates that the type implements ogen's json.Marshaler or json.Unmarshaler.
+	// ExternalNative indicates that the type implements json/v2.MarshalerTo or json/v2.UnmarshalerFrom.
 	ExternalNative ExternalEncoding = 1 << iota
 	// ExternalJSON indicates that the type implements stdlib json.Marshaler or json.Unmarshaler.
 	ExternalJSON
@@ -144,17 +147,17 @@ func parseTypePath(input string) (pkgPath, typeName string, isPointer bool, _ er
 }
 
 var encoders = map[[2]string]ExternalEncoding{
-	{"github.com/ogen-go/ogen/json", "Marshaler"}: ExternalNative,
-	{"encoding/json", "Marshaler"}:                ExternalJSON,
-	{"encoding", "TextMarshaler"}:                 ExternalText,
-	{"encoding", "BinaryMarshaler"}:               ExternalBinary,
+	{"encoding/json/v2", "MarshalerTo"}: ExternalNative,
+	{"encoding/json", "Marshaler"}:      ExternalJSON,
+	{"encoding", "TextMarshaler"}:       ExternalText,
+	{"encoding", "BinaryMarshaler"}:     ExternalBinary,
 }
 
 var decoders = map[[2]string]ExternalEncoding{
-	{"github.com/ogen-go/ogen/json", "Unmarshaler"}: ExternalNative,
-	{"encoding/json", "Unmarshaler"}:                ExternalJSON,
-	{"encoding", "TextUnmarshaler"}:                 ExternalText,
-	{"encoding", "BinaryUnmarshaler"}:               ExternalBinary,
+	{"encoding/json/v2", "UnmarshalerFrom"}: ExternalNative,
+	{"encoding/json", "Unmarshaler"}:        ExternalJSON,
+	{"encoding", "TextUnmarshaler"}:         ExternalText,
+	{"encoding", "BinaryUnmarshaler"}:       ExternalBinary,
 }
 
 func loadExternal(pkgPath, typeName string) (pkgName string, encode, decode ExternalEncoding, _ error) {

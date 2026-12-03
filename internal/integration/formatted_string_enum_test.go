@@ -2,10 +2,10 @@ package integration
 
 import (
 	"context"
+	jsonv2 "encoding/json/v2"
 	"net/http/httptest"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_formatted_string_enum"
@@ -51,6 +51,6 @@ func TestFormattedStringEnum(t *testing.T) {
 
 	// Values outside of the enum are rejected, even if they match the format.
 	var e api.Enums
-	a.NoError(e.Decode(jx.DecodeStr(`{"uuid":"00000000-0000-0000-0000-000000000000"}`)))
+	a.NoError(jsonv2.Unmarshal([]byte(`{"uuid":"00000000-0000-0000-0000-000000000000"}`), &e))
 	a.Error(e.Validate())
 }

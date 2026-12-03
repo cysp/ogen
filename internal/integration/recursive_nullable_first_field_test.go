@@ -1,9 +1,9 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_recursive_nullable_first_field"
@@ -28,12 +28,12 @@ func TestRecursiveNullableFirstField(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			var got api.Holder
-			require.NoError(t, got.Decode(jx.DecodeStr(tt.input)))
+			require.NoError(t, jsonv2.Unmarshal([]byte(tt.input), &got))
 			require.Equal(t, tt.value, got)
 
-			var e jx.Encoder
-			got.Encode(&e)
-			require.JSONEq(t, tt.input, e.String())
+			data, err := jsonv2.Marshal(got)
+			require.NoError(t, err)
+			require.JSONEq(t, tt.input, string(data))
 		})
 	}
 }

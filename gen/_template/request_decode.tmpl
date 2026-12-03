@@ -80,12 +80,10 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) decode{{ $op.Name }}Req
 		}
 
 		{{- if $media.JSONStreaming }}
-		d := jx.Decode(r.Body, -1)
+		d := jsontext.NewDecoder(r.Body)
         {{- else }}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -102,16 +100,12 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) decode{{ $op.Name }}Req
 		}
 
         rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 		{{- end }}
 
 		var request {{ $t.Go }}
 		if err := func() error {
-			{{- template "json/dec" elem $t "request" }}
-			if err := d.Skip(); err != io.EOF {
-				return errors.New("unexpected trailing data")
-			}
-			return nil
+			{{- template "transport/decode_document" elem $t "request" }}
 		}(); err != nil {
         	{{- if not $media.JSONStreaming }}
 			err = &ogenerrors.DecodeBodyError{
@@ -258,17 +252,7 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) decode{{ $op.Name }}Req
 			if err := q.HasParam(cfg); err == nil {
 				if err := q.DecodeParam(cfg, func(d uri.Decoder) error {
 					{{- if $p.Spec.Content }}
-						val, err := d.DecodeValue()
-						if err != nil {
-							return err
-						}
-						if err := func(d *jx.Decoder) error {
-							{{- template "json/dec" $el }}
-							return nil
-						}(jx.DecodeStr(val)); err != nil {
-							return err
-						}
-						return nil
+						{{- template "transport/decode_parameter" $el }}
 					{{- else }}
 						{{- template "uri/decode" $el }}
 					{{- end }}

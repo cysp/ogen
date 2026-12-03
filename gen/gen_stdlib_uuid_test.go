@@ -18,8 +18,8 @@ func TestFeatureSetEnableForGoVersion(t *testing.T) {
 		wantError bool
 	}{
 		{name: "Empty", version: "", want: false},
-		{name: "Old", version: "1.26", want: false},
-		{name: "OldPatch", version: "1.26.3", want: false},
+		{name: "Old", version: "1.26", wantError: true},
+		{name: "OldPatch", version: "1.26.3", wantError: true},
 		{name: "Min", version: "1.27", want: true},
 		{name: "MinPatch", version: "1.27.1", want: true},
 		{name: "Prefixed", version: "go1.27", want: true},
@@ -95,7 +95,6 @@ func TestStdlibUUID(t *testing.T) {
 	t.Run("Google", func(t *testing.T) {
 		for _, opts := range []GenerateOptions{
 			{},
-			{GoVersion: "1.26"},
 			{GoVersion: "1.27", Features: &FeatureOptions{Disable: FeatureSet{FormatStdlibUUID.Name: {}}}},
 		} {
 			src := generate(t, opts)
@@ -112,8 +111,8 @@ func TestStdlibUUID(t *testing.T) {
 			require.NotContains(t, src, `"github.com/google/uuid"`)
 			for _, s := range []string{
 				`"uuid"`,
-				"json.EncodeUUIDOf(",
-				"json.DecodeUUIDOf[uuid.UUID](",
+				"jsoncodec.EncodeUUIDOf(",
+				"jsoncodec.DecodeUUIDOf[uuid.UUID](",
 				"conv.UUIDOfToString(",
 				"conv.ToUUIDOf[uuid.UUID](",
 			} {

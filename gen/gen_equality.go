@@ -317,7 +317,7 @@ func (e *equalityGen) writeEqual(b *strings.Builder, t *ir.Type, av, bv string) 
 
 	switch t.Kind {
 	case ir.KindPrimitive, ir.KindAny:
-		// []byte, net.HardwareAddr, jx.Raw.
+		// []byte, net.HardwareAddr, jsontext.Value.
 		fmt.Fprintf(b, "if !bytes.Equal(%s, %s) {\nreturn false\n}\n", av, bv)
 	case ir.KindGeneric:
 		v := t.GenericVariant

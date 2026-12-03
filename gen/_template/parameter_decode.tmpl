@@ -174,17 +174,7 @@ func decode{{ $.Name }}Params(args [{{ $.PathParamsCount }}]string, argsEscaped 
 {{- /*gotype: github.com/ogen-go/ogen/gen/ir.Parameter*/ -}}
 {{- $el := elem $param.Type (printf "params.%s" $param.Name) }}
 {{- if $param.Spec.Content }}
-	val, err := d.DecodeValue()
-	if err != nil {
-		return err
-	}
-	if err := func(d *jx.Decoder) error {
-    	{{- template "json/dec" $el }}
-		return nil
-	}(jx.DecodeStr(val)); err != nil {
-		return err
-	}
-	return nil
+	{{- template "transport/decode_parameter" $el }}
 {{- else }}
     {{- template "uri/decode" $el }}
 {{- end }}

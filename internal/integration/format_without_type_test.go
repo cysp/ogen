@@ -1,9 +1,9 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_format_without_type"
@@ -14,12 +14,12 @@ func TestFormatWithoutType(t *testing.T) {
 	const input = `{"date":"29/11/2026","time":10,"uuid":null}`
 
 	var v api.TimestampOK
-	require.NoError(t, v.Decode(jx.DecodeStr(input)))
+	require.NoError(t, jsonv2.Unmarshal([]byte(input), &v))
 	require.JSONEq(t, `"29/11/2026"`, string(v.Date))
 	require.JSONEq(t, `10`, string(v.Time))
 	require.JSONEq(t, `null`, string(v.UUID))
 
-	e := jx.Encoder{}
-	v.Encode(&e)
-	require.JSONEq(t, input, e.String())
+	data, err := jsonv2.Marshal(v)
+	require.NoError(t, err)
+	require.JSONEq(t, input, string(data))
 }

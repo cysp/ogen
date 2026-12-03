@@ -1,14 +1,15 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"net/netip"
 	"net/url"
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/sample_api"
@@ -145,7 +146,7 @@ func TestDefault(t *testing.T) {
 		// Make range value copy to prevent data races.
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 			r := api.DefaultTest{}
-			if err := r.Decode(jx.DecodeStr(tc.Input)); tc.Error {
+			if err := jsonv2.Unmarshal([]byte(tc.Input), &r); tc.Error {
 				require.Error(t, err)
 			} else {
 				require.Equal(t, value(tc.Expected), r)

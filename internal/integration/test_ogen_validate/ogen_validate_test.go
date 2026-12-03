@@ -1,13 +1,13 @@
 package api
 
 import (
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	"github.com/ogen-go/ogen/validate"
@@ -122,7 +122,7 @@ func TestOgenValidation(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var user User
-			err := user.Decode(jx.DecodeStr(tt.input))
+			err := jsonv2.Unmarshal([]byte(tt.input), &user)
 			require.NoError(t, err, "decode should not fail")
 
 			err = user.Validate()

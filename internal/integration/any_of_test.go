@@ -1,10 +1,10 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_anyof"
@@ -30,7 +30,7 @@ func TestValidateSum(t *testing.T) {
 	} {
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 			m := api.JaegerAnyOf{}
-			require.NoError(t, m.Decode(jx.DecodeStr(tc.Input)))
+			require.NoError(t, jsonv2.Unmarshal([]byte(tc.Input), &m))
 
 			checker := require.NoError
 			if tc.Error {
@@ -60,7 +60,7 @@ func TestAnyOf(t *testing.T) {
 					checker = require.Error
 				}
 				r := api.JaegerAnyOfSizeLimit{}
-				checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+				checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				require.Equal(t, tc.Expected, r.Type)
 			})
 		}
@@ -82,7 +82,7 @@ func TestAnyOf(t *testing.T) {
 					checker = require.Error
 				}
 				r := api.OneUUIDSubscriptionID{}
-				checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+				checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				require.Equal(t, tc.Expected, r.Type)
 			})
 		}
@@ -115,7 +115,7 @@ func TestAnyOf(t *testing.T) {
 					checker = require.Error
 				}
 				r := api.AnyOfIntegerNumberString{}
-				checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+				checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				require.Equal(t, tc.Expected, r)
 			})
 		}

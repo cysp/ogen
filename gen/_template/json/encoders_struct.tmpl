@@ -4,74 +4,48 @@
 	{{- $additional := $.AdditionalProps }}
 	{{- $pattern := $.PatternProps }}
 	{{- $sum := $.SumProps }}
+	{{- $track := or (gt (len $sum) 0) (gt (len $pattern) 1) }}
+	{{- if $track }}
+	seen := map[string]struct{}{}
+	{{- end }}
 
 	{{- range $i, $f := $fields }}
 		{
 		{{- $const := $f.Const }}
 		{{- if $const.Set }}
-		{{- /* Field has const value, encode it directly */}}
-		e.FieldStart({{ $f.Tag.EscapedJSON }})
-		{{- $t := $f.Type }}
-		{{- $constVal := print_go $const.Value }}
-		{{- /* For generic types, get JSON encoding from underlying type */}}
-		{{- if $t.IsGeneric }}
-		{{- $g := $t.GenericOf }}
-		{{- if $g.IsNull }}
-		e.Null()
-		{{- else }}
-		{{- $j := $g.JSON }}
-		{{- if $j.TimeFormat }}
-		json.EncodeTimeFormat(e, {{ $constVal }}, {{ $j.TimeFormat }})
-		{{- else if and $j.Encoder (not $j.Fn) (eq $j.Type "String") }}
-		{{- /* Const is a JSON string; EncodeURI/UUID/Date expect typed Go values. */}}
-		e.Str({{ $constVal }})
-		{{- else if $j.Encoder }}
-		json.Encode{{ $j.Encoder }}(e, {{ $constVal }})
-		{{- else if $j.Fn }}
-		e.{{ $j.Fn }}({{ $constVal }})
-		{{- else }}
-		{{ errorf "unsupported const encoding for generic type: %s (underlying: %s)" $t $g }}
+		{{- if $track }}
+		seen[{{ $f.Tag.EscapedJSON }}] = struct{}{}
 		{{- end }}
-		{{- end }}
+		if err := e.WriteToken(jsontext.String({{ $f.Tag.EscapedJSON }})); err != nil { return err }
+		if err := e.WriteValue(jsontext.Value({{ quote (default_json $const.Value) }})); err != nil { return err }
 		{{- else }}
-		{{- if $t.IsNull }}
-		e.Null()
-		{{- else }}
-		{{- $j := $t.JSON }}
-		{{- if $j.TimeFormat }}
-		json.EncodeTimeFormat(e, {{ $constVal }}, {{ $j.TimeFormat }})
-		{{- else if and $j.Encoder (not $j.Fn) (eq $j.Type "String") }}
-		{{- /* Const is a JSON string; EncodeURI/UUID/Date expect typed Go values. */}}
-		e.Str({{ $constVal }})
-		{{- else if $j.Encoder }}
-		json.Encode{{ $j.Encoder }}(e, {{ $constVal }})
-		{{- else if $j.Fn }}
-		e.{{ $j.Fn }}({{ $constVal }})
-		{{- else }}
-		{{ errorf "unsupported const encoding for type: %s" $t }}
-		{{- end }}
-		{{- end }}
-		{{- end }}
-		{{- else }}
-		{{- $elem := field_elem $f }}
+		{{- $elem := field_elem $f $track }}
 		{{- template "json/enc" $elem }}
 		{{- end }}
 		}
 	{{- end }}
 	{{- if $additional }}
-	for k, elem := range s.{{ $additional.Name }} {
-		e.FieldStart(k)
+	for k, elem := range jsoncodec.Members(e, s.{{ $additional.Name }}) {
+		{{- if $track }}
+		if _, ok := seen[k]; ok { continue }
+		seen[k] = struct{}{}
+		{{- end }}
+		if err := e.WriteToken(jsontext.String(k)); err != nil { return err }
     	{{ template "json/enc" map_elem $additional.Type.Item }}
 	}
 	{{- end }}
 	{{- range $p := $pattern }}
-	for k, elem := range s.{{ $p.Name }} {
-		e.FieldStart(k)
+	for k, elem := range jsoncodec.Members(e, s.{{ $p.Name }}) {
+		{{- if $track }}
+		if _, ok := seen[k]; ok { continue }
+		seen[k] = struct{}{}
+		{{- end }}
+		if err := e.WriteToken(jsontext.String(k)); err != nil { return err }
     	{{ template "json/enc" map_elem $p.Type.Item }}
 	}
 	{{- end }}
 	{{- range $s := $sum }}
-	s.{{ $s.Name }}.encodeFields(e)
+	if err := jsoncodec.WriteInline(e, &s.{{ $s.Name }}, seen); err != nil { return err }
 	{{- end }}
 {{- end }}
 
@@ -82,37 +56,38 @@
 {{- $pattern := $.JSON.PatternProps }}
 {{- $sum := $.JSON.SumProps }}
 {{- $va := $.Validators }}
-// Encode implements json.Marshaler.
-func (s {{ $.ReadOnlyReceiver }}) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s {{ $.ReadOnlyReceiver }}) MarshalJSONTo(e *jsontext.Encoder) error {
 	{{- if $.Tuple }}
-	e.ArrStart()
-	s.encodeTuple(e)
-	e.ArrEnd()
+	if err := e.WriteToken(jsontext.BeginArray); err != nil { return err }
+	if err := s.encodeTuple(e); err != nil { return err }
+	return e.WriteToken(jsontext.EndArray)
 	{{- else }}
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+	if err := e.WriteToken(jsontext.BeginObject); err != nil { return err }
+	if err := s.encodeFields(e); err != nil { return err }
+	return e.WriteToken(jsontext.EndObject)
 	{{- end }}
 }
 
 {{- if $.Tuple }}
 // encodeTuple encodes fields.
-func (s {{ $.ReadOnlyReceiver }}) encodeTuple(e *jx.Encoder) {
+func (s {{ $.ReadOnlyReceiver }}) encodeTuple(e *jsontext.Encoder) error {
 	{{- range $f := $.Fields }}
 	{
 		elem := s.{{ $f.Name }}
 		{{- template "json/enc" array_elem $f.Type }}
 	}
 	{{- end }}
+	return nil
 }
 
-// Decode decodes {{ $.Name }} from json.
-func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *{{ $.Name }}) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New({{ printf "invalid: unable to decode %s to nil" $.Name | quote }})
 	}
 	n := 0
-	if err := d.Arr(func(d *jx.Decoder) error {
+	if err := jsoncodec.Array(d, func() error {
 		switch n {
 		{{- range $i, $f := $.Fields }}
 		case {{ $i }}:
@@ -133,8 +108,9 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 }
 {{- else }}
 // encodeFields encodes fields.
-func (s {{ $.ReadOnlyReceiver }}) encodeFields(e *jx.Encoder) {
+func (s {{ $.ReadOnlyReceiver }}) encodeFields(e *jsontext.Encoder) error {
 	{{- template "json/encode_struct_fields" $.JSON }}
+	return nil
 }
 
 var jsonFieldsNameOf{{ $.Name }} = [{{ len $fields }}]string{
@@ -143,18 +119,30 @@ var jsonFieldsNameOf{{ $.Name }} = [{{ len $fields }}]string{
 	{{- end }}
 }
 
-// Decode decodes {{ $.Name }} from json.
-func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *{{ $.Name }}) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	{{- if $.Projects }}
+	return s.unmarshalObject(d, nil)
+}
+
+func (s *{{ $.Name }}) unmarshalObject(d *jsontext.Decoder, names jsoncodec.Names) (err error) {
+	{{- end }}
 	if s == nil {
 		return errors.New({{ printf "invalid: unable to decode %s to nil" $.Name | quote }})
 	}
 
+	{{- if $sum }}
+	// Each inlined union and the containing object consume the same value.
+	raw, err := d.ReadValue()
+	if err != nil { return err }
+	defer jsoncodec.Rebase(d.StackPointer(), d.InputOffset()-int64(len(raw)), &err)
+	names, check := jsoncodec.ProjectNames(d, names)
 	{{- range $s := $sum }}
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return s.{{ $s.Name }}.Decode(d)
-	}); err != nil {
-		return errors.Wrap(err, {{ printf "decode field %s" $s.Name | quote }})
-	}
+	if names != nil {
+		if err := s.{{ $s.Name }}.unmarshalObject(jsoncodec.Replay(raw, d), names); err != nil { return err }
+	} else if err := jsonv2.Unmarshal(raw, &s.{{ $s.Name }}, d.Options()); err != nil { return err }
+	{{- end }}
+	d = jsoncodec.Replay(raw, d)
 	{{- end }}
 
 	{{- $requiredMask := $fields.RequiredMask }}
@@ -178,76 +166,104 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 	s.{{ $p.Name }} = map[string]{{ $item.Go }}{}
 	{{- end }}
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+	if err := jsoncodec.Object(d, func(k string) error {
 		{{- if $va.Object.Set }}
 		propertiesCount++
 		{{- end }}
-		switch string(k) {
+		switch k {
 	{{- range $i, $f := $fields }}
 		case {{ quote $f.Tag.JSON }}:
+			{{- if $.Projects }}
+			names.Add(k)
+			{{- end }}
 			{{- if $f.Spec.Required }}
 			requiredBitSet[{{ div $i 8 }}] |= 1 << {{ mod $i 8 }}
-			{{ end -}}
+			{{ end }}
 
 			if err := func() error {
 				{{- template "json/dec" field_elem $f }}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, {{ printf "decode field %q" $f.Tag.JSON | quote }})
+				return err
 			}
 	{{- end }}
 	{{- range $k, $_ := $.AllowedProps }}
 		case {{ quote $k }}:
-			return d.Skip()
+			{{- if $.Projects }}
+			names.Add(k)
+			{{- end }}
+			return d.SkipValue()
 	{{- end }}
 		default:
 			{{- if $pattern }}
+			raw, err := d.ReadValue()
+			if err != nil { return err }
 			var handled bool
 			{{- range $p := $pattern }}
 			{{- $item := $p.Type.Item }}
-			switch match, err := regexMap[{{ quote $p.Type.MapPattern }}].Match(k); {
+			switch match, err := regexMap[{{ quote $p.Type.MapPattern }}].MatchString(k); {
 			case err != nil:
 				return errors.Wrap(err, "execute regex")
 			case match:
 				handled = true
+				{{- if $.Projects }}
+				names.Add(k)
+				{{- end }}
+				d := jsoncodec.Replay(raw, d)
 				var elem {{ $item.Go }}
 				if err := func() error {
 					{{- template "json/dec" map_elem $item }}
 					return nil
 				}(); err != nil {
-					return errors.Wrapf(err, "decode field %q", k)
+					return err
 				}
-				s.{{ $p.Name }}[string(k)] = elem
+				s.{{ $p.Name }}[k] = elem
 			}
 			{{- end }}
-			if handled {
-				return nil
-			}
+			if handled { return nil }
+			{{- if $additional }}
+			d := jsoncodec.Replay(raw, d)
+			{{- end }}
 			{{- end }}
 
 			{{- if $additional }}
 			{{- $item := $additional.Type.Item }}
+			{{- if $.Projects }}
+			names.Add(k)
+			{{- end }}
 			var elem {{ $item.Go }}
 			if err := func() error {
 				{{- template "json/dec" map_elem $item }}
 				return nil
 			}(); err != nil {
-				return errors.Wrapf(err, "decode field %q", k)
+				return err
 			}
-			s.{{ $additional.Name }}[string(k)] = elem
+			s.{{ $additional.Name }}[k] = elem
             {{- else if $.DenyAdditionalProps }}
 			return errors.Errorf("unexpected field %q", k)
 			{{- else }}
-			return d.Skip()
+			{{- if $.Projects }}
+			if names == nil && jsoncodec.RejectUnknown(d) { return jsoncodec.Unknown(d) }
+			{{- else }}
+			if jsoncodec.RejectUnknown(d) { return jsoncodec.Unknown(d) }
+			{{- end }}
+			{{- if $pattern }}
+			return nil // The unmatched value was consumed during pattern matching.
+			{{- else }}
+			return d.SkipValue()
+			{{- end }}
 			{{- end }}
 		}
 		{{- if or (ne (len $fields) 0) $additional }}
 		return nil
 		{{- end }}
 	}); err != nil {
-		return errors.Wrap(err, {{ printf "decode %s" $.Name | quote }})
+		return err
 	}
 
+	{{- if $sum }}
+	if check { if err := names.Check(raw, d); err != nil { return err } }
+	{{- end }}
 	{{- if $va.Object.Set }}
 	{{- $v := $va.Object }}
 	// Validate properties count.

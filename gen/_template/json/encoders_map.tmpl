@@ -1,23 +1,30 @@
 {{- /*gotype: github.com/ogen-go/ogen/gen/ir.Type*/ -}}
 {{- define "json/encoders_map" }}
 {{- $va := $.Validators }}
-// Encode implements json.Marshaler.
-func (s {{ $.ReadOnlyReceiver }}) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s {{ $.ReadOnlyReceiver }}) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil { return err }
+	if err := s.encodeFields(e); err != nil { return err }
+	return e.WriteToken(jsontext.EndObject)
 }
 
-// encodeFields implements json.Marshaler.
-func (s {{ $.ReadOnlyReceiver }}) encodeFields(e *jx.Encoder) {
-	for k, elem := range s {
-		e.FieldStart(k)
+// encodeFields writes the members of the object.
+func (s {{ $.ReadOnlyReceiver }}) encodeFields(e *jsontext.Encoder) error {
+	for k, elem := range jsoncodec.Members(e, s) {
+		if err := e.WriteToken(jsontext.String(k)); err != nil { return err }
 		{{ template "json/enc" map_elem $.Item }}
 	}
+	return nil
 }
 
-// Decode decodes {{ $.Name }} from json.
-func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *{{ $.Name }}) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	{{- if $.Projects }}
+	return s.unmarshalObject(d, nil)
+}
+
+func (s *{{ $.Name }}) unmarshalObject(d *jsontext.Decoder, names jsoncodec.Names) error {
+	{{- end }}
 	if s == nil {
 		return errors.New({{ printf "invalid: unable to decode %s to nil" $.Name | quote }})
 	}
@@ -30,40 +37,44 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 	{{- if $.MapPattern }}
 	pattern := regexMap[{{ quote $.MapPattern.String }}]
 	{{- end }}
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+	if err := jsoncodec.Object(d, func(k string) error {
 		{{- if $va.Object.Set }}
 		propertiesCount++
 		{{- end }}
 		{{- if $.MapPattern }}
-		switch match, err := pattern.Match(k); {
+		switch match, err := pattern.MatchString(k); {
 		case err != nil:
 			return errors.Wrap(err, "execute regex")
 		case !match:
 			{{- if $.DenyAdditionalProps }}
-			switch string(k) {
+			switch k {
 			{{- range $k, $_ := $.AllowedProps }}
 			case {{ quote $k }}:
-				return d.Skip()
+				return d.SkipValue()
 			{{- end }}
 			default:
 				return errors.Errorf("unexpected field %q", k)
 			}
 			{{- else }}
-			return d.Skip()
+			if {{ if $.Projects }}names == nil && {{ end }}jsoncodec.RejectUnknown(d) { return jsoncodec.Unknown(d) }
+			return d.SkipValue()
 			{{- end }}
 		}
+		{{- end }}
+		{{- if $.Projects }}
+		names.Add(k)
 		{{- end }}
 		var elem {{ $.Item.Go }}
 		if err := func() error {
 			{{- template "json/dec" map_elem $.Item }}
 			return nil
 		}(); err != nil {
-			return errors.Wrapf(err, "decode field %q", k)
+			return err
 		}
-		m[string(k)] = elem
+		m[k] = elem
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, {{ printf "decode %s" $.Name | quote }})
+		return err
 	}
 
 	{{- if $va.Object.Set }}

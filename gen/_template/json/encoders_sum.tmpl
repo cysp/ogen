@@ -1,46 +1,49 @@
 {{- /*gotype: github.com/ogen-go/ogen/gen/ir.Type*/ -}}
 {{- define "json/encoders_sum" }}{{ $d := $.JSON.Sum -}}
-// Encode encodes {{ $.Name }} as json.
-func (s {{ $.ReadOnlyReceiver }}) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s {{ $.ReadOnlyReceiver }}) MarshalJSONTo(e *jsontext.Encoder) error {
 	{{- if $d.Discriminator -}}
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+	if err := e.WriteToken(jsontext.BeginObject); err != nil { return err }
+	if err := s.encodeFields(e); err != nil { return err }
+	return e.WriteToken(jsontext.EndObject)
 	{{- else }}
 	switch s.Type {
 	{{- range $s := $.SumOf }}
 	case {{ $s.Name }}{{ $.Name }}:
 		{{- template "json/enc" elem $s (printf "s.%s" $s.Name) -}}
 	{{- end }}
+	default:
+		return errors.Errorf("unknown sum variant %q", s.Type)
 	}
+	return nil
     {{- end }}
 }
 
 {{ if or $d.Discriminator $d.Fields -}}
-func (s {{ $.ReadOnlyReceiver }}) encodeFields(e *jx.Encoder) {
+func (s {{ $.ReadOnlyReceiver }}) encodeFields(e *jsontext.Encoder) error {
 	{{- if $d.Discriminator -}}
 		switch s.Type {
 		{{- range $s := $.SumOf }}
-			{{- $entries := $.SumSpec.PickMappingEntriesFor $ $s }}
+			{{- $entries := $.SumSpec.PickMappingEntriesFor $.Type $s }}
 			case {{ $entries.JoinConstNames }}:
 				{{- if eq (len $entries) 1}}
 					{{- range $e := $entries }}
-						e.FieldStart({{ quote $.SumSpec.Discriminator }})
+						if err := e.WriteToken(jsontext.String({{ quote $.SumSpec.Discriminator }})); err != nil { return err }
 						{{- if $e.DiscriminatorType.IsInteger }}
-							e.Int({{ $e.Key }})
+							if err := e.WriteToken(jsontext.Int({{ $e.Key }})); err != nil { return err }
 						{{- else }}
-							e.Str({{ quote $e.Key }})
+							if err := e.WriteToken(jsontext.String({{ quote $e.Key }})); err != nil { return err }
 						{{- end }}
 					{{- end }}
 				{{- else }}
 				switch s.Type {
 				{{- range $e := $entries }}
 				case {{ $e.Name }}:
-					e.FieldStart({{ quote $.SumSpec.Discriminator }})
+					if err := e.WriteToken(jsontext.String({{ quote $.SumSpec.Discriminator }})); err != nil { return err }
 					{{- if $e.DiscriminatorType.IsInteger }}
-						e.Int({{ $e.Key }})
+						if err := e.WriteToken(jsontext.Int({{ $e.Key }})); err != nil { return err }
 					{{- else }}
-						e.Str({{ quote $e.Key }})
+						if err := e.WriteToken(jsontext.String({{ quote $e.Key }})); err != nil { return err }
 					{{- end }}
 				{{- end }}
 				}
@@ -55,36 +58,47 @@ func (s {{ $.ReadOnlyReceiver }}) encodeFields(e *jx.Encoder) {
 				}
 			{{- end }}
 		{{- end }}
+		default:
+			return errors.Errorf("unknown sum variant %q", s.Type)
 		}
 	{{- else if $d.Fields }}
 		switch s.Type {
 		{{- range $s := $.SumOf }}
 		case {{ $s.Name }}{{ $.Name }}:
-			s.{{ $s.Name }}.encodeFields(e)
+			if err := s.{{ $s.Name }}.encodeFields(e); err != nil { return err }
 		{{- end }}
+		default:
+			return errors.Errorf("unknown sum variant %q", s.Type)
 		}
 	{{- else }}
 		{{ errorf "unexpected sum type %s" $d }}
 	{{- end }}
+	return nil
 }
 {{- end }}
 
-// Decode decodes {{ $.Name }} from json.
-func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *{{ $.Name }}) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	{{- if $.Projects }}
+	return s.unmarshalObject(d, nil)
+}
+
+func (s *{{ $.Name }}) unmarshalObject(d *jsontext.Decoder, names jsoncodec.Names) (err error) {
+	{{- end }}
 	if s == nil {
 		return errors.New({{ printf "invalid: unable to decode %s to nil" $.Name | quote }})
 	}
 	// Sum type {{ $d }}.
 	{{- if or ($d.Primitive) ($d.TypeDiscriminator) }}
-	switch t := d.Next(); t {
+	switch t := jsoncodec.DiscriminatorKind(d); t {
 	{{- range $cse := $.TypeDiscriminator }}
-	case {{ $cse.JXTypes }}:
+	case {{ $cse.JSONKinds }}:
 		{{- with $intType := $cse.IntType }}
-		num, err := d.Num()
+		num, err := d.ReadValue()
 		if err != nil {
 			return errors.Wrap(err, "parse number")
 		}
-		if d := jx.DecodeBytes(num); num.IsInt() {
+		if d := jsoncodec.Replay(num, d); !bytes.ContainsAny(num, ".eE") {
 			{{- $s := $intType }}
 			{{- template "json/dec" elem $s (printf "s.%s" $s.Name) }}
 			s.Type = {{ $s.Name }}{{ $.Name }}
@@ -103,30 +117,44 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 		return errors.Errorf("unexpected json type %q", t)
 	}
 	{{- else if or ($d.Fields) ($d.Discriminator) }}
-	if typ := d.Next(); typ != jx.Object {
+	if typ := jsoncodec.DiscriminatorKind(d); typ != jsontext.KindBeginObject {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
 	var found bool
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-    		{{- if $d.Discriminator -}}
+	raw, err := d.ReadValue()
+	if err != nil { return err }
+	{{- if $.Projects }}
+	defer jsoncodec.Rebase(d.StackPointer(), d.InputOffset()-int64(len(raw)), &err)
+	names, check := jsoncodec.ProjectNames(d, names)
+	{{- end }}
+	scan := jsoncodec.Replay(raw, d)
+	if err := jsoncodec.Object(scan, func(key string) error {
+			d := scan
+			{{ if $d.Discriminator }}
 			if found {
-				return d.Skip()
+				return d.SkipValue()
 			}
 			{{- end }}
-			switch string(key) {
+			switch key {
 			{{- if $d.Discriminator -}}
 			case {{ quote $.SumSpec.Discriminator }}:
-				typ, err := d.Str()
+				{{- if $.Projects }}
+				names.Add(key)
+				{{- end }}
+				token, err := d.ReadToken()
 				if err != nil {
 					return err
 				}
+				typ := token.String()
 				switch typ {
 				{{- range $s := $.SumOf }}
-					{{- $entries := $.SumSpec.PickMappingEntriesFor $ $s }}
+					{{- $entries := $.SumSpec.PickMappingEntriesFor $.Type $s }}
 					{{- range $e := $entries }}
 						case {{ quote $e.Key }}:
+							if token.Kind() != {{ if $e.DiscriminatorType.IsInteger }}jsontext.KindNumber{{ else }}jsontext.KindString{{ end }} {
+								return errors.Errorf("unexpected discriminator kind %s", token.Kind())
+							}
 							s.Type = {{ $e.Name }}
 							found = true
 					{{- end }}
@@ -143,16 +171,16 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 					{{- if $v.FieldType }}
 						{{- if $v.Nullable }}
 				// Type-based discrimination: check if field has expected JSON type (nullable)
-				typ := d.Next()
-				if typ != {{ $v.FieldType }} && typ != jx.Null {
+				typ := jsoncodec.DiscriminatorKind(d)
+				if typ != {{ $v.FieldType }} && typ != jsontext.KindNull {
 					// Field exists but has wrong type, not a match for this variant
-					return d.Skip()
+					return d.SkipValue()
 				}
 						{{- else }}
 				// Type-based discrimination: check if field has expected JSON type
-				if typ := d.Next(); typ != {{ $v.FieldType }} {
+				if typ := jsoncodec.DiscriminatorKind(d); typ != {{ $v.FieldType }} {
 					// Field exists but has wrong type, not a match for this variant
-					return d.Skip()
+					return d.SkipValue()
 				}
 						{{- end }}
 					{{- end }}
@@ -165,26 +193,20 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 				s.Type = match
 				{{- else if needsArrayElementDiscrimination $variants }}
 				// Array element discrimination: peek into array to check first element type
-				if typ := d.Next(); typ != jx.Array {
-					return d.Skip()
+				if typ := jsoncodec.DiscriminatorKind(d); typ != jsontext.KindBeginArray {
+					return d.SkipValue()
 				}
-				// Capture array to peek at first element without consuming
-				if err := d.Capture(func(d *jx.Decoder) error {
-					// Check if array is empty
-					iter, err := d.ArrIter()
-					if err != nil {
-						return err
-					}
-					if !iter.Next() {
-						// Empty array - use first variant as default
+				// The discriminator only needs the first element kind.
+				if err := jsoncodec.Expect(d, '['); err != nil { return err }
+				if d.PeekKind() == ']' {
 						{{- $firstVariant := index (dedupeVariantsByArrayElementType $variants) 0 }}
 						if !found {
 							found = true
 							s.Type = {{ $firstVariant.VariantType }}
 						}
-						return nil
-					}
-					elemType := d.Next()
+						return jsoncodec.Expect(d, ']')
+				}
+					elemType := jsoncodec.DiscriminatorKind(d)
 					switch elemType {
 					{{- range $v := dedupeVariantsByArrayElementType $variants }}
 					{{- if $v.ArrayElementType }}
@@ -199,18 +221,18 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 					{{- end }}
 					{{- end }}
 					}
-					return nil
-				}); err != nil {
-					return err
+					for d.PeekKind() != ']' {
+					if err := d.SkipValue(); err != nil { return err }
 				}
+				return jsoncodec.Expect(d, ']')
 				{{- else }}
 				// Multiple variants have this field - use type checking to discriminate
-				typ := d.Next()
+				typ := jsoncodec.DiscriminatorKind(d)
 				switch typ {
 					{{- range $v := dedupeVariantsByType $variants }}
 					{{- if $v.FieldType }}
 						{{- if $v.Nullable }}
-				case {{ $v.FieldType }}, jx.Null:
+				case {{ $v.FieldType }}, jsontext.KindNull:
 						{{- else }}
 				case {{ $v.FieldType }}:
 						{{- end }}
@@ -225,21 +247,21 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 					{{- end }}
 				default:
 					// Unknown type for this field
-					return d.Skip()
+					return d.SkipValue()
 				}
 				{{- end }}
 			{{- end }}
 			{{- range $fieldName, $discriminator := $.SumSpec.ValueDiscriminators }}
 			case {{ quote $fieldName }}:
 				// Value-based discrimination: check enum value
-				if typ := d.Next(); typ != jx.String {
-					return d.Skip()
+				if typ := jsoncodec.DiscriminatorKind(d); typ != jsontext.KindString {
+					return d.SkipValue()
 				}
-				value, err := d.StrBytes()
+				value, err := d.ReadToken()
 				if err != nil {
 					return err
 				}
-				switch string(value) {
+				switch value.String() {
 					{{- range $enumValue, $variantType := $discriminator.ValueToVariant }}
 				case {{ quote $enumValue }}:
 					match := {{ $variantType }}
@@ -257,10 +279,9 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 			{{- end }}
 			{{- end }}
 			}
-			return d.Skip()
-		})
+			return d.SkipValue()
 	}); err != nil {
-		return errors.Wrap(err, "capture")
+		return err
 	}
 	if !found {
 		{{- if $.SumSpec.DefaultMapping }}
@@ -269,15 +290,27 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 		return errors.New("unable to detect sum type variant")
 		{{- end }}
 	}
+	d = jsoncodec.Replay(raw, d)
 	switch s.Type {
 	{{- range $s := $.SumOf }}
-	{{- $entries := $.SumSpec.PickMappingEntriesFor $ $s }}
+	{{- $entries := $.SumSpec.PickMappingEntriesFor $.Type $s }}
 	case {{ $entries.JoinConstNames }}:
-		{{- template "json/dec" elem $s (printf "s.%s" $s.Name) }}
+		{{- if and $.Projects (or $s.IsStruct $s.IsMap) }}
+		if names != nil {
+			if err := s.{{ $s.Name }}.unmarshalObject(d, names); err != nil { return err }
+		} else {
+			{{ template "json/dec" elem $s (printf "s.%s" $s.Name) }}
+		}
+		{{- else }}
+		{{ template "json/dec" elem $s (printf "s.%s" $s.Name) }}
+		{{- end }}
 	{{- end }}
 	default:
 		return errors.Errorf("inferred invalid type: %s", s.Type)
 	}
+	{{- if $.Projects }}
+	if check { return names.Check(raw, d) }
+	{{- end }}
 	{{- end }}
 	return nil
 }

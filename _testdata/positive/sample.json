@@ -1657,6 +1657,9 @@
         "patternProperties": {
           "^variant3_.*": {
             "type": "string"
+          },
+          "^variant3_overlap$": {
+            "type": "string"
           }
         },
         "additionalProperties": false

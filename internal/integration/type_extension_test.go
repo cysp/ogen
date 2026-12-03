@@ -3,12 +3,12 @@ package integration
 import (
 	"context"
 	"encoding/base64"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -204,10 +204,10 @@ func TestTypeExtension_JSON(t *testing.T) {
 
 		a := require.New(t)
 		var p api.RequiredOK
-		a.NoError(p.Decode(jx.DecodeStr(input)))
+		a.NoError(jsonv2.Unmarshal([]byte(input), &p))
 		a.Equal(expected, p)
 
-		out, err := p.MarshalJSON()
+		out, err := jsonv2.Marshal(p)
 		a.NoError(err)
 		a.JSONEq(input, string(out))
 	})
@@ -242,10 +242,10 @@ func TestTypeExtension_JSON(t *testing.T) {
 
 		a := require.New(t)
 		var p api.OptionalOK
-		a.NoError(p.Decode(jx.DecodeStr(input)))
+		a.NoError(jsonv2.Unmarshal([]byte(input), &p))
 		a.Equal(expected, p)
 
-		out, err := p.MarshalJSON()
+		out, err := jsonv2.Marshal(p)
 		a.NoError(err)
 		a.JSONEq(input, string(out))
 	})
@@ -269,7 +269,7 @@ func TestTypeExtension_JSON(t *testing.T) {
 
 		a := require.New(t)
 		var p api.OptionalOK
-		a.NoError(p.Decode(jx.DecodeStr(`{}`)))
+		a.NoError(jsonv2.Unmarshal([]byte(`{}`), &p))
 		a.Equal(expected, p)
 	})
 }

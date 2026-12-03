@@ -16,16 +16,15 @@ func Test{{ $typ.Go }}_EncodeDecode(t *testing.T) {
 	{{- end }}{{- end }}
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 {{ $typ.Go }}
 	{{- if $typ.IsMap }}
 	typ2 = make({{ $typ.Go }})
 	{{- end }}
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 {{- end }}
 
@@ -50,7 +49,7 @@ func Test{{ $typ.Go }}_Examples(t *testing.T) {
 			typ = make({{ $typ.Go }})
 			{{- end }}{{- end }}
 
-			if err := typ.Decode(jx.DecodeStr(tc.Input)); err != nil {
+			if err := jsonv2.Unmarshal([]byte(tc.Input), &typ); err != nil {
 				if validateErr, ok := errors.Into[*validate.Error](err); ok {
 					t.Skipf("Validation error: %v", validateErr)
 					return
@@ -58,15 +57,15 @@ func Test{{ $typ.Go }}_Examples(t *testing.T) {
 				require.NoErrorf(t, err, "Input: %s", tc.Input)
 			}
 
-			e := jx.Encoder{}
-			typ.Encode(&e)
-			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
+			data, err := jsonv2.Marshal(&typ)
+			require.NoError(t, err)
+			require.True(t, std.Valid(data), "Encoded: %s", data)
 
 			var typ2 {{ $typ.Go }}
 			{{- if $typ.IsMap }}{{- if not $typ.Fields }}
 			typ2 = make({{ $typ.Go }})
 			{{- end }}{{- end }}
-			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
+			require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 		})
 	}
 }

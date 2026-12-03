@@ -1,6 +1,8 @@
 package testtypes
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"strconv"
 
 	"github.com/go-faster/jx"
@@ -34,6 +36,20 @@ func (o *NumberOgen) Decode(d *jx.Decoder) error {
 	}
 	o.Value = s
 	return nil
+}
+
+// The legacy ogen runtime also exercises the jx methods above.
+func (o *StringOgen) MarshalJSONTo(e *jsontext.Encoder) error {
+	return jsonv2.MarshalEncode(e, o.Value)
+}
+func (o *StringOgen) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	return jsonv2.UnmarshalDecode(d, &o.Value)
+}
+func (o *NumberOgen) MarshalJSONTo(e *jsontext.Encoder) error {
+	return jsonv2.MarshalEncode(e, o.Value)
+}
+func (o *NumberOgen) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	return jsonv2.UnmarshalDecode(d, &o.Value)
 }
 
 type StringJSON struct{ Value string }

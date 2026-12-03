@@ -348,8 +348,8 @@ func (t *Type) SetFieldType(name string, newT *Type) {
 
 // TypeDiscriminatorCase is a helper struct for describing type discriminator case.
 type TypeDiscriminatorCase struct {
-	// JXTypes is jx.Type values list.
-	JXTypes string
+	// JSONKinds is a list of jsontext.Kind constants.
+	JSONKinds string
 	// Type is the type to be used for this case.
 	Type *Type
 	// IntType is the type to be used for this case when the type discriminator should distinguish
@@ -372,10 +372,10 @@ func (t *Type) TypeDiscriminator() (r []TypeDiscriminatorCase) {
 			if typ == "" {
 				typ = v.JSON().SumTypes()
 			} else {
-				typ = "jx." + typ
+				typ = JSONKindExpr(typ)
 			}
 			r = append(r, TypeDiscriminatorCase{
-				JXTypes: typ,
+				JSONKinds: typ,
 				Type:    v,
 			})
 			continue
@@ -389,7 +389,7 @@ func (t *Type) TypeDiscriminator() (r []TypeDiscriminatorCase) {
 
 	if intType != nil || numberType != nil {
 		cse := TypeDiscriminatorCase{
-			JXTypes: "jx.Number",
+			JSONKinds: "jsontext.KindNumber",
 			Type:    numberType,
 			IntType: intType,
 		}
@@ -400,7 +400,7 @@ func (t *Type) TypeDiscriminator() (r []TypeDiscriminatorCase) {
 		r = append(r, cse)
 	}
 	slices.SortStableFunc(r, func(a, b TypeDiscriminatorCase) int {
-		return strings.Compare(a.JXTypes, b.JXTypes)
+		return strings.Compare(a.JSONKinds, b.JSONKinds)
 	})
 	return r
 }

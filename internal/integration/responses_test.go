@@ -3,6 +3,7 @@ package integration_test
 import (
 	"bytes"
 	"context"
+	"encoding/json/jsontext"
 	"fmt"
 	"io"
 	"math/rand"
@@ -12,7 +13,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_http_responses"
@@ -23,7 +23,7 @@ type testHTTPResponses struct {
 	data []byte
 
 	headerUser    api.User
-	headerJSONRaw jx.Raw
+	headerJSONRaw jsontext.Value
 }
 
 func (t testHTTPResponses) AnyContentTypeBinaryStringSchema(ctx context.Context) (*api.AnyContentTypeBinaryStringSchemaOKHeaders, error) {
@@ -399,7 +399,7 @@ func TestResponsesJSONHeaders(t *testing.T) {
 			},
 		},
 	}
-	raw := jx.Raw(fmt.Sprintf(`{"foo":%q}`, "`\"';,./<>?[]{}\\|~!@#$%^&*()_+-="))
+	raw := jsontext.Value(fmt.Sprintf(`{"foo":%q}`, "`\"';,./<>?[]{}\\|~!@#$%^&*()_+-="))
 	a, client := testResponsesInit(t, testHTTPResponses{
 		headerUser:    user,
 		headerJSONRaw: raw,

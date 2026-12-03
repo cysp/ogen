@@ -210,10 +210,11 @@ type GenerateOptions struct {
 
 	// GoVersion is the Go language version of the module the code is generated
 	// for, like "1.27". The ogen CLI detects it from the go.mod of the target
-	// directory, if it is not set.
+	// directory, if it is not set. Generated JSON codecs require Go 1.27 or newer.
 	//
 	// It enables features that require a newer Go version, like
-	// "format/stdlib_uuid". Empty value means the oldest supported version.
+	// "format/stdlib_uuid". An empty value leaves these features disabled unless
+	// they were enabled explicitly.
 	GoVersion string `json:"go_version" yaml:"go_version"`
 }
 

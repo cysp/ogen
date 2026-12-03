@@ -1,9 +1,9 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_recursive_nullable_allof"
@@ -33,16 +33,16 @@ func TestRecursiveNullableAllOf(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			var v api.Error
-			require.NoError(t, v.Decode(jx.DecodeStr(tt.input)))
+			require.NoError(t, jsonv2.Unmarshal([]byte(tt.input), &v))
 			tt.check(t, v)
 
 			want := tt.output
 			if want == "" {
 				want = tt.input
 			}
-			e := jx.Encoder{}
-			v.Encode(&e)
-			require.JSONEq(t, want, e.String())
+			data, err := jsonv2.Marshal(v)
+			require.NoError(t, err)
+			require.JSONEq(t, want, string(data))
 		})
 	}
 }

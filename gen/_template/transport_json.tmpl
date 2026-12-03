@@ -1,0 +1,44 @@
+{{- /*gotype: github.com/ogen-go/ogen/gen.Elem*/ -}}
+{{- define "transport/json_value" -}}
+{{- $t := $.Type -}}
+{{- if or $t.IsArray $t.IsNull (and (or $t.IsPrimitive $t.IsExternal) (or $t.JSON.Encoder $t.JSON.TimeFormat)) (and $t.IsGeneric $t.GenericOf.Format) -}}
+jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+	{{- template "json/enc" $ }}
+	return nil
+})
+{{- else -}}
+{{ $.Var }}
+{{- end -}}
+{{- end -}}
+
+{{- define "transport/decode_document" }}
+{{- template "json/dec" $ }}
+if err := d.SkipValue(); err != io.EOF {
+	return errors.New("unexpected trailing data")
+}
+return nil
+{{- end -}}
+
+{{- define "transport/encode_parameter" }}
+{{- if and $.Type.IsGeneric $.Type.GenericVariant.Optional }}
+if !{{ $.Var }}.Set {
+	return nil
+}
+{{- end }}
+encoded, err := jsonv2.Marshal({{ template "transport/json_value" $ }})
+if err != nil {
+	return err
+}
+return e.EncodeValue(string(encoded))
+{{- end -}}
+
+{{- define "transport/decode_parameter" }}
+val, err := d.DecodeValue()
+if err != nil {
+	return err
+}
+{
+	d := jsontext.NewDecoder(strings.NewReader(val))
+	{{- template "transport/decode_document" $ }}
+}
+{{- end -}}

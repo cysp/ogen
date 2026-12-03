@@ -86,6 +86,9 @@ func (s *FeatureSet) enableForGoVersion(cfg *FeatureOptions, goVersion string) e
 	if !version.IsValid(v) {
 		return errors.Errorf("invalid Go version %q", goVersion)
 	}
+	if version.Compare(v, "go1.27") < 0 {
+		return errors.Errorf("generated JSON codecs require Go 1.27 or newer (target %s)", goVersion)
+	}
 	for f, minVersion := range minGoVersion {
 		if version.Compare(v, minVersion) < 0 || cfg.disabled(f) {
 			continue

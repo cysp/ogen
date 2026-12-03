@@ -2,12 +2,12 @@ package integration
 
 import (
 	"context"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_byte_validation"
@@ -39,7 +39,7 @@ func TestByteValidation(t *testing.T) {
 		} {
 			t.Run(tt.name, func(t *testing.T) {
 				var k api.Key
-				require.NoError(t, k.Decode(jx.DecodeStr(tt.input)))
+				require.NoError(t, jsonv2.Unmarshal([]byte(tt.input), &k))
 				if err := k.Validate(); tt.ok {
 					require.NoError(t, err)
 				} else {

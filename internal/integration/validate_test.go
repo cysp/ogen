@@ -1,25 +1,24 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/sample_api"
-	"github.com/ogen-go/ogen/json"
 	"github.com/ogen-go/ogen/validate"
 )
 
 func TestValidateRequired(t *testing.T) {
-	data := func() json.Unmarshaler {
+	data := func() jsonv2.UnmarshalerFrom {
 		return &api.Data{}
 	}
-	arrayTest := func() json.Unmarshaler {
+	arrayTest := func() jsonv2.UnmarshalerFrom {
 		return &api.ArrayTest{}
 	}
-	mapWithProperties := func() json.Unmarshaler {
+	mapWithProperties := func() jsonv2.UnmarshalerFrom {
 		return &api.MapWithProperties{}
 	}
 	required := func(fields ...string) (r []validate.FieldError) {
@@ -33,7 +32,7 @@ func TestValidateRequired(t *testing.T) {
 	}
 	for i, tc := range []struct {
 		Input   string
-		Decoder func() json.Unmarshaler
+		Decoder func() jsonv2.UnmarshalerFrom
 		Error   []validate.FieldError
 	}{
 		{
@@ -78,7 +77,7 @@ func TestValidateRequired(t *testing.T) {
 		},
 	} {
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
-			err := tc.Decoder().Decode(jx.DecodeStr(tc.Input))
+			err := jsonv2.Unmarshal([]byte(tc.Input), tc.Decoder())
 			if len(tc.Error) > 0 {
 				var e *validate.Error
 				require.ErrorAs(t, err, &e)
@@ -106,7 +105,7 @@ func TestValidateMap(t *testing.T) {
 	} {
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 			m := api.StringMap{}
-			require.NoError(t, m.Decode(jx.DecodeStr(tc.Input)))
+			require.NoError(t, jsonv2.Unmarshal([]byte(tc.Input), &m))
 
 			checker := require.NoError
 			if tc.Error {
@@ -153,7 +152,7 @@ func TestValidateFloat(t *testing.T) {
 	} {
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 			m := api.TestFloatValidation{}
-			require.NoError(t, m.Decode(jx.DecodeStr(tc.Input)))
+			require.NoError(t, jsonv2.Unmarshal([]byte(tc.Input), &m))
 
 			checker := require.NoError
 			if tc.Error {
@@ -200,7 +199,7 @@ func TestValidateDecimal(t *testing.T) {
 	} {
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 			m := api.TestDecimalValidation{}
-			require.NoError(t, m.Decode(jx.DecodeStr(tc.Input)))
+			require.NoError(t, jsonv2.Unmarshal([]byte(tc.Input), &m))
 
 			checker := require.NoError
 			if tc.Error {
@@ -235,7 +234,7 @@ func TestValidateUniqueItems(t *testing.T) {
 	} {
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 			m := api.UniqueItemsTest{}
-			require.NoError(t, m.Decode(jx.DecodeStr(tc.Input)))
+			require.NoError(t, jsonv2.Unmarshal([]byte(tc.Input), &m))
 
 			checker := require.NoError
 			if tc.Error {
@@ -248,7 +247,7 @@ func TestValidateUniqueItems(t *testing.T) {
 
 func TestArrayLengthValidation(t *testing.T) {
 	decodeValidate := func(input string, r *api.Issue1461) error {
-		if err := r.Decode(jx.DecodeStr(input)); err != nil {
+		if err := jsonv2.Unmarshal([]byte(input), r); err != nil {
 			return err
 		}
 		if err := r.Validate(); err != nil {
@@ -257,17 +256,24 @@ func TestArrayLengthValidation(t *testing.T) {
 		return nil
 	}
 
+	for _, field := range []string{"requiredTest", "nullableTest"} {
+		t.Run(field+"/MissingBanana", func(t *testing.T) {
+			var value api.Issue1461
+			err := jsonv2.Unmarshal(fmt.Appendf(nil, `{%q:{}}`, field), &value)
+			var semantic *jsonv2.SemanticError
+			require.ErrorAs(t, err, &semantic)
+			require.Equal(t, "/"+field, string(semantic.JSONPointer))
+			var invalid *validate.Error
+			require.ErrorAs(t, err, &invalid)
+			require.Equal(t, []validate.FieldError{{Name: "banana", Error: validate.ErrFieldRequired}}, invalid.Fields)
+		})
+	}
+
 	for i, tc := range []struct {
 		Input string
 		Error string
 	}{
 		// Required test cases
-		{
-			`{
-				"requiredTest": {}
-			}`,
-			`decode Issue1461: callback: decode field "requiredTest": invalid: banana (field required)`,
-		},
 		{
 			`{
 				"requiredTest": {"banana": []}
@@ -314,12 +320,6 @@ func TestArrayLengthValidation(t *testing.T) {
 		},
 
 		// Nullable test cases
-		{
-			`{
-				"nullableTest": {}
-			}`,
-			`decode Issue1461: callback: decode field "nullableTest": invalid: banana (field required)`,
-		},
 		{
 			`{
 				"nullableTest": {"banana": []}

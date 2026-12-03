@@ -18,6 +18,11 @@
 func encodeErrorResponse(response {{ $.ErrorGoType }}, w http.ResponseWriter, {{ if $otel }}span trace.Span{{ end }}) error {
 	{{- $infos := $.Error.ResponseInfo $otel }}
 	{{- if eq (len $infos) 1 }}
+		{{- if $.ErrorType.DoPassByPointer }}
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		{{- end }}
 		{{- range $info := $infos }}
 			{{- if and $info.Type.NeedValidation $.ResponseValidationEnabled }}
 			if err := func() error {
@@ -32,6 +37,9 @@ func encodeErrorResponse(response {{ $.ErrorGoType }}, w http.ResponseWriter, {{
 		switch response := response.(type) {
 		{{- range $info := uniqueResponseTypes $infos }}
 			case *{{ $info.Type.Name }}:
+				if response == nil {
+					return validate.ErrNilPointer
+				}
 			{{- if and $info.Type.NeedValidation $.ResponseValidationEnabled }}
 			if err := func() error {
 				{{- template "validate" elem $info.Type "response" }}
@@ -67,6 +75,14 @@ func encode{{ $op.Name }}Response({{ if $op.HasSSEStreamResponse }}ctx context.C
 	{{- range $info := $types }}{{- if $info.RawResponse }}{{- $hasRawResponse = true }}{{- end }}{{- end }}
 	{{- if and (eq (len $types) 1) (not $hasRawResponse) }}
 		{{- range $info := $types }}
+			{{- if and $op.Responses.Type.DoPassByPointer $op.Responses.DoPass }}
+			if response == nil {
+				return validate.ErrNilPointer
+			}
+			{{- else if and (not $op.Responses.DoPass) (not $info.NoContent) }}
+			// The handler returns only an error for an empty response object.
+			response = new({{ $info.Type.Go }})
+			{{- end }}
 			{{- if and $info.Type.NeedValidation $cfg.ResponseValidationEnabled }}
 			if err := func() error {
 				{{- template "validate" elem $info.Type "response" }}
@@ -80,6 +96,9 @@ func encode{{ $op.Name }}Response({{ if $op.HasSSEStreamResponse }}ctx context.C
 		switch response := response.(type) {
 		{{- range $info := uniqueResponseTypes $types }}
 			case *{{ $info.Type.Name }}:
+				if response == nil {
+					return validate.ErrNilPointer
+				}
 				{{- if and $info.Type.NeedValidation $cfg.ResponseValidationEnabled }}
 				if err := func() error {
 					{{- template "validate" elem $info.Type "response" }}
@@ -121,18 +140,16 @@ func encode{{ $t.Name }}Event(event {{ $sse.EventType.Go }}) (sse.Event, error) 
 	{{- if $sse.DataType.IsString }}
 	raw.Data = event.Data
 	{{- else }}
-	e := jx.GetEncoder()
-	defer jx.PutEncoder(e)
-	{{- template "json/enc" elem $sse.DataType "event.Data" }}
-	{{- if $sse.DataType.IsJSONString }}
-	// Data is a string, so it is sent as-is, without JSON quoting.
-	data, err := jx.DecodeBytes(e.Bytes()).Str()
+	encoded, err := jsonv2.Marshal({{ template "transport/json_value" elem $sse.DataType "event.Data" }})
 	if err != nil {
 		return raw, errors.Wrap(err, "encode data")
 	}
-	raw.Data = data
+	{{- if $sse.DataType.IsJSONString }}
+	if err := jsonv2.Unmarshal(encoded, &raw.Data); err != nil {
+		return raw, errors.Wrap(err, "decode string data")
+	}
 	{{- else }}
-	raw.Data = string(e.Bytes())
+	raw.Data = string(encoded)
 	{{- end }}
 	{{- end }}
 	return raw, nil
@@ -145,59 +162,11 @@ func encode{{ $t.Name }}Event(event {{ $sse.EventType.Go }}) (sse.Event, error) 
 		return raw, errors.Wrap(err, "validate")
 	}
 	{{- end }}
-	e := jx.GetEncoder()
-	defer jx.PutEncoder(e)
-	{{- template "json/enc" elem $sse.EventType "event" }}
-
-	// Event schema describes the full event envelope, so the standard fields
-	// are taken from the encoded object.
-	if err := jx.DecodeBytes(e.Bytes()).ObjBytes(func(d *jx.Decoder, key []byte) error {
-		if d.Next() == jx.Null {
-			return d.Skip()
-		}
-		switch string(key) {
-		case "id":
-			v, err := d.Str()
-			if err != nil {
-				return err
-			}
-			raw.ID = v
-		case "event":
-			v, err := d.Str()
-			if err != nil {
-				return err
-			}
-			raw.Type = v
-		case "retry":
-			v, err := d.Int64()
-			if err != nil {
-				return err
-			}
-			retry := time.Duration(v) * time.Millisecond
-			raw.Retry = &retry
-		case "data":
-			v, err := d.Raw()
-			if err != nil {
-				return err
-			}
-			// String data is sent as-is, any other value is sent as JSON.
-			if v.Type() == jx.String {
-				data, err := jx.DecodeBytes(v).Str()
-				if err != nil {
-					return err
-				}
-				raw.Data = data
-				return nil
-			}
-			raw.Data = string(v)
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
+	encoded, err := jsonv2.Marshal(event)
+	if err != nil {
 		return raw, errors.Wrap(err, "encode event")
 	}
-	return raw, nil
+	return sse.ParseJSONEnvelope(encoded)
 {{- else }}
 	{{- errorf "%q: unexpected SSE event shape" $sse.Shape }}
 {{- end }}
@@ -213,6 +182,12 @@ func encode{{ $t.Name }}Event(event {{ $sse.EventType.Go }}) (sse.Event, error) 
 	{{- $var = "response.Response" }}
 {{- end }}
 {{- $sse := $type.SSEStream }}
+{{- if and (not $.NoContent) (or $.Encoding.JSON $.Encoding.ProblemJSON) (not $.JSONStreaming) }}
+	encoded, err := jsonv2.Marshal({{ template "transport/json_value" elem $type $var }})
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
+{{- end }}
 
 {{- if and (not $.NoContent) (not $.ContentType.Mask) }}
 	w.Header().Set("Content-Type", {{ $.ContentTypeHeader }})
@@ -239,11 +214,7 @@ w.Header().Set("Access-Control-Expose-Headers", {{ $exposeHeaders }})
 		if err := h.EncodeParam(cfg, func(e uri.Encoder) error{
 			{{- $el := elem $header.Type (printf "response.%s" $header.Name) }}
 			{{- if $header.Spec.Content }}
-				var enc jx.Encoder
-				func(e *jx.Encoder) {
-					{{ template "json/enc" $el }}
-				}(&enc)
-				return e.EncodeValue(string(enc.Bytes()))
+				{{- template "transport/encode_parameter" $el }}
 			{{- else }}
 				{{- template "uri/encode" $el }}
 			{{- end }}
@@ -317,16 +288,12 @@ w.Header().Set("Access-Control-Expose-Headers", {{ $exposeHeaders }})
 		{{ template "respond/return" $}}
 	{{- else if or $.Encoding.JSON $.Encoding.ProblemJSON }}
 		{{- if $.JSONStreaming }}
-		e := jx.NewStreamingEncoder(w, -1)
-		{{- template "json/enc" elem $type $var }}
-		if err := e.Close(); err != nil {
-			return errors.Wrap(err, "flush streaming")
+		if err := jsonv2.MarshalWrite(w, {{ template "transport/json_value" elem $type $var }}); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 		{{- else }}
-		e := new(jx.Encoder)
-		{{- template "json/enc" elem $type $var }}
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 		{{- end }}
 		{{ template "respond/return" $}}

@@ -1,10 +1,10 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_discriminator_mapping"
@@ -36,7 +36,7 @@ func TestDiscriminatorMapping(t *testing.T) {
 					checker = require.Error
 				}
 				r := api.Pet{}
-				checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+				checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				if !tc.Error {
 					require.Equal(t, tc.Expected, r.Type)
 				}
@@ -136,7 +136,7 @@ func TestDiscriminatorMapping(t *testing.T) {
 					checker = require.Error
 				}
 				r := api.Vehicle{}
-				checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+				checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				if !tc.Error {
 					require.Equal(t, tc.Expected, r.Type)
 				}
@@ -168,7 +168,7 @@ func TestDiscriminatorMapping(t *testing.T) {
 					checker = require.Error
 				}
 				r := api.Notification{}
-				checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+				checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				if !tc.Error {
 					require.Equal(t, tc.Expected, r.Type)
 				}
@@ -190,15 +190,12 @@ func TestDiscriminatorMapping(t *testing.T) {
 		pet := api.NewPetDogPet(dog)
 
 		// Encode
-		var encoded []byte
-		e := jx.GetEncoder()
-		pet.Encode(e)
-		encoded = e.Bytes()
-		jx.PutEncoder(e)
+		encoded, err := jsonv2.Marshal(pet)
+		require.NoError(t, err)
 
 		// Decode
 		var decodedPet api.Pet
-		require.NoError(t, decodedPet.Decode(jx.DecodeBytes(encoded)))
+		require.NoError(t, jsonv2.Unmarshal(encoded, &decodedPet))
 		require.Equal(t, api.PetDogPet, decodedPet.Type)
 		require.True(t, decodedPet.IsDog())
 

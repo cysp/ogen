@@ -6,7 +6,11 @@
 	// null has no URI representation, encode as empty value.
 	return e.EncodeValue("")
 {{- else if $t.IsPrimitive }}
-	{{ if $t.JSON.TimeFormat -}}
+	{{ if and $t.IsExternal $t.External.Encode.Native -}}
+		v, err := conv.{{ $t.ToString }}({{ $var }})
+		if err != nil { return err }
+		return e.EncodeValue(v)
+	{{ else if $t.JSON.TimeFormat -}}
 		return e.EncodeValue({{ $var }}.Format({{ $t.JSON.TimeFormat }}))
 	{{- else -}}
 		return e.EncodeValue(conv.{{ $t.ToString }}({{ $var }}))
