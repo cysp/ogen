@@ -12,6 +12,18 @@ import (
 	"github.com/ogen-go/ogen/validate"
 )
 
+// The semantic codec accepts null for Go scalars. These OpenAPI values require
+// a non-null JSON value even when the Go zero value would be valid.
+func unmarshalJSONV2NonNull(d *jsontext.Decoder, dst any) error {
+	if d.PeekKind() == jsontext.KindNull {
+		if _, err := d.ReadToken(); err != nil {
+			return err
+		}
+		return &jsonv2.SemanticError{JSONPointer: d.StackPointer(), JSONKind: jsontext.KindNull, Err: errors.New("unexpected null")}
+	}
+	return jsonv2.UnmarshalDecode(d, dst)
+}
+
 // MarshalJSONTo implements jsonv2.MarshalerTo.
 func (s *HelloWorld) MarshalJSONTo(e *jsontext.Encoder) error {
 	if err := e.WriteToken(jsontext.BeginObject); err != nil {
@@ -20,6 +32,7 @@ func (s *HelloWorld) MarshalJSONTo(e *jsontext.Encoder) error {
 	if err := e.WriteToken(jsontext.String("message")); err != nil {
 		return err
 	}
+
 	if err := jsonv2.MarshalEncode(e, &s.Message); err != nil {
 		return err
 	}
@@ -28,6 +41,9 @@ func (s *HelloWorld) MarshalJSONTo(e *jsontext.Encoder) error {
 
 // UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
 func (s *HelloWorld) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
 	s.setDefaults()
 	start, err := d.ReadToken()
 	if err != nil {
@@ -43,11 +59,12 @@ func (s *HelloWorld) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 		if err != nil {
 			return err
 		}
-		var field any
 		switch key.String() {
 		case "message":
-			field = &s.Message
 			seen[0] = true
+			if err := unmarshalJSONV2NonNull(d, &s.Message); err != nil {
+				return err
+			}
 		default:
 			if rejectUnknown {
 				return &jsonv2.SemanticError{JSONPointer: d.StackPointer(), Err: jsonv2.ErrUnknownName}
@@ -55,23 +72,14 @@ func (s *HelloWorld) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 			if err := d.SkipValue(); err != nil {
 				return err
 			}
-			continue
-		}
-		if d.PeekKind() == jsontext.KindNull {
-			return &jsonv2.SemanticError{JSONPointer: d.StackPointer(), JSONKind: jsontext.KindNull, Err: errors.New("non-nullable property")}
-		}
-		if err := jsonv2.UnmarshalDecode(d, field); err != nil {
-			return err
 		}
 	}
 	if _, err := d.ReadToken(); err != nil {
 		return err
 	}
 	var missing []validate.FieldError
-	for i, present := range seen {
-		if !present {
-			missing = append(missing, validate.FieldError{Name: jsonFieldsNameOfHelloWorld[i], Error: validate.ErrFieldRequired})
-		}
+	if !seen[0] {
+		missing = append(missing, validate.FieldError{Name: "message", Error: validate.ErrFieldRequired})
 	}
 	if len(missing) != 0 {
 		return &validate.Error{Fields: missing}
@@ -87,12 +95,14 @@ func (s *WorldObject) MarshalJSONTo(e *jsontext.Encoder) error {
 	if err := e.WriteToken(jsontext.String("id")); err != nil {
 		return err
 	}
+
 	if err := jsonv2.MarshalEncode(e, &s.ID); err != nil {
 		return err
 	}
 	if err := e.WriteToken(jsontext.String("randomNumber")); err != nil {
 		return err
 	}
+
 	if err := jsonv2.MarshalEncode(e, &s.RandomNumber); err != nil {
 		return err
 	}
@@ -101,6 +111,9 @@ func (s *WorldObject) MarshalJSONTo(e *jsontext.Encoder) error {
 
 // UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
 func (s *WorldObject) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
 	start, err := d.ReadToken()
 	if err != nil {
 		return err
@@ -115,14 +128,17 @@ func (s *WorldObject) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 		if err != nil {
 			return err
 		}
-		var field any
 		switch key.String() {
 		case "id":
-			field = &s.ID
 			seen[0] = true
+			if err := unmarshalJSONV2NonNull(d, &s.ID); err != nil {
+				return err
+			}
 		case "randomNumber":
-			field = &s.RandomNumber
 			seen[1] = true
+			if err := unmarshalJSONV2NonNull(d, &s.RandomNumber); err != nil {
+				return err
+			}
 		default:
 			if rejectUnknown {
 				return &jsonv2.SemanticError{JSONPointer: d.StackPointer(), Err: jsonv2.ErrUnknownName}
@@ -130,23 +146,17 @@ func (s *WorldObject) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 			if err := d.SkipValue(); err != nil {
 				return err
 			}
-			continue
-		}
-		if d.PeekKind() == jsontext.KindNull {
-			return &jsonv2.SemanticError{JSONPointer: d.StackPointer(), JSONKind: jsontext.KindNull, Err: errors.New("non-nullable property")}
-		}
-		if err := jsonv2.UnmarshalDecode(d, field); err != nil {
-			return err
 		}
 	}
 	if _, err := d.ReadToken(); err != nil {
 		return err
 	}
 	var missing []validate.FieldError
-	for i, present := range seen {
-		if !present {
-			missing = append(missing, validate.FieldError{Name: jsonFieldsNameOfWorldObject[i], Error: validate.ErrFieldRequired})
-		}
+	if !seen[0] {
+		missing = append(missing, validate.FieldError{Name: "id", Error: validate.ErrFieldRequired})
+	}
+	if !seen[1] {
+		missing = append(missing, validate.FieldError{Name: "randomNumber", Error: validate.ErrFieldRequired})
 	}
 	if len(missing) != 0 {
 		return &validate.Error{Fields: missing}
