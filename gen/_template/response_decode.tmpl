@@ -127,10 +127,15 @@ func decode{{ $op.Name }}Response(resp *http.Response) (res {{ $op.Responses.GoT
 			if err != nil {
 				return res, err
 			}
+			{{- if not jsonV2Replacement }}
 			d := jx.DecodeBytes(buf)
+			{{- end }}
 			{{- end }}
 
 			var response {{ $type.Go }}
+			{{- if jsonV2Replacement }}
+			if err := jsonv2.Unmarshal(buf, &response); err != nil {
+			{{- else }}
 			if err := func() error {
 				{{- template "json/dec" elem $type "response" }}
 				if err := d.Skip(); err != io.EOF {
@@ -138,6 +143,7 @@ func decode{{ $op.Name }}Response(resp *http.Response) (res {{ $op.Responses.GoT
 				}
 				return nil
 			}(); err != nil {
+			{{- end }}
         		{{- if not $media.JSONStreaming }}
 				err = &ogenerrors.DecodeBodyError{
 					ContentType: ct,

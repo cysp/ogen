@@ -83,9 +83,13 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) decode{{ $op.Name }}Req
 		d := jx.Decode(r.Body, -1)
         {{- else }}
 		buf, err := io.ReadAll(r.Body)
+		{{- if jsonV2Replacement }}
+		_ = r.Body.Close()
+		{{- else }}
 		defer func() {
 			_ = r.Body.Close()
 		}()
+		{{- end }}
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -102,10 +106,15 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) decode{{ $op.Name }}Req
 		}
 
         rawBody = append(rawBody, buf...)
+		{{- if not jsonV2Replacement }}
 		d := jx.DecodeBytes(buf)
+		{{- end }}
 		{{- end }}
 
 		var request {{ $t.Go }}
+		{{- if jsonV2Replacement }}
+		if err := jsonv2.Unmarshal(buf, &request); err != nil {
+		{{- else }}
 		if err := func() error {
 			{{- template "json/dec" elem $t "request" }}
 			if err := d.Skip(); err != io.EOF {
@@ -113,6 +122,7 @@ func (s *{{ if $op.WebhookInfo }}Webhook{{ end }}Server) decode{{ $op.Name }}Req
 			}
 			return nil
 		}(); err != nil {
+		{{- end }}
         	{{- if not $media.JSONStreaming }}
 			err = &ogenerrors.DecodeBodyError{
 				ContentType: ct,

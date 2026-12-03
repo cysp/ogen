@@ -3,8 +3,12 @@
 {{ define "json/body" }}
 {{- range $_, $t := $.Types }}
 	{{- if $t.HasFeature "json" }}
+	{{- if jsonV2Replacement }}
+	{{- template "json/replacement" $t }}
+	{{- else }}
 	{{- template "json/encoders" $t }}
 	{{- template "json/stdmarshaler" $t }}
+	{{- end }}
 	{{- end }}
 {{- end }}
 {{ end }}

@@ -213,6 +213,15 @@ func encode{{ $t.Name }}Event(event {{ $sse.EventType.Go }}) (sse.Event, error) 
 	{{- $var = "response.Response" }}
 {{- end }}
 {{- $sse := $type.SSEStream }}
+{{- if jsonV2Replacement }}
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
+{{- end }}
 
 {{- if and (not $.NoContent) (not $.ContentType.Mask) }}
 	w.Header().Set("Content-Type", {{ $.ContentTypeHeader }})
@@ -321,6 +330,10 @@ w.Header().Set("Access-Control-Expose-Headers", {{ $exposeHeaders }})
 		{{- template "json/enc" elem $type $var }}
 		if err := e.Close(); err != nil {
 			return errors.Wrap(err, "flush streaming")
+		}
+		{{- else if jsonV2Replacement }}
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, err)
 		}
 		{{- else }}
 		e := new(jx.Encoder)

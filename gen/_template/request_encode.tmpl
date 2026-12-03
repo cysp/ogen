@@ -121,11 +121,21 @@ func encode{{ $op.Name }}Request(
 		})
 		ht.SetCloserBody(r, body, contentType)
 	{{- else }}
+		{{- if jsonV2Replacement }}
+		if req == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return errors.Wrap(err, "encode request")
+		}
+		{{- else }}
 	    e := new(jx.Encoder)
 		{
 		   {{- template "json/enc" elem $type "req" }}
 		}
 		encoded := e.Bytes()
+		{{- end }}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	{{- end }}
 	return nil

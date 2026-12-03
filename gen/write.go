@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"maps"
 	"os"
 	"regexp"
 	"runtime"
@@ -347,6 +348,14 @@ func (g *Generator) WriteSource(fs FileSystem, pkgName string) error {
 		Spec:                      g.spec,
 		// Unused for now.
 		skipTestRegex: nil,
+	}
+	if features.Has(JSONV2Replacement) {
+		// Nested templates receive IR fragments. Bind the backend selection on
+		// a private template set so concurrent generators stay independent.
+		w.t = template.Must(w.t.Clone()).Funcs(template.FuncMap{"jsonV2Replacement": func() bool { return true }})
+		cfg.Imports = maps.Clone(cfg.Imports)
+		cfg.Imports["encoding/json/v2"] = "jsonv2"
+		cfg.Imports["encoding/json/jsontext"] = ""
 	}
 	if cfg.Error != nil {
 		if len(cfg.Error.Contents) != 1 {
