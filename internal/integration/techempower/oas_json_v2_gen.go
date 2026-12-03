@@ -153,3 +153,28 @@ func (s *WorldObject) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	}
 	return nil
 }
+
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s WorldObjects) MarshalJSONTo(e *jsontext.Encoder) error {
+	items := []WorldObject(s)
+	if items == nil {
+		items = []WorldObject{}
+	}
+	return jsonv2.MarshalEncode(e, items)
+}
+
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *WorldObjects) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+	if d.PeekKind() == jsontext.KindNull {
+		return errors.New("expected non-null JSON array")
+	}
+	var items []WorldObject
+	if err := jsonv2.UnmarshalDecode(d, &items); err != nil {
+		return err
+	}
+	*s = items
+	return nil
+}
