@@ -93,4 +93,31 @@ func (s *{{ .Name }}) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	return nil
 }
 {{ end -}}
+
+{{ range $.JSONV2Arrays -}}
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s {{ .Name }}) MarshalJSONTo(e *jsontext.Encoder) error {
+	items := {{ .AliasTo.Go }}(s)
+	if items == nil {
+		items = {{ .AliasTo.Go }}{}
+	}
+	return jsonv2.MarshalEncode(e, items)
+}
+
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *{{ .Name }}) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+	if d.PeekKind() == jsontext.KindNull {
+		return errors.New("expected non-null JSON array")
+	}
+	var items {{ .AliasTo.Go }}
+	if err := jsonv2.UnmarshalDecode(d, &items); err != nil {
+		return err
+	}
+	*s = items
+	return nil
+}
+{{ end -}}
 {{ end }}

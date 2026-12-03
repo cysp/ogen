@@ -28,7 +28,16 @@ func TestJSONV2HookSelection(t *testing.T) {
 	spec, err := ogen.Parse(data)
 	require.NoError(t, err)
 	require.Empty(t, generate(t, spec))
-	require.Contains(t, generate(t, spec, SchemaJSONV2Hooks), "func (s *WorldObject) MarshalJSONTo")
+	source := generate(t, spec, SchemaJSONV2Hooks)
+	require.Contains(t, source, "func (s *WorldObject) MarshalJSONTo")
+	require.Contains(t, source, "func (s WorldObjects) MarshalJSONTo")
+	require.Contains(t, source, "func (s *WorldObjects) UnmarshalJSONFrom")
+
+	// A nullable array needs its own null contract.
+	collection := spec.Components.Schemas["WorldObjects"]
+	collection.Nullable = true
+	require.NotContains(t, generate(t, spec, SchemaJSONV2Hooks), "func (s WorldObjects) MarshalJSONTo")
+	collection.Nullable = false
 
 	for _, name := range []string{"MarshalJSONTo", "UnmarshalJSONFrom"} {
 		world := spec.Components.Schemas["WorldObject"]
@@ -37,6 +46,7 @@ func TestJSONV2HookSelection(t *testing.T) {
 		source := generate(t, spec, SchemaJSONV2Hooks)
 		require.Contains(t, source, "func (s *HelloWorld) MarshalJSONTo")
 		require.NotContains(t, source, "func (s *WorldObject)")
+		require.NotContains(t, source, "func (s WorldObjects) MarshalJSONTo")
 	}
 
 	// jx and v2 encode non-finite floats differently. Keep their existing codec.

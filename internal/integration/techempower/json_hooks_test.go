@@ -28,3 +28,19 @@ func TestLegacyJSONHooks(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, e.Bytes(), std)
 }
+
+func TestLegacyJSONArray(t *testing.T) {
+	var worlds WorldObjects
+	data, err := json.Marshal(worlds)
+	require.NoError(t, err)
+	require.Equal(t, "[]", string(data))
+	const wire = `[{"id":1,"randomNumber":2}]`
+	require.NoError(t, json.Unmarshal([]byte(wire), &worlds))
+	require.Error(t, json.Unmarshal([]byte("null"), &worlds))
+	var e jx.Encoder
+	worlds.Encode(&e)
+	require.Equal(t, wire, string(e.Bytes()))
+	var direct WorldObjects
+	require.NoError(t, direct.Decode(jx.DecodeBytes([]byte(wire))))
+	require.Equal(t, worlds, direct)
+}

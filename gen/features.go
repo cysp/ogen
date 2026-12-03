@@ -214,7 +214,7 @@ var (
 	}
 	SchemaJSONV2Hooks = Feature{
 		"schema/json_v2_hooks",
-		"Generate Go 1.27 JSON v2 streaming methods for supported fixed objects with required scalar properties",
+		"Generate Go 1.27 JSON v2 streaming methods for supported fixed objects and named arrays of those objects",
 	}
 	SchemaOptionalPointers = Feature{
 		"schema/optional_pointers",

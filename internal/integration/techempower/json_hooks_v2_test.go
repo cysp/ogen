@@ -36,21 +36,65 @@ func TestJSONV2Composition(t *testing.T) {
 		return err
 	}))
 
-	worlds := []WorldObject{{ID: math.MinInt64, RandomNumber: math.MaxInt64}}
-	var buf bytes.Buffer
-	require.NoError(t, jsonv2.MarshalWrite(&buf, worlds, marshal))
-	require.Equal(t, `[{"id":"#-9223372036854775808","randomNumber":"#9223372036854775807"}]`, buf.String())
-	var got []WorldObject
-	require.NoError(t, jsonv2.UnmarshalRead(&buf, &got, unmarshal))
-	require.Equal(t, worlds, got)
+	worlds := []WorldObject{{ID: math.MinInt64, RandomNumber: math.MaxInt64}, {ID: 7}}
+	const wire = `[{"id":"#-9223372036854775808","randomNumber":"#9223372036854775807"},{"id":"#7","randomNumber":"#0"}]`
+	for _, tc := range []struct {
+		name  string
+		value any
+	}{
+		{"ordinary", worlds},
+		{"named", WorldObjects(worlds)},
+	} {
+		t.Run(tc.name+"/encode", func(t *testing.T) {
+			var buf bytes.Buffer
+			require.NoError(t, jsonv2.MarshalWrite(&buf, tc.value, marshal))
+			require.Equal(t, wire, buf.String())
+		})
+	}
+	t.Run("ordinary/decode", func(t *testing.T) {
+		var got []WorldObject
+		require.NoError(t, jsonv2.UnmarshalRead(strings.NewReader(wire), &got, unmarshal))
+		require.Equal(t, worlds, got)
+	})
+	t.Run("named/decode", func(t *testing.T) {
+		var got WorldObjects
+		require.NoError(t, jsonv2.UnmarshalRead(strings.NewReader(wire), &got, unmarshal))
+		require.Equal(t, WorldObjects(worlds), got)
+	})
+}
 
-	// WorldObjects is an ogen alias with its own byte hooks. Its child objects
-	// remain opaque when the alias is the outer value.
-	_, native := any(new(WorldObjects)).(jsonv2.MarshalerTo)
-	require.False(t, native)
-	raw, err := jsonv2.Marshal((*WorldObjects)(&worlds), marshal)
+func TestJSONV2Collection(t *testing.T) {
+	// A nil Go slice represents an empty, non-nullable OpenAPI array. Keep the
+	// option available to codecs further down the document.
+	var nilWorlds WorldObjects
+	data, err := jsonv2.Marshal(nilWorlds, jsonv2.FormatNilSliceAsNull(true))
 	require.NoError(t, err)
-	require.Equal(t, `[{"id":-9223372036854775808,"randomNumber":9223372036854775807}]`, string(raw))
+	require.Equal(t, "[]", string(data))
+	element := jsonv2.WithMarshalers(jsonv2.MarshalToFunc(func(e *jsontext.Encoder, _ WorldObject) error {
+		return jsonv2.MarshalEncode(e, []string(nil))
+	}))
+	for _, src := range []any{[]WorldObject{{}}, WorldObjects{{}}} {
+		data, err := jsonv2.Marshal(src, element, jsonv2.FormatNilSliceAsNull(true))
+		require.NoError(t, err)
+		require.Equal(t, "[null]", string(data))
+	}
+
+	// A failed later element must leave the original slice and its backing
+	// array untouched, including any references held by the caller.
+	original := WorldObjects{{ID: 33}, {ID: 44}}
+	dst := original
+	bad := `[{"id":1,"randomNumber":2},{"id":3}]`
+	var missing *validate.Error
+	require.ErrorAs(t, jsonv2.Unmarshal([]byte(bad), &dst), &missing)
+	require.Equal(t, []validate.FieldError{{Name: "randomNumber", Error: validate.ErrFieldRequired}}, missing.Fields)
+	require.Error(t, jsonv2.Unmarshal([]byte("null"), &dst))
+	require.Equal(t, WorldObjects{{ID: 33}, {ID: 44}}, original)
+	require.Len(t, dst, 2)
+	require.Same(t, &original[0], &dst[0])
+
+	require.NoError(t, jsonv2.Unmarshal([]byte("[]"), &dst))
+	require.NotNil(t, dst)
+	require.Empty(t, dst)
 }
 
 func TestJSONV2Schema(t *testing.T) {
