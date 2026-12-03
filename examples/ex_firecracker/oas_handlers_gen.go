@@ -185,7 +185,7 @@ func (s *Server) handleCreateSnapshotRequest(args [0]string, argsEscaped bool, w
 
 	if err := encodeCreateSnapshotResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -344,7 +344,7 @@ func (s *Server) handleCreateSyncActionRequest(args [0]string, argsEscaped bool,
 
 	if err := encodeCreateSyncActionResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -483,7 +483,7 @@ func (s *Server) handleDescribeBalloonConfigRequest(args [0]string, argsEscaped 
 
 	if err := encodeDescribeBalloonConfigResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -622,7 +622,7 @@ func (s *Server) handleDescribeBalloonStatsRequest(args [0]string, argsEscaped b
 
 	if err := encodeDescribeBalloonStatsResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -761,7 +761,7 @@ func (s *Server) handleDescribeInstanceRequest(args [0]string, argsEscaped bool,
 
 	if err := encodeDescribeInstanceResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -900,7 +900,7 @@ func (s *Server) handleGetExportVmConfigRequest(args [0]string, argsEscaped bool
 
 	if err := encodeGetExportVmConfigResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -1041,7 +1041,7 @@ func (s *Server) handleGetMachineConfigurationRequest(args [0]string, argsEscape
 
 	if err := encodeGetMachineConfigurationResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -1201,7 +1201,7 @@ func (s *Server) handleLoadSnapshotRequest(args [0]string, argsEscaped bool, w h
 
 	if err := encodeLoadSnapshotResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -1359,7 +1359,7 @@ func (s *Server) handleMmdsConfigPutRequest(args [0]string, argsEscaped bool, w 
 
 	if err := encodeMmdsConfigPutResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -1497,7 +1497,7 @@ func (s *Server) handleMmdsGetRequest(args [0]string, argsEscaped bool, w http.R
 
 	if err := encodeMmdsGetResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -1655,7 +1655,7 @@ func (s *Server) handleMmdsPatchRequest(args [0]string, argsEscaped bool, w http
 
 	if err := encodeMmdsPatchResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -1813,7 +1813,7 @@ func (s *Server) handleMmdsPutRequest(args [0]string, argsEscaped bool, w http.R
 
 	if err := encodeMmdsPutResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -1973,7 +1973,7 @@ func (s *Server) handlePatchBalloonRequest(args [0]string, argsEscaped bool, w h
 
 	if err := encodePatchBalloonResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -2133,7 +2133,7 @@ func (s *Server) handlePatchBalloonStatsIntervalRequest(args [0]string, argsEsca
 
 	if err := encodePatchBalloonStatsIntervalResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -2309,7 +2309,7 @@ func (s *Server) handlePatchGuestDriveByIDRequest(args [1]string, argsEscaped bo
 
 	if err := encodePatchGuestDriveByIDResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -2484,7 +2484,7 @@ func (s *Server) handlePatchGuestNetworkInterfaceByIDRequest(args [1]string, arg
 
 	if err := encodePatchGuestNetworkInterfaceByIDResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -2644,7 +2644,7 @@ func (s *Server) handlePatchMachineConfigurationRequest(args [0]string, argsEsca
 
 	if err := encodePatchMachineConfigurationResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -2803,7 +2803,7 @@ func (s *Server) handlePatchVmRequest(args [0]string, argsEscaped bool, w http.R
 
 	if err := encodePatchVmResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -2963,7 +2963,7 @@ func (s *Server) handlePutBalloonRequest(args [0]string, argsEscaped bool, w htt
 
 	if err := encodePutBalloonResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -3123,7 +3123,7 @@ func (s *Server) handlePutGuestBootSourceRequest(args [0]string, argsEscaped boo
 
 	if err := encodePutGuestBootSourceResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -3299,7 +3299,7 @@ func (s *Server) handlePutGuestDriveByIDRequest(args [1]string, argsEscaped bool
 
 	if err := encodePutGuestDriveByIDResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -3474,7 +3474,7 @@ func (s *Server) handlePutGuestNetworkInterfaceByIDRequest(args [1]string, argsE
 
 	if err := encodePutGuestNetworkInterfaceByIDResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -3634,7 +3634,7 @@ func (s *Server) handlePutGuestVsockRequest(args [0]string, argsEscaped bool, w 
 
 	if err := encodePutGuestVsockResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -3793,7 +3793,7 @@ func (s *Server) handlePutLoggerRequest(args [0]string, argsEscaped bool, w http
 
 	if err := encodePutLoggerResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -3955,7 +3955,7 @@ func (s *Server) handlePutMachineConfigurationRequest(args [0]string, argsEscape
 
 	if err := encodePutMachineConfigurationResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -4114,7 +4114,7 @@ func (s *Server) handlePutMetricsRequest(args [0]string, argsEscaped bool, w htt
 
 	if err := encodePutMetricsResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return

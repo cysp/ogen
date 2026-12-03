@@ -4,27 +4,30 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"mime"
 	"mime/multipart"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodeCreateAnswerRequest(
 	req *CreateAnswerRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -33,12 +36,14 @@ func encodeCreateChatCompletionRequest(
 	req *CreateChatCompletionRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -47,12 +52,14 @@ func encodeCreateClassificationRequest(
 	req *CreateClassificationRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -61,12 +68,14 @@ func encodeCreateCompletionRequest(
 	req *CreateCompletionRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -75,12 +84,14 @@ func encodeCreateEditRequest(
 	req *CreateEditRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -89,12 +100,14 @@ func encodeCreateEmbeddingRequest(
 	req *CreateEmbeddingRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -103,6 +116,9 @@ func encodeCreateFileRequest(
 	req *CreateFileRequestMultipart,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 
@@ -137,12 +153,14 @@ func encodeCreateFineTuneRequest(
 	req *CreateFineTuneRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -151,12 +169,14 @@ func encodeCreateImageRequest(
 	req *CreateImageRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -165,6 +185,9 @@ func encodeCreateImageEditRequest(
 	req *CreateImageEditRequestMultipart,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 
@@ -268,6 +291,9 @@ func encodeCreateImageVariationRequest(
 	req *CreateImageVariationRequestMultipart,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 
@@ -353,12 +379,14 @@ func encodeCreateModerationRequest(
 	req *CreateModerationRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -367,12 +395,14 @@ func encodeCreateSearchRequest(
 	req *CreateSearchRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -381,6 +411,9 @@ func encodeCreateTranscriptionRequest(
 	req *CreateTranscriptionRequestMultipart,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 
@@ -479,6 +512,9 @@ func encodeCreateTranslationRequest(
 	req *CreateTranslationRequestMultipart,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 

@@ -171,7 +171,7 @@ func (s *Server) handleAcceptQueryParameterRequest(args [0]string, argsEscaped b
 
 	if err := encodeAcceptQueryParameterResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -316,7 +316,7 @@ func (s *Server) handleExplicitAcceptHeaderRequest(args [0]string, argsEscaped b
 
 	if err := encodeExplicitAcceptHeaderResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -465,7 +465,7 @@ func (s *Server) handleMultipleContentTypesWithParametersRequest(args [0]string,
 
 	if err := encodeMultipleContentTypesWithParametersResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -610,7 +610,7 @@ func (s *Server) handleMultipleContentTypesWithoutParametersRequest(args [0]stri
 
 	if err := encodeMultipleContentTypesWithoutParametersResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return

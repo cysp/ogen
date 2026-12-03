@@ -3,7 +3,7 @@
 package techempower
 
 import (
-	"github.com/go-faster/jx"
+	jsonv2 "encoding/json/v2"
 
 	std "encoding/json"
 	"testing"
@@ -15,35 +15,32 @@ func TestHelloWorld_EncodeDecode(t *testing.T) {
 	var typ HelloWorld
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 HelloWorld
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 func TestWorldObject_EncodeDecode(t *testing.T) {
 	var typ WorldObject
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 WorldObject
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 func TestWorldObjects_EncodeDecode(t *testing.T) {
 	var typ WorldObjects
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 WorldObjects
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }

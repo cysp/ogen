@@ -3,19 +3,24 @@
 package api
 
 import (
+	jsonv2 "encoding/json/v2"
 	"io"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
+	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/trace"
 )
 
 func encodeConnectCoreV1DeleteNamespacedPodProxyResponse(response ConnectCoreV1DeleteNamespacedPodProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1DeleteNamespacedPodProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -45,6 +50,9 @@ func encodeConnectCoreV1DeleteNamespacedPodProxyResponse(response ConnectCoreV1D
 		return nil
 
 	case *ConnectCoreV1DeleteNamespacedPodProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -57,6 +65,9 @@ func encodeConnectCoreV1DeleteNamespacedPodProxyResponse(response ConnectCoreV1D
 func encodeConnectCoreV1DeleteNamespacedPodProxyWithPathResponse(response ConnectCoreV1DeleteNamespacedPodProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1DeleteNamespacedPodProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -86,6 +97,9 @@ func encodeConnectCoreV1DeleteNamespacedPodProxyWithPathResponse(response Connec
 		return nil
 
 	case *ConnectCoreV1DeleteNamespacedPodProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -98,6 +112,9 @@ func encodeConnectCoreV1DeleteNamespacedPodProxyWithPathResponse(response Connec
 func encodeConnectCoreV1DeleteNamespacedServiceProxyResponse(response ConnectCoreV1DeleteNamespacedServiceProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1DeleteNamespacedServiceProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -127,6 +144,9 @@ func encodeConnectCoreV1DeleteNamespacedServiceProxyResponse(response ConnectCor
 		return nil
 
 	case *ConnectCoreV1DeleteNamespacedServiceProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -139,6 +159,9 @@ func encodeConnectCoreV1DeleteNamespacedServiceProxyResponse(response ConnectCor
 func encodeConnectCoreV1DeleteNamespacedServiceProxyWithPathResponse(response ConnectCoreV1DeleteNamespacedServiceProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1DeleteNamespacedServiceProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -168,6 +191,9 @@ func encodeConnectCoreV1DeleteNamespacedServiceProxyWithPathResponse(response Co
 		return nil
 
 	case *ConnectCoreV1DeleteNamespacedServiceProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -180,6 +206,9 @@ func encodeConnectCoreV1DeleteNamespacedServiceProxyWithPathResponse(response Co
 func encodeConnectCoreV1DeleteNodeProxyResponse(response ConnectCoreV1DeleteNodeProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1DeleteNodeProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -209,6 +238,9 @@ func encodeConnectCoreV1DeleteNodeProxyResponse(response ConnectCoreV1DeleteNode
 		return nil
 
 	case *ConnectCoreV1DeleteNodeProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -221,6 +253,9 @@ func encodeConnectCoreV1DeleteNodeProxyResponse(response ConnectCoreV1DeleteNode
 func encodeConnectCoreV1DeleteNodeProxyWithPathResponse(response ConnectCoreV1DeleteNodeProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1DeleteNodeProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -250,6 +285,9 @@ func encodeConnectCoreV1DeleteNodeProxyWithPathResponse(response ConnectCoreV1De
 		return nil
 
 	case *ConnectCoreV1DeleteNodeProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -262,6 +300,9 @@ func encodeConnectCoreV1DeleteNodeProxyWithPathResponse(response ConnectCoreV1De
 func encodeConnectCoreV1GetNamespacedPodAttachResponse(response ConnectCoreV1GetNamespacedPodAttachRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1GetNamespacedPodAttachOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -291,6 +332,9 @@ func encodeConnectCoreV1GetNamespacedPodAttachResponse(response ConnectCoreV1Get
 		return nil
 
 	case *ConnectCoreV1GetNamespacedPodAttachUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -303,6 +347,9 @@ func encodeConnectCoreV1GetNamespacedPodAttachResponse(response ConnectCoreV1Get
 func encodeConnectCoreV1GetNamespacedPodExecResponse(response ConnectCoreV1GetNamespacedPodExecRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1GetNamespacedPodExecOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -332,6 +379,9 @@ func encodeConnectCoreV1GetNamespacedPodExecResponse(response ConnectCoreV1GetNa
 		return nil
 
 	case *ConnectCoreV1GetNamespacedPodExecUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -344,6 +394,9 @@ func encodeConnectCoreV1GetNamespacedPodExecResponse(response ConnectCoreV1GetNa
 func encodeConnectCoreV1GetNamespacedPodPortforwardResponse(response ConnectCoreV1GetNamespacedPodPortforwardRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1GetNamespacedPodPortforwardOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -373,6 +426,9 @@ func encodeConnectCoreV1GetNamespacedPodPortforwardResponse(response ConnectCore
 		return nil
 
 	case *ConnectCoreV1GetNamespacedPodPortforwardUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -385,6 +441,9 @@ func encodeConnectCoreV1GetNamespacedPodPortforwardResponse(response ConnectCore
 func encodeConnectCoreV1GetNamespacedPodProxyResponse(response ConnectCoreV1GetNamespacedPodProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1GetNamespacedPodProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -414,6 +473,9 @@ func encodeConnectCoreV1GetNamespacedPodProxyResponse(response ConnectCoreV1GetN
 		return nil
 
 	case *ConnectCoreV1GetNamespacedPodProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -426,6 +488,9 @@ func encodeConnectCoreV1GetNamespacedPodProxyResponse(response ConnectCoreV1GetN
 func encodeConnectCoreV1GetNamespacedPodProxyWithPathResponse(response ConnectCoreV1GetNamespacedPodProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1GetNamespacedPodProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -455,6 +520,9 @@ func encodeConnectCoreV1GetNamespacedPodProxyWithPathResponse(response ConnectCo
 		return nil
 
 	case *ConnectCoreV1GetNamespacedPodProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -467,6 +535,9 @@ func encodeConnectCoreV1GetNamespacedPodProxyWithPathResponse(response ConnectCo
 func encodeConnectCoreV1GetNamespacedServiceProxyResponse(response ConnectCoreV1GetNamespacedServiceProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1GetNamespacedServiceProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -496,6 +567,9 @@ func encodeConnectCoreV1GetNamespacedServiceProxyResponse(response ConnectCoreV1
 		return nil
 
 	case *ConnectCoreV1GetNamespacedServiceProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -508,6 +582,9 @@ func encodeConnectCoreV1GetNamespacedServiceProxyResponse(response ConnectCoreV1
 func encodeConnectCoreV1GetNamespacedServiceProxyWithPathResponse(response ConnectCoreV1GetNamespacedServiceProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1GetNamespacedServiceProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -537,6 +614,9 @@ func encodeConnectCoreV1GetNamespacedServiceProxyWithPathResponse(response Conne
 		return nil
 
 	case *ConnectCoreV1GetNamespacedServiceProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -549,6 +629,9 @@ func encodeConnectCoreV1GetNamespacedServiceProxyWithPathResponse(response Conne
 func encodeConnectCoreV1GetNodeProxyResponse(response ConnectCoreV1GetNodeProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1GetNodeProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -578,6 +661,9 @@ func encodeConnectCoreV1GetNodeProxyResponse(response ConnectCoreV1GetNodeProxyR
 		return nil
 
 	case *ConnectCoreV1GetNodeProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -590,6 +676,9 @@ func encodeConnectCoreV1GetNodeProxyResponse(response ConnectCoreV1GetNodeProxyR
 func encodeConnectCoreV1GetNodeProxyWithPathResponse(response ConnectCoreV1GetNodeProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1GetNodeProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -619,6 +708,9 @@ func encodeConnectCoreV1GetNodeProxyWithPathResponse(response ConnectCoreV1GetNo
 		return nil
 
 	case *ConnectCoreV1GetNodeProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -631,6 +723,9 @@ func encodeConnectCoreV1GetNodeProxyWithPathResponse(response ConnectCoreV1GetNo
 func encodeConnectCoreV1HeadNamespacedPodProxyResponse(response ConnectCoreV1HeadNamespacedPodProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1HeadNamespacedPodProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -660,6 +755,9 @@ func encodeConnectCoreV1HeadNamespacedPodProxyResponse(response ConnectCoreV1Hea
 		return nil
 
 	case *ConnectCoreV1HeadNamespacedPodProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -672,6 +770,9 @@ func encodeConnectCoreV1HeadNamespacedPodProxyResponse(response ConnectCoreV1Hea
 func encodeConnectCoreV1HeadNamespacedPodProxyWithPathResponse(response ConnectCoreV1HeadNamespacedPodProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1HeadNamespacedPodProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -701,6 +802,9 @@ func encodeConnectCoreV1HeadNamespacedPodProxyWithPathResponse(response ConnectC
 		return nil
 
 	case *ConnectCoreV1HeadNamespacedPodProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -713,6 +817,9 @@ func encodeConnectCoreV1HeadNamespacedPodProxyWithPathResponse(response ConnectC
 func encodeConnectCoreV1HeadNamespacedServiceProxyResponse(response ConnectCoreV1HeadNamespacedServiceProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1HeadNamespacedServiceProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -742,6 +849,9 @@ func encodeConnectCoreV1HeadNamespacedServiceProxyResponse(response ConnectCoreV
 		return nil
 
 	case *ConnectCoreV1HeadNamespacedServiceProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -754,6 +864,9 @@ func encodeConnectCoreV1HeadNamespacedServiceProxyResponse(response ConnectCoreV
 func encodeConnectCoreV1HeadNamespacedServiceProxyWithPathResponse(response ConnectCoreV1HeadNamespacedServiceProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1HeadNamespacedServiceProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -783,6 +896,9 @@ func encodeConnectCoreV1HeadNamespacedServiceProxyWithPathResponse(response Conn
 		return nil
 
 	case *ConnectCoreV1HeadNamespacedServiceProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -795,6 +911,9 @@ func encodeConnectCoreV1HeadNamespacedServiceProxyWithPathResponse(response Conn
 func encodeConnectCoreV1HeadNodeProxyResponse(response ConnectCoreV1HeadNodeProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1HeadNodeProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -824,6 +943,9 @@ func encodeConnectCoreV1HeadNodeProxyResponse(response ConnectCoreV1HeadNodeProx
 		return nil
 
 	case *ConnectCoreV1HeadNodeProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -836,6 +958,9 @@ func encodeConnectCoreV1HeadNodeProxyResponse(response ConnectCoreV1HeadNodeProx
 func encodeConnectCoreV1HeadNodeProxyWithPathResponse(response ConnectCoreV1HeadNodeProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1HeadNodeProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -865,6 +990,9 @@ func encodeConnectCoreV1HeadNodeProxyWithPathResponse(response ConnectCoreV1Head
 		return nil
 
 	case *ConnectCoreV1HeadNodeProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -877,6 +1005,9 @@ func encodeConnectCoreV1HeadNodeProxyWithPathResponse(response ConnectCoreV1Head
 func encodeConnectCoreV1OptionsNamespacedPodProxyResponse(response ConnectCoreV1OptionsNamespacedPodProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1OptionsNamespacedPodProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -906,6 +1037,9 @@ func encodeConnectCoreV1OptionsNamespacedPodProxyResponse(response ConnectCoreV1
 		return nil
 
 	case *ConnectCoreV1OptionsNamespacedPodProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -918,6 +1052,9 @@ func encodeConnectCoreV1OptionsNamespacedPodProxyResponse(response ConnectCoreV1
 func encodeConnectCoreV1OptionsNamespacedPodProxyWithPathResponse(response ConnectCoreV1OptionsNamespacedPodProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1OptionsNamespacedPodProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -947,6 +1084,9 @@ func encodeConnectCoreV1OptionsNamespacedPodProxyWithPathResponse(response Conne
 		return nil
 
 	case *ConnectCoreV1OptionsNamespacedPodProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -959,6 +1099,9 @@ func encodeConnectCoreV1OptionsNamespacedPodProxyWithPathResponse(response Conne
 func encodeConnectCoreV1OptionsNamespacedServiceProxyResponse(response ConnectCoreV1OptionsNamespacedServiceProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1OptionsNamespacedServiceProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -988,6 +1131,9 @@ func encodeConnectCoreV1OptionsNamespacedServiceProxyResponse(response ConnectCo
 		return nil
 
 	case *ConnectCoreV1OptionsNamespacedServiceProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1000,6 +1146,9 @@ func encodeConnectCoreV1OptionsNamespacedServiceProxyResponse(response ConnectCo
 func encodeConnectCoreV1OptionsNamespacedServiceProxyWithPathResponse(response ConnectCoreV1OptionsNamespacedServiceProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1OptionsNamespacedServiceProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1029,6 +1178,9 @@ func encodeConnectCoreV1OptionsNamespacedServiceProxyWithPathResponse(response C
 		return nil
 
 	case *ConnectCoreV1OptionsNamespacedServiceProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1041,6 +1193,9 @@ func encodeConnectCoreV1OptionsNamespacedServiceProxyWithPathResponse(response C
 func encodeConnectCoreV1OptionsNodeProxyResponse(response ConnectCoreV1OptionsNodeProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1OptionsNodeProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1070,6 +1225,9 @@ func encodeConnectCoreV1OptionsNodeProxyResponse(response ConnectCoreV1OptionsNo
 		return nil
 
 	case *ConnectCoreV1OptionsNodeProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1082,6 +1240,9 @@ func encodeConnectCoreV1OptionsNodeProxyResponse(response ConnectCoreV1OptionsNo
 func encodeConnectCoreV1OptionsNodeProxyWithPathResponse(response ConnectCoreV1OptionsNodeProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1OptionsNodeProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1111,6 +1272,9 @@ func encodeConnectCoreV1OptionsNodeProxyWithPathResponse(response ConnectCoreV1O
 		return nil
 
 	case *ConnectCoreV1OptionsNodeProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1123,6 +1287,9 @@ func encodeConnectCoreV1OptionsNodeProxyWithPathResponse(response ConnectCoreV1O
 func encodeConnectCoreV1PatchNamespacedPodProxyResponse(response ConnectCoreV1PatchNamespacedPodProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PatchNamespacedPodProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1152,6 +1319,9 @@ func encodeConnectCoreV1PatchNamespacedPodProxyResponse(response ConnectCoreV1Pa
 		return nil
 
 	case *ConnectCoreV1PatchNamespacedPodProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1164,6 +1334,9 @@ func encodeConnectCoreV1PatchNamespacedPodProxyResponse(response ConnectCoreV1Pa
 func encodeConnectCoreV1PatchNamespacedPodProxyWithPathResponse(response ConnectCoreV1PatchNamespacedPodProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PatchNamespacedPodProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1193,6 +1366,9 @@ func encodeConnectCoreV1PatchNamespacedPodProxyWithPathResponse(response Connect
 		return nil
 
 	case *ConnectCoreV1PatchNamespacedPodProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1205,6 +1381,9 @@ func encodeConnectCoreV1PatchNamespacedPodProxyWithPathResponse(response Connect
 func encodeConnectCoreV1PatchNamespacedServiceProxyResponse(response ConnectCoreV1PatchNamespacedServiceProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PatchNamespacedServiceProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1234,6 +1413,9 @@ func encodeConnectCoreV1PatchNamespacedServiceProxyResponse(response ConnectCore
 		return nil
 
 	case *ConnectCoreV1PatchNamespacedServiceProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1246,6 +1428,9 @@ func encodeConnectCoreV1PatchNamespacedServiceProxyResponse(response ConnectCore
 func encodeConnectCoreV1PatchNamespacedServiceProxyWithPathResponse(response ConnectCoreV1PatchNamespacedServiceProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PatchNamespacedServiceProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1275,6 +1460,9 @@ func encodeConnectCoreV1PatchNamespacedServiceProxyWithPathResponse(response Con
 		return nil
 
 	case *ConnectCoreV1PatchNamespacedServiceProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1287,6 +1475,9 @@ func encodeConnectCoreV1PatchNamespacedServiceProxyWithPathResponse(response Con
 func encodeConnectCoreV1PatchNodeProxyResponse(response ConnectCoreV1PatchNodeProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PatchNodeProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1316,6 +1507,9 @@ func encodeConnectCoreV1PatchNodeProxyResponse(response ConnectCoreV1PatchNodePr
 		return nil
 
 	case *ConnectCoreV1PatchNodeProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1328,6 +1522,9 @@ func encodeConnectCoreV1PatchNodeProxyResponse(response ConnectCoreV1PatchNodePr
 func encodeConnectCoreV1PatchNodeProxyWithPathResponse(response ConnectCoreV1PatchNodeProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PatchNodeProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1357,6 +1554,9 @@ func encodeConnectCoreV1PatchNodeProxyWithPathResponse(response ConnectCoreV1Pat
 		return nil
 
 	case *ConnectCoreV1PatchNodeProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1369,6 +1569,9 @@ func encodeConnectCoreV1PatchNodeProxyWithPathResponse(response ConnectCoreV1Pat
 func encodeConnectCoreV1PostNamespacedPodAttachResponse(response ConnectCoreV1PostNamespacedPodAttachRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PostNamespacedPodAttachOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1398,6 +1601,9 @@ func encodeConnectCoreV1PostNamespacedPodAttachResponse(response ConnectCoreV1Po
 		return nil
 
 	case *ConnectCoreV1PostNamespacedPodAttachUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1410,6 +1616,9 @@ func encodeConnectCoreV1PostNamespacedPodAttachResponse(response ConnectCoreV1Po
 func encodeConnectCoreV1PostNamespacedPodExecResponse(response ConnectCoreV1PostNamespacedPodExecRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PostNamespacedPodExecOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1439,6 +1648,9 @@ func encodeConnectCoreV1PostNamespacedPodExecResponse(response ConnectCoreV1Post
 		return nil
 
 	case *ConnectCoreV1PostNamespacedPodExecUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1451,6 +1663,9 @@ func encodeConnectCoreV1PostNamespacedPodExecResponse(response ConnectCoreV1Post
 func encodeConnectCoreV1PostNamespacedPodPortforwardResponse(response ConnectCoreV1PostNamespacedPodPortforwardRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PostNamespacedPodPortforwardOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1480,6 +1695,9 @@ func encodeConnectCoreV1PostNamespacedPodPortforwardResponse(response ConnectCor
 		return nil
 
 	case *ConnectCoreV1PostNamespacedPodPortforwardUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1492,6 +1710,9 @@ func encodeConnectCoreV1PostNamespacedPodPortforwardResponse(response ConnectCor
 func encodeConnectCoreV1PostNamespacedPodProxyResponse(response ConnectCoreV1PostNamespacedPodProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PostNamespacedPodProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1521,6 +1742,9 @@ func encodeConnectCoreV1PostNamespacedPodProxyResponse(response ConnectCoreV1Pos
 		return nil
 
 	case *ConnectCoreV1PostNamespacedPodProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1533,6 +1757,9 @@ func encodeConnectCoreV1PostNamespacedPodProxyResponse(response ConnectCoreV1Pos
 func encodeConnectCoreV1PostNamespacedPodProxyWithPathResponse(response ConnectCoreV1PostNamespacedPodProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PostNamespacedPodProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1562,6 +1789,9 @@ func encodeConnectCoreV1PostNamespacedPodProxyWithPathResponse(response ConnectC
 		return nil
 
 	case *ConnectCoreV1PostNamespacedPodProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1574,6 +1804,9 @@ func encodeConnectCoreV1PostNamespacedPodProxyWithPathResponse(response ConnectC
 func encodeConnectCoreV1PostNamespacedServiceProxyResponse(response ConnectCoreV1PostNamespacedServiceProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PostNamespacedServiceProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1603,6 +1836,9 @@ func encodeConnectCoreV1PostNamespacedServiceProxyResponse(response ConnectCoreV
 		return nil
 
 	case *ConnectCoreV1PostNamespacedServiceProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1615,6 +1851,9 @@ func encodeConnectCoreV1PostNamespacedServiceProxyResponse(response ConnectCoreV
 func encodeConnectCoreV1PostNamespacedServiceProxyWithPathResponse(response ConnectCoreV1PostNamespacedServiceProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PostNamespacedServiceProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1644,6 +1883,9 @@ func encodeConnectCoreV1PostNamespacedServiceProxyWithPathResponse(response Conn
 		return nil
 
 	case *ConnectCoreV1PostNamespacedServiceProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1656,6 +1898,9 @@ func encodeConnectCoreV1PostNamespacedServiceProxyWithPathResponse(response Conn
 func encodeConnectCoreV1PostNodeProxyResponse(response ConnectCoreV1PostNodeProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PostNodeProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1685,6 +1930,9 @@ func encodeConnectCoreV1PostNodeProxyResponse(response ConnectCoreV1PostNodeProx
 		return nil
 
 	case *ConnectCoreV1PostNodeProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1697,6 +1945,9 @@ func encodeConnectCoreV1PostNodeProxyResponse(response ConnectCoreV1PostNodeProx
 func encodeConnectCoreV1PostNodeProxyWithPathResponse(response ConnectCoreV1PostNodeProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PostNodeProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1726,6 +1977,9 @@ func encodeConnectCoreV1PostNodeProxyWithPathResponse(response ConnectCoreV1Post
 		return nil
 
 	case *ConnectCoreV1PostNodeProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1738,6 +1992,9 @@ func encodeConnectCoreV1PostNodeProxyWithPathResponse(response ConnectCoreV1Post
 func encodeConnectCoreV1PutNamespacedPodProxyResponse(response ConnectCoreV1PutNamespacedPodProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PutNamespacedPodProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1767,6 +2024,9 @@ func encodeConnectCoreV1PutNamespacedPodProxyResponse(response ConnectCoreV1PutN
 		return nil
 
 	case *ConnectCoreV1PutNamespacedPodProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1779,6 +2039,9 @@ func encodeConnectCoreV1PutNamespacedPodProxyResponse(response ConnectCoreV1PutN
 func encodeConnectCoreV1PutNamespacedPodProxyWithPathResponse(response ConnectCoreV1PutNamespacedPodProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PutNamespacedPodProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1808,6 +2071,9 @@ func encodeConnectCoreV1PutNamespacedPodProxyWithPathResponse(response ConnectCo
 		return nil
 
 	case *ConnectCoreV1PutNamespacedPodProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1820,6 +2086,9 @@ func encodeConnectCoreV1PutNamespacedPodProxyWithPathResponse(response ConnectCo
 func encodeConnectCoreV1PutNamespacedServiceProxyResponse(response ConnectCoreV1PutNamespacedServiceProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PutNamespacedServiceProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1849,6 +2118,9 @@ func encodeConnectCoreV1PutNamespacedServiceProxyResponse(response ConnectCoreV1
 		return nil
 
 	case *ConnectCoreV1PutNamespacedServiceProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1861,6 +2133,9 @@ func encodeConnectCoreV1PutNamespacedServiceProxyResponse(response ConnectCoreV1
 func encodeConnectCoreV1PutNamespacedServiceProxyWithPathResponse(response ConnectCoreV1PutNamespacedServiceProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PutNamespacedServiceProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1890,6 +2165,9 @@ func encodeConnectCoreV1PutNamespacedServiceProxyWithPathResponse(response Conne
 		return nil
 
 	case *ConnectCoreV1PutNamespacedServiceProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1902,6 +2180,9 @@ func encodeConnectCoreV1PutNamespacedServiceProxyWithPathResponse(response Conne
 func encodeConnectCoreV1PutNodeProxyResponse(response ConnectCoreV1PutNodeProxyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PutNodeProxyOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1931,6 +2212,9 @@ func encodeConnectCoreV1PutNodeProxyResponse(response ConnectCoreV1PutNodeProxyR
 		return nil
 
 	case *ConnectCoreV1PutNodeProxyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1943,6 +2227,9 @@ func encodeConnectCoreV1PutNodeProxyResponse(response ConnectCoreV1PutNodeProxyR
 func encodeConnectCoreV1PutNodeProxyWithPathResponse(response ConnectCoreV1PutNodeProxyWithPathRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ConnectCoreV1PutNodeProxyWithPathOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -1972,6 +2259,9 @@ func encodeConnectCoreV1PutNodeProxyWithPathResponse(response ConnectCoreV1PutNo
 		return nil
 
 	case *ConnectCoreV1PutNodeProxyWithPathUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -1984,18 +2274,26 @@ func encodeConnectCoreV1PutNodeProxyWithPathResponse(response ConnectCoreV1PutNo
 func encodeGetAPIVersionsResponse(response GetAPIVersionsRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroupList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAPIVersionsUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2008,18 +2306,26 @@ func encodeGetAPIVersionsResponse(response GetAPIVersionsRes, w http.ResponseWri
 func encodeGetAdmissionregistrationAPIGroupResponse(response GetAdmissionregistrationAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAdmissionregistrationAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2032,18 +2338,26 @@ func encodeGetAdmissionregistrationAPIGroupResponse(response GetAdmissionregistr
 func encodeGetAdmissionregistrationV1APIResourcesResponse(response GetAdmissionregistrationV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAdmissionregistrationV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2056,18 +2370,26 @@ func encodeGetAdmissionregistrationV1APIResourcesResponse(response GetAdmissionr
 func encodeGetApiextensionsAPIGroupResponse(response GetApiextensionsAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetApiextensionsAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2080,18 +2402,26 @@ func encodeGetApiextensionsAPIGroupResponse(response GetApiextensionsAPIGroupRes
 func encodeGetApiextensionsV1APIResourcesResponse(response GetApiextensionsV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetApiextensionsV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2104,18 +2434,26 @@ func encodeGetApiextensionsV1APIResourcesResponse(response GetApiextensionsV1API
 func encodeGetApiregistrationAPIGroupResponse(response GetApiregistrationAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetApiregistrationAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2128,18 +2466,26 @@ func encodeGetApiregistrationAPIGroupResponse(response GetApiregistrationAPIGrou
 func encodeGetApiregistrationV1APIResourcesResponse(response GetApiregistrationV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetApiregistrationV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2152,18 +2498,26 @@ func encodeGetApiregistrationV1APIResourcesResponse(response GetApiregistrationV
 func encodeGetAppsAPIGroupResponse(response GetAppsAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAppsAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2176,18 +2530,26 @@ func encodeGetAppsAPIGroupResponse(response GetAppsAPIGroupRes, w http.ResponseW
 func encodeGetAppsV1APIResourcesResponse(response GetAppsV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAppsV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2200,18 +2562,26 @@ func encodeGetAppsV1APIResourcesResponse(response GetAppsV1APIResourcesRes, w ht
 func encodeGetAuthenticationAPIGroupResponse(response GetAuthenticationAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAuthenticationAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2224,18 +2594,26 @@ func encodeGetAuthenticationAPIGroupResponse(response GetAuthenticationAPIGroupR
 func encodeGetAuthenticationV1APIResourcesResponse(response GetAuthenticationV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAuthenticationV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2248,18 +2626,26 @@ func encodeGetAuthenticationV1APIResourcesResponse(response GetAuthenticationV1A
 func encodeGetAuthorizationAPIGroupResponse(response GetAuthorizationAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAuthorizationAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2272,18 +2658,26 @@ func encodeGetAuthorizationAPIGroupResponse(response GetAuthorizationAPIGroupRes
 func encodeGetAuthorizationV1APIResourcesResponse(response GetAuthorizationV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAuthorizationV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2296,18 +2690,26 @@ func encodeGetAuthorizationV1APIResourcesResponse(response GetAuthorizationV1API
 func encodeGetAutoscalingAPIGroupResponse(response GetAutoscalingAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAutoscalingAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2320,18 +2722,26 @@ func encodeGetAutoscalingAPIGroupResponse(response GetAutoscalingAPIGroupRes, w 
 func encodeGetAutoscalingV1APIResourcesResponse(response GetAutoscalingV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAutoscalingV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2344,18 +2754,26 @@ func encodeGetAutoscalingV1APIResourcesResponse(response GetAutoscalingV1APIReso
 func encodeGetAutoscalingV2beta1APIResourcesResponse(response GetAutoscalingV2beta1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAutoscalingV2beta1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2368,18 +2786,26 @@ func encodeGetAutoscalingV2beta1APIResourcesResponse(response GetAutoscalingV2be
 func encodeGetAutoscalingV2beta2APIResourcesResponse(response GetAutoscalingV2beta2APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetAutoscalingV2beta2APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2392,18 +2818,26 @@ func encodeGetAutoscalingV2beta2APIResourcesResponse(response GetAutoscalingV2be
 func encodeGetBatchAPIGroupResponse(response GetBatchAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetBatchAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2416,18 +2850,26 @@ func encodeGetBatchAPIGroupResponse(response GetBatchAPIGroupRes, w http.Respons
 func encodeGetBatchV1APIResourcesResponse(response GetBatchV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetBatchV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2440,18 +2882,26 @@ func encodeGetBatchV1APIResourcesResponse(response GetBatchV1APIResourcesRes, w 
 func encodeGetBatchV1beta1APIResourcesResponse(response GetBatchV1beta1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetBatchV1beta1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2464,18 +2914,26 @@ func encodeGetBatchV1beta1APIResourcesResponse(response GetBatchV1beta1APIResour
 func encodeGetCertificatesAPIGroupResponse(response GetCertificatesAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetCertificatesAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2488,18 +2946,26 @@ func encodeGetCertificatesAPIGroupResponse(response GetCertificatesAPIGroupRes, 
 func encodeGetCertificatesV1APIResourcesResponse(response GetCertificatesV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetCertificatesV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2512,18 +2978,26 @@ func encodeGetCertificatesV1APIResourcesResponse(response GetCertificatesV1APIRe
 func encodeGetCodeVersionResponse(response GetCodeVersionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgVersionInfo:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetCodeVersionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2536,18 +3010,26 @@ func encodeGetCodeVersionResponse(response GetCodeVersionRes, w http.ResponseWri
 func encodeGetCoordinationAPIGroupResponse(response GetCoordinationAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetCoordinationAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2560,18 +3042,26 @@ func encodeGetCoordinationAPIGroupResponse(response GetCoordinationAPIGroupRes, 
 func encodeGetCoordinationV1APIResourcesResponse(response GetCoordinationV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetCoordinationV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2584,18 +3074,26 @@ func encodeGetCoordinationV1APIResourcesResponse(response GetCoordinationV1APIRe
 func encodeGetCoreAPIVersionsResponse(response GetCoreAPIVersionsRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIVersions:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetCoreAPIVersionsUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2608,18 +3106,26 @@ func encodeGetCoreAPIVersionsResponse(response GetCoreAPIVersionsRes, w http.Res
 func encodeGetCoreV1APIResourcesResponse(response GetCoreV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetCoreV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2632,18 +3138,26 @@ func encodeGetCoreV1APIResourcesResponse(response GetCoreV1APIResourcesRes, w ht
 func encodeGetDiscoveryAPIGroupResponse(response GetDiscoveryAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetDiscoveryAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2656,18 +3170,26 @@ func encodeGetDiscoveryAPIGroupResponse(response GetDiscoveryAPIGroupRes, w http
 func encodeGetDiscoveryV1APIResourcesResponse(response GetDiscoveryV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetDiscoveryV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2680,18 +3202,26 @@ func encodeGetDiscoveryV1APIResourcesResponse(response GetDiscoveryV1APIResource
 func encodeGetDiscoveryV1beta1APIResourcesResponse(response GetDiscoveryV1beta1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetDiscoveryV1beta1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2704,18 +3234,26 @@ func encodeGetDiscoveryV1beta1APIResourcesResponse(response GetDiscoveryV1beta1A
 func encodeGetEventsAPIGroupResponse(response GetEventsAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetEventsAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2728,18 +3266,26 @@ func encodeGetEventsAPIGroupResponse(response GetEventsAPIGroupRes, w http.Respo
 func encodeGetEventsV1APIResourcesResponse(response GetEventsV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetEventsV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2752,18 +3298,26 @@ func encodeGetEventsV1APIResourcesResponse(response GetEventsV1APIResourcesRes, 
 func encodeGetEventsV1beta1APIResourcesResponse(response GetEventsV1beta1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetEventsV1beta1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2776,18 +3330,26 @@ func encodeGetEventsV1beta1APIResourcesResponse(response GetEventsV1beta1APIReso
 func encodeGetFlowcontrolApiserverAPIGroupResponse(response GetFlowcontrolApiserverAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetFlowcontrolApiserverAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2800,18 +3362,26 @@ func encodeGetFlowcontrolApiserverAPIGroupResponse(response GetFlowcontrolApiser
 func encodeGetFlowcontrolApiserverV1beta1APIResourcesResponse(response GetFlowcontrolApiserverV1beta1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetFlowcontrolApiserverV1beta1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2824,18 +3394,26 @@ func encodeGetFlowcontrolApiserverV1beta1APIResourcesResponse(response GetFlowco
 func encodeGetFlowcontrolApiserverV1beta2APIResourcesResponse(response GetFlowcontrolApiserverV1beta2APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetFlowcontrolApiserverV1beta2APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2848,18 +3426,26 @@ func encodeGetFlowcontrolApiserverV1beta2APIResourcesResponse(response GetFlowco
 func encodeGetInternalApiserverAPIGroupResponse(response GetInternalApiserverAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetInternalApiserverAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2872,18 +3458,26 @@ func encodeGetInternalApiserverAPIGroupResponse(response GetInternalApiserverAPI
 func encodeGetInternalApiserverV1alpha1APIResourcesResponse(response GetInternalApiserverV1alpha1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetInternalApiserverV1alpha1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2896,18 +3490,26 @@ func encodeGetInternalApiserverV1alpha1APIResourcesResponse(response GetInternal
 func encodeGetNetworkingAPIGroupResponse(response GetNetworkingAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetNetworkingAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2920,18 +3522,26 @@ func encodeGetNetworkingAPIGroupResponse(response GetNetworkingAPIGroupRes, w ht
 func encodeGetNetworkingV1APIResourcesResponse(response GetNetworkingV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetNetworkingV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2944,18 +3554,26 @@ func encodeGetNetworkingV1APIResourcesResponse(response GetNetworkingV1APIResour
 func encodeGetNodeAPIGroupResponse(response GetNodeAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetNodeAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2968,18 +3586,26 @@ func encodeGetNodeAPIGroupResponse(response GetNodeAPIGroupRes, w http.ResponseW
 func encodeGetNodeV1APIResourcesResponse(response GetNodeV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetNodeV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -2992,18 +3618,26 @@ func encodeGetNodeV1APIResourcesResponse(response GetNodeV1APIResourcesRes, w ht
 func encodeGetNodeV1alpha1APIResourcesResponse(response GetNodeV1alpha1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetNodeV1alpha1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3016,18 +3650,26 @@ func encodeGetNodeV1alpha1APIResourcesResponse(response GetNodeV1alpha1APIResour
 func encodeGetNodeV1beta1APIResourcesResponse(response GetNodeV1beta1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetNodeV1beta1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3040,18 +3682,26 @@ func encodeGetNodeV1beta1APIResourcesResponse(response GetNodeV1beta1APIResource
 func encodeGetPolicyAPIGroupResponse(response GetPolicyAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetPolicyAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3064,18 +3714,26 @@ func encodeGetPolicyAPIGroupResponse(response GetPolicyAPIGroupRes, w http.Respo
 func encodeGetPolicyV1APIResourcesResponse(response GetPolicyV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetPolicyV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3088,18 +3746,26 @@ func encodeGetPolicyV1APIResourcesResponse(response GetPolicyV1APIResourcesRes, 
 func encodeGetPolicyV1beta1APIResourcesResponse(response GetPolicyV1beta1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetPolicyV1beta1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3112,18 +3778,26 @@ func encodeGetPolicyV1beta1APIResourcesResponse(response GetPolicyV1beta1APIReso
 func encodeGetRbacAuthorizationAPIGroupResponse(response GetRbacAuthorizationAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetRbacAuthorizationAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3136,18 +3810,26 @@ func encodeGetRbacAuthorizationAPIGroupResponse(response GetRbacAuthorizationAPI
 func encodeGetRbacAuthorizationV1APIResourcesResponse(response GetRbacAuthorizationV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetRbacAuthorizationV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3160,18 +3842,26 @@ func encodeGetRbacAuthorizationV1APIResourcesResponse(response GetRbacAuthorizat
 func encodeGetSchedulingAPIGroupResponse(response GetSchedulingAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetSchedulingAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3184,18 +3874,26 @@ func encodeGetSchedulingAPIGroupResponse(response GetSchedulingAPIGroupRes, w ht
 func encodeGetSchedulingV1APIResourcesResponse(response GetSchedulingV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetSchedulingV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3208,18 +3906,26 @@ func encodeGetSchedulingV1APIResourcesResponse(response GetSchedulingV1APIResour
 func encodeGetServiceAccountIssuerOpenIDConfigurationResponse(response GetServiceAccountIssuerOpenIDConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *GetServiceAccountIssuerOpenIDConfigurationOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetServiceAccountIssuerOpenIDConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3232,18 +3938,26 @@ func encodeGetServiceAccountIssuerOpenIDConfigurationResponse(response GetServic
 func encodeGetServiceAccountIssuerOpenIDKeysetResponse(response GetServiceAccountIssuerOpenIDKeysetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *GetServiceAccountIssuerOpenIDKeysetOKApplicationJwkSetJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/jwk-set+json")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetServiceAccountIssuerOpenIDKeysetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3256,18 +3970,26 @@ func encodeGetServiceAccountIssuerOpenIDKeysetResponse(response GetServiceAccoun
 func encodeGetStorageAPIGroupResponse(response GetStorageAPIGroupRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIGroup:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetStorageAPIGroupUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3280,18 +4002,26 @@ func encodeGetStorageAPIGroupResponse(response GetStorageAPIGroupRes, w http.Res
 func encodeGetStorageV1APIResourcesResponse(response GetStorageV1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetStorageV1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3304,18 +4034,26 @@ func encodeGetStorageV1APIResourcesResponse(response GetStorageV1APIResourcesRes
 func encodeGetStorageV1alpha1APIResourcesResponse(response GetStorageV1alpha1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetStorageV1alpha1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3328,18 +4066,26 @@ func encodeGetStorageV1alpha1APIResourcesResponse(response GetStorageV1alpha1API
 func encodeGetStorageV1beta1APIResourcesResponse(response GetStorageV1beta1APIResourcesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1APIResourceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetStorageV1beta1APIResourcesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3352,18 +4098,26 @@ func encodeGetStorageV1beta1APIResourcesResponse(response GetStorageV1beta1APIRe
 func encodeListAdmissionregistrationV1MutatingWebhookConfigurationResponse(response ListAdmissionregistrationV1MutatingWebhookConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAdmissionregistrationV1MutatingWebhookConfigurationList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAdmissionregistrationV1MutatingWebhookConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3376,18 +4130,26 @@ func encodeListAdmissionregistrationV1MutatingWebhookConfigurationResponse(respo
 func encodeListAdmissionregistrationV1ValidatingWebhookConfigurationResponse(response ListAdmissionregistrationV1ValidatingWebhookConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAdmissionregistrationV1ValidatingWebhookConfigurationList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAdmissionregistrationV1ValidatingWebhookConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3400,18 +4162,26 @@ func encodeListAdmissionregistrationV1ValidatingWebhookConfigurationResponse(res
 func encodeListApiextensionsV1CustomResourceDefinitionResponse(response ListApiextensionsV1CustomResourceDefinitionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinitionList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListApiextensionsV1CustomResourceDefinitionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3424,18 +4194,26 @@ func encodeListApiextensionsV1CustomResourceDefinitionResponse(response ListApie
 func encodeListApiregistrationV1APIServiceResponse(response ListApiregistrationV1APIServiceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sKubeAggregatorPkgApisApiregistrationV1APIServiceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListApiregistrationV1APIServiceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3448,18 +4226,26 @@ func encodeListApiregistrationV1APIServiceResponse(response ListApiregistrationV
 func encodeListAppsV1ControllerRevisionForAllNamespacesResponse(response ListAppsV1ControllerRevisionForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1ControllerRevisionList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1ControllerRevisionForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3472,18 +4258,26 @@ func encodeListAppsV1ControllerRevisionForAllNamespacesResponse(response ListApp
 func encodeListAppsV1DaemonSetForAllNamespacesResponse(response ListAppsV1DaemonSetForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1DaemonSetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1DaemonSetForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3496,18 +4290,26 @@ func encodeListAppsV1DaemonSetForAllNamespacesResponse(response ListAppsV1Daemon
 func encodeListAppsV1DeploymentForAllNamespacesResponse(response ListAppsV1DeploymentForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1DeploymentList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1DeploymentForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3520,18 +4322,26 @@ func encodeListAppsV1DeploymentForAllNamespacesResponse(response ListAppsV1Deplo
 func encodeListAppsV1NamespacedControllerRevisionResponse(response ListAppsV1NamespacedControllerRevisionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1ControllerRevisionList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1NamespacedControllerRevisionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3544,18 +4354,26 @@ func encodeListAppsV1NamespacedControllerRevisionResponse(response ListAppsV1Nam
 func encodeListAppsV1NamespacedDaemonSetResponse(response ListAppsV1NamespacedDaemonSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1DaemonSetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1NamespacedDaemonSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3568,18 +4386,26 @@ func encodeListAppsV1NamespacedDaemonSetResponse(response ListAppsV1NamespacedDa
 func encodeListAppsV1NamespacedDeploymentResponse(response ListAppsV1NamespacedDeploymentRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1DeploymentList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1NamespacedDeploymentUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3592,18 +4418,26 @@ func encodeListAppsV1NamespacedDeploymentResponse(response ListAppsV1NamespacedD
 func encodeListAppsV1NamespacedReplicaSetResponse(response ListAppsV1NamespacedReplicaSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1ReplicaSetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1NamespacedReplicaSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3616,18 +4450,26 @@ func encodeListAppsV1NamespacedReplicaSetResponse(response ListAppsV1NamespacedR
 func encodeListAppsV1NamespacedStatefulSetResponse(response ListAppsV1NamespacedStatefulSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1StatefulSetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1NamespacedStatefulSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3640,18 +4482,26 @@ func encodeListAppsV1NamespacedStatefulSetResponse(response ListAppsV1Namespaced
 func encodeListAppsV1ReplicaSetForAllNamespacesResponse(response ListAppsV1ReplicaSetForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1ReplicaSetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1ReplicaSetForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3664,18 +4514,26 @@ func encodeListAppsV1ReplicaSetForAllNamespacesResponse(response ListAppsV1Repli
 func encodeListAppsV1StatefulSetForAllNamespacesResponse(response ListAppsV1StatefulSetForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1StatefulSetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAppsV1StatefulSetForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3688,18 +4546,26 @@ func encodeListAppsV1StatefulSetForAllNamespacesResponse(response ListAppsV1Stat
 func encodeListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesResponse(response ListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV1HorizontalPodAutoscalerList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3712,18 +4578,26 @@ func encodeListAutoscalingV1HorizontalPodAutoscalerForAllNamespacesResponse(resp
 func encodeListAutoscalingV1NamespacedHorizontalPodAutoscalerResponse(response ListAutoscalingV1NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV1HorizontalPodAutoscalerList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAutoscalingV1NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3736,18 +4610,26 @@ func encodeListAutoscalingV1NamespacedHorizontalPodAutoscalerResponse(response L
 func encodeListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesResponse(response ListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV2beta1HorizontalPodAutoscalerList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3760,18 +4642,26 @@ func encodeListAutoscalingV2beta1HorizontalPodAutoscalerForAllNamespacesResponse
 func encodeListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerResponse(response ListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV2beta1HorizontalPodAutoscalerList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3784,18 +4674,26 @@ func encodeListAutoscalingV2beta1NamespacedHorizontalPodAutoscalerResponse(respo
 func encodeListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesResponse(response ListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV2beta2HorizontalPodAutoscalerList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3808,18 +4706,26 @@ func encodeListAutoscalingV2beta2HorizontalPodAutoscalerForAllNamespacesResponse
 func encodeListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerResponse(response ListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV2beta2HorizontalPodAutoscalerList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3832,18 +4738,26 @@ func encodeListAutoscalingV2beta2NamespacedHorizontalPodAutoscalerResponse(respo
 func encodeListBatchV1CronJobForAllNamespacesResponse(response ListBatchV1CronJobForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1CronJobList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListBatchV1CronJobForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3856,18 +4770,26 @@ func encodeListBatchV1CronJobForAllNamespacesResponse(response ListBatchV1CronJo
 func encodeListBatchV1JobForAllNamespacesResponse(response ListBatchV1JobForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1JobList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListBatchV1JobForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3880,18 +4802,26 @@ func encodeListBatchV1JobForAllNamespacesResponse(response ListBatchV1JobForAllN
 func encodeListBatchV1NamespacedCronJobResponse(response ListBatchV1NamespacedCronJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1CronJobList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListBatchV1NamespacedCronJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3904,18 +4834,26 @@ func encodeListBatchV1NamespacedCronJobResponse(response ListBatchV1NamespacedCr
 func encodeListBatchV1NamespacedJobResponse(response ListBatchV1NamespacedJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1JobList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListBatchV1NamespacedJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3928,18 +4866,26 @@ func encodeListBatchV1NamespacedJobResponse(response ListBatchV1NamespacedJobRes
 func encodeListBatchV1beta1CronJobForAllNamespacesResponse(response ListBatchV1beta1CronJobForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1beta1CronJobList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListBatchV1beta1CronJobForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3952,18 +4898,26 @@ func encodeListBatchV1beta1CronJobForAllNamespacesResponse(response ListBatchV1b
 func encodeListBatchV1beta1NamespacedCronJobResponse(response ListBatchV1beta1NamespacedCronJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1beta1CronJobList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListBatchV1beta1NamespacedCronJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -3976,18 +4930,26 @@ func encodeListBatchV1beta1NamespacedCronJobResponse(response ListBatchV1beta1Na
 func encodeListCertificatesV1CertificateSigningRequestResponse(response ListCertificatesV1CertificateSigningRequestRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICertificatesV1CertificateSigningRequestList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCertificatesV1CertificateSigningRequestUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4000,18 +4962,26 @@ func encodeListCertificatesV1CertificateSigningRequestResponse(response ListCert
 func encodeListCoordinationV1LeaseForAllNamespacesResponse(response ListCoordinationV1LeaseForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoordinationV1LeaseList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoordinationV1LeaseForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4024,18 +4994,26 @@ func encodeListCoordinationV1LeaseForAllNamespacesResponse(response ListCoordina
 func encodeListCoordinationV1NamespacedLeaseResponse(response ListCoordinationV1NamespacedLeaseRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoordinationV1LeaseList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoordinationV1NamespacedLeaseUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4048,18 +5026,26 @@ func encodeListCoordinationV1NamespacedLeaseResponse(response ListCoordinationV1
 func encodeListCoreV1ComponentStatusResponse(response ListCoreV1ComponentStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ComponentStatusList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1ComponentStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4072,18 +5058,26 @@ func encodeListCoreV1ComponentStatusResponse(response ListCoreV1ComponentStatusR
 func encodeListCoreV1ConfigMapForAllNamespacesResponse(response ListCoreV1ConfigMapForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ConfigMapList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1ConfigMapForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4096,18 +5090,26 @@ func encodeListCoreV1ConfigMapForAllNamespacesResponse(response ListCoreV1Config
 func encodeListCoreV1EndpointsForAllNamespacesResponse(response ListCoreV1EndpointsForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1EndpointsList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1EndpointsForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4120,18 +5122,26 @@ func encodeListCoreV1EndpointsForAllNamespacesResponse(response ListCoreV1Endpoi
 func encodeListCoreV1EventForAllNamespacesResponse(response ListCoreV1EventForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1EventList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1EventForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4144,18 +5154,26 @@ func encodeListCoreV1EventForAllNamespacesResponse(response ListCoreV1EventForAl
 func encodeListCoreV1LimitRangeForAllNamespacesResponse(response ListCoreV1LimitRangeForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1LimitRangeList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1LimitRangeForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4168,18 +5186,26 @@ func encodeListCoreV1LimitRangeForAllNamespacesResponse(response ListCoreV1Limit
 func encodeListCoreV1NamespaceResponse(response ListCoreV1NamespaceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1NamespaceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespaceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4192,18 +5218,26 @@ func encodeListCoreV1NamespaceResponse(response ListCoreV1NamespaceRes, w http.R
 func encodeListCoreV1NamespacedConfigMapResponse(response ListCoreV1NamespacedConfigMapRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ConfigMapList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedConfigMapUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4216,18 +5250,26 @@ func encodeListCoreV1NamespacedConfigMapResponse(response ListCoreV1NamespacedCo
 func encodeListCoreV1NamespacedEndpointsResponse(response ListCoreV1NamespacedEndpointsRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1EndpointsList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedEndpointsUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4240,18 +5282,26 @@ func encodeListCoreV1NamespacedEndpointsResponse(response ListCoreV1NamespacedEn
 func encodeListCoreV1NamespacedEventResponse(response ListCoreV1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1EventList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4264,18 +5314,26 @@ func encodeListCoreV1NamespacedEventResponse(response ListCoreV1NamespacedEventR
 func encodeListCoreV1NamespacedLimitRangeResponse(response ListCoreV1NamespacedLimitRangeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1LimitRangeList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedLimitRangeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4288,18 +5346,26 @@ func encodeListCoreV1NamespacedLimitRangeResponse(response ListCoreV1NamespacedL
 func encodeListCoreV1NamespacedPersistentVolumeClaimResponse(response ListCoreV1NamespacedPersistentVolumeClaimRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PersistentVolumeClaimList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedPersistentVolumeClaimUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4312,18 +5378,26 @@ func encodeListCoreV1NamespacedPersistentVolumeClaimResponse(response ListCoreV1
 func encodeListCoreV1NamespacedPodResponse(response ListCoreV1NamespacedPodRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PodList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedPodUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4336,18 +5410,26 @@ func encodeListCoreV1NamespacedPodResponse(response ListCoreV1NamespacedPodRes, 
 func encodeListCoreV1NamespacedPodTemplateResponse(response ListCoreV1NamespacedPodTemplateRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PodTemplateList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedPodTemplateUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4360,18 +5442,26 @@ func encodeListCoreV1NamespacedPodTemplateResponse(response ListCoreV1Namespaced
 func encodeListCoreV1NamespacedReplicationControllerResponse(response ListCoreV1NamespacedReplicationControllerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ReplicationControllerList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedReplicationControllerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4384,18 +5474,26 @@ func encodeListCoreV1NamespacedReplicationControllerResponse(response ListCoreV1
 func encodeListCoreV1NamespacedResourceQuotaResponse(response ListCoreV1NamespacedResourceQuotaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ResourceQuotaList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedResourceQuotaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4408,18 +5506,26 @@ func encodeListCoreV1NamespacedResourceQuotaResponse(response ListCoreV1Namespac
 func encodeListCoreV1NamespacedSecretResponse(response ListCoreV1NamespacedSecretRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1SecretList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedSecretUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4432,18 +5538,26 @@ func encodeListCoreV1NamespacedSecretResponse(response ListCoreV1NamespacedSecre
 func encodeListCoreV1NamespacedServiceResponse(response ListCoreV1NamespacedServiceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ServiceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedServiceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4456,18 +5570,26 @@ func encodeListCoreV1NamespacedServiceResponse(response ListCoreV1NamespacedServ
 func encodeListCoreV1NamespacedServiceAccountResponse(response ListCoreV1NamespacedServiceAccountRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ServiceAccountList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NamespacedServiceAccountUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4480,18 +5602,26 @@ func encodeListCoreV1NamespacedServiceAccountResponse(response ListCoreV1Namespa
 func encodeListCoreV1NodeResponse(response ListCoreV1NodeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1NodeList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1NodeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4504,18 +5634,26 @@ func encodeListCoreV1NodeResponse(response ListCoreV1NodeRes, w http.ResponseWri
 func encodeListCoreV1PersistentVolumeResponse(response ListCoreV1PersistentVolumeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PersistentVolumeList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1PersistentVolumeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4528,18 +5666,26 @@ func encodeListCoreV1PersistentVolumeResponse(response ListCoreV1PersistentVolum
 func encodeListCoreV1PersistentVolumeClaimForAllNamespacesResponse(response ListCoreV1PersistentVolumeClaimForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PersistentVolumeClaimList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1PersistentVolumeClaimForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4552,18 +5698,26 @@ func encodeListCoreV1PersistentVolumeClaimForAllNamespacesResponse(response List
 func encodeListCoreV1PodForAllNamespacesResponse(response ListCoreV1PodForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PodList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1PodForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4576,18 +5730,26 @@ func encodeListCoreV1PodForAllNamespacesResponse(response ListCoreV1PodForAllNam
 func encodeListCoreV1PodTemplateForAllNamespacesResponse(response ListCoreV1PodTemplateForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PodTemplateList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1PodTemplateForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4600,18 +5762,26 @@ func encodeListCoreV1PodTemplateForAllNamespacesResponse(response ListCoreV1PodT
 func encodeListCoreV1ReplicationControllerForAllNamespacesResponse(response ListCoreV1ReplicationControllerForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ReplicationControllerList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1ReplicationControllerForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4624,18 +5794,26 @@ func encodeListCoreV1ReplicationControllerForAllNamespacesResponse(response List
 func encodeListCoreV1ResourceQuotaForAllNamespacesResponse(response ListCoreV1ResourceQuotaForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ResourceQuotaList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1ResourceQuotaForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4648,18 +5826,26 @@ func encodeListCoreV1ResourceQuotaForAllNamespacesResponse(response ListCoreV1Re
 func encodeListCoreV1SecretForAllNamespacesResponse(response ListCoreV1SecretForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1SecretList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1SecretForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4672,18 +5858,26 @@ func encodeListCoreV1SecretForAllNamespacesResponse(response ListCoreV1SecretFor
 func encodeListCoreV1ServiceAccountForAllNamespacesResponse(response ListCoreV1ServiceAccountForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ServiceAccountList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1ServiceAccountForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4696,18 +5890,26 @@ func encodeListCoreV1ServiceAccountForAllNamespacesResponse(response ListCoreV1S
 func encodeListCoreV1ServiceForAllNamespacesResponse(response ListCoreV1ServiceForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ServiceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListCoreV1ServiceForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4720,18 +5922,26 @@ func encodeListCoreV1ServiceForAllNamespacesResponse(response ListCoreV1ServiceF
 func encodeListDiscoveryV1EndpointSliceForAllNamespacesResponse(response ListDiscoveryV1EndpointSliceForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIDiscoveryV1EndpointSliceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListDiscoveryV1EndpointSliceForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4744,18 +5954,26 @@ func encodeListDiscoveryV1EndpointSliceForAllNamespacesResponse(response ListDis
 func encodeListDiscoveryV1NamespacedEndpointSliceResponse(response ListDiscoveryV1NamespacedEndpointSliceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIDiscoveryV1EndpointSliceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListDiscoveryV1NamespacedEndpointSliceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4768,18 +5986,26 @@ func encodeListDiscoveryV1NamespacedEndpointSliceResponse(response ListDiscovery
 func encodeListDiscoveryV1beta1EndpointSliceForAllNamespacesResponse(response ListDiscoveryV1beta1EndpointSliceForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIDiscoveryV1beta1EndpointSliceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListDiscoveryV1beta1EndpointSliceForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4792,18 +6018,26 @@ func encodeListDiscoveryV1beta1EndpointSliceForAllNamespacesResponse(response Li
 func encodeListDiscoveryV1beta1NamespacedEndpointSliceResponse(response ListDiscoveryV1beta1NamespacedEndpointSliceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIDiscoveryV1beta1EndpointSliceList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListDiscoveryV1beta1NamespacedEndpointSliceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4816,18 +6050,26 @@ func encodeListDiscoveryV1beta1NamespacedEndpointSliceResponse(response ListDisc
 func encodeListEventsV1EventForAllNamespacesResponse(response ListEventsV1EventForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIEventsV1EventList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListEventsV1EventForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4840,18 +6082,26 @@ func encodeListEventsV1EventForAllNamespacesResponse(response ListEventsV1EventF
 func encodeListEventsV1NamespacedEventResponse(response ListEventsV1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIEventsV1EventList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListEventsV1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4864,18 +6114,26 @@ func encodeListEventsV1NamespacedEventResponse(response ListEventsV1NamespacedEv
 func encodeListEventsV1beta1EventForAllNamespacesResponse(response ListEventsV1beta1EventForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIEventsV1beta1EventList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListEventsV1beta1EventForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4888,18 +6146,26 @@ func encodeListEventsV1beta1EventForAllNamespacesResponse(response ListEventsV1b
 func encodeListEventsV1beta1NamespacedEventResponse(response ListEventsV1beta1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIEventsV1beta1EventList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListEventsV1beta1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4912,18 +6178,26 @@ func encodeListEventsV1beta1NamespacedEventResponse(response ListEventsV1beta1Na
 func encodeListFlowcontrolApiserverV1beta1FlowSchemaResponse(response ListFlowcontrolApiserverV1beta1FlowSchemaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta1FlowSchemaList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListFlowcontrolApiserverV1beta1FlowSchemaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4936,18 +6210,26 @@ func encodeListFlowcontrolApiserverV1beta1FlowSchemaResponse(response ListFlowco
 func encodeListFlowcontrolApiserverV1beta1PriorityLevelConfigurationResponse(response ListFlowcontrolApiserverV1beta1PriorityLevelConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta1PriorityLevelConfigurationList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListFlowcontrolApiserverV1beta1PriorityLevelConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4960,18 +6242,26 @@ func encodeListFlowcontrolApiserverV1beta1PriorityLevelConfigurationResponse(res
 func encodeListFlowcontrolApiserverV1beta2FlowSchemaResponse(response ListFlowcontrolApiserverV1beta2FlowSchemaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta2FlowSchemaList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListFlowcontrolApiserverV1beta2FlowSchemaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -4984,18 +6274,26 @@ func encodeListFlowcontrolApiserverV1beta2FlowSchemaResponse(response ListFlowco
 func encodeListFlowcontrolApiserverV1beta2PriorityLevelConfigurationResponse(response ListFlowcontrolApiserverV1beta2PriorityLevelConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta2PriorityLevelConfigurationList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListFlowcontrolApiserverV1beta2PriorityLevelConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5008,18 +6306,26 @@ func encodeListFlowcontrolApiserverV1beta2PriorityLevelConfigurationResponse(res
 func encodeListInternalApiserverV1alpha1StorageVersionResponse(response ListInternalApiserverV1alpha1StorageVersionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIApiserverinternalV1alpha1StorageVersionList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListInternalApiserverV1alpha1StorageVersionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5032,18 +6338,26 @@ func encodeListInternalApiserverV1alpha1StorageVersionResponse(response ListInte
 func encodeListNetworkingV1IngressClassResponse(response ListNetworkingV1IngressClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINetworkingV1IngressClassList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListNetworkingV1IngressClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5056,18 +6370,26 @@ func encodeListNetworkingV1IngressClassResponse(response ListNetworkingV1Ingress
 func encodeListNetworkingV1IngressForAllNamespacesResponse(response ListNetworkingV1IngressForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINetworkingV1IngressList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListNetworkingV1IngressForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5080,18 +6402,26 @@ func encodeListNetworkingV1IngressForAllNamespacesResponse(response ListNetworki
 func encodeListNetworkingV1NamespacedIngressResponse(response ListNetworkingV1NamespacedIngressRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINetworkingV1IngressList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListNetworkingV1NamespacedIngressUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5104,18 +6434,26 @@ func encodeListNetworkingV1NamespacedIngressResponse(response ListNetworkingV1Na
 func encodeListNetworkingV1NamespacedNetworkPolicyResponse(response ListNetworkingV1NamespacedNetworkPolicyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINetworkingV1NetworkPolicyList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListNetworkingV1NamespacedNetworkPolicyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5128,18 +6466,26 @@ func encodeListNetworkingV1NamespacedNetworkPolicyResponse(response ListNetworki
 func encodeListNetworkingV1NetworkPolicyForAllNamespacesResponse(response ListNetworkingV1NetworkPolicyForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINetworkingV1NetworkPolicyList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListNetworkingV1NetworkPolicyForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5152,18 +6498,26 @@ func encodeListNetworkingV1NetworkPolicyForAllNamespacesResponse(response ListNe
 func encodeListNodeV1RuntimeClassResponse(response ListNodeV1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINodeV1RuntimeClassList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListNodeV1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5176,18 +6530,26 @@ func encodeListNodeV1RuntimeClassResponse(response ListNodeV1RuntimeClassRes, w 
 func encodeListNodeV1alpha1RuntimeClassResponse(response ListNodeV1alpha1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINodeV1alpha1RuntimeClassList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListNodeV1alpha1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5200,18 +6562,26 @@ func encodeListNodeV1alpha1RuntimeClassResponse(response ListNodeV1alpha1Runtime
 func encodeListNodeV1beta1RuntimeClassResponse(response ListNodeV1beta1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINodeV1beta1RuntimeClassList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListNodeV1beta1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5224,18 +6594,26 @@ func encodeListNodeV1beta1RuntimeClassResponse(response ListNodeV1beta1RuntimeCl
 func encodeListPolicyV1NamespacedPodDisruptionBudgetResponse(response ListPolicyV1NamespacedPodDisruptionBudgetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1PodDisruptionBudgetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListPolicyV1NamespacedPodDisruptionBudgetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5248,18 +6626,26 @@ func encodeListPolicyV1NamespacedPodDisruptionBudgetResponse(response ListPolicy
 func encodeListPolicyV1PodDisruptionBudgetForAllNamespacesResponse(response ListPolicyV1PodDisruptionBudgetForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1PodDisruptionBudgetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListPolicyV1PodDisruptionBudgetForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5272,18 +6658,26 @@ func encodeListPolicyV1PodDisruptionBudgetForAllNamespacesResponse(response List
 func encodeListPolicyV1beta1NamespacedPodDisruptionBudgetResponse(response ListPolicyV1beta1NamespacedPodDisruptionBudgetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1beta1PodDisruptionBudgetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListPolicyV1beta1NamespacedPodDisruptionBudgetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5296,18 +6690,26 @@ func encodeListPolicyV1beta1NamespacedPodDisruptionBudgetResponse(response ListP
 func encodeListPolicyV1beta1PodDisruptionBudgetForAllNamespacesResponse(response ListPolicyV1beta1PodDisruptionBudgetForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1beta1PodDisruptionBudgetList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListPolicyV1beta1PodDisruptionBudgetForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5320,18 +6722,26 @@ func encodeListPolicyV1beta1PodDisruptionBudgetForAllNamespacesResponse(response
 func encodeListPolicyV1beta1PodSecurityPolicyResponse(response ListPolicyV1beta1PodSecurityPolicyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1beta1PodSecurityPolicyList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListPolicyV1beta1PodSecurityPolicyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5344,18 +6754,26 @@ func encodeListPolicyV1beta1PodSecurityPolicyResponse(response ListPolicyV1beta1
 func encodeListRbacAuthorizationV1ClusterRoleResponse(response ListRbacAuthorizationV1ClusterRoleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1ClusterRoleList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListRbacAuthorizationV1ClusterRoleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5368,18 +6786,26 @@ func encodeListRbacAuthorizationV1ClusterRoleResponse(response ListRbacAuthoriza
 func encodeListRbacAuthorizationV1ClusterRoleBindingResponse(response ListRbacAuthorizationV1ClusterRoleBindingRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1ClusterRoleBindingList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListRbacAuthorizationV1ClusterRoleBindingUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5392,18 +6818,26 @@ func encodeListRbacAuthorizationV1ClusterRoleBindingResponse(response ListRbacAu
 func encodeListRbacAuthorizationV1NamespacedRoleResponse(response ListRbacAuthorizationV1NamespacedRoleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1RoleList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListRbacAuthorizationV1NamespacedRoleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5416,18 +6850,26 @@ func encodeListRbacAuthorizationV1NamespacedRoleResponse(response ListRbacAuthor
 func encodeListRbacAuthorizationV1NamespacedRoleBindingResponse(response ListRbacAuthorizationV1NamespacedRoleBindingRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1RoleBindingList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListRbacAuthorizationV1NamespacedRoleBindingUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5440,18 +6882,26 @@ func encodeListRbacAuthorizationV1NamespacedRoleBindingResponse(response ListRba
 func encodeListRbacAuthorizationV1RoleBindingForAllNamespacesResponse(response ListRbacAuthorizationV1RoleBindingForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1RoleBindingList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListRbacAuthorizationV1RoleBindingForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5464,18 +6914,26 @@ func encodeListRbacAuthorizationV1RoleBindingForAllNamespacesResponse(response L
 func encodeListRbacAuthorizationV1RoleForAllNamespacesResponse(response ListRbacAuthorizationV1RoleForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1RoleList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListRbacAuthorizationV1RoleForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5488,18 +6946,26 @@ func encodeListRbacAuthorizationV1RoleForAllNamespacesResponse(response ListRbac
 func encodeListSchedulingV1PriorityClassResponse(response ListSchedulingV1PriorityClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPISchedulingV1PriorityClassList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListSchedulingV1PriorityClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5512,18 +6978,26 @@ func encodeListSchedulingV1PriorityClassResponse(response ListSchedulingV1Priori
 func encodeListStorageV1CSIDriverResponse(response ListStorageV1CSIDriverRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1CSIDriverList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListStorageV1CSIDriverUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5536,18 +7010,26 @@ func encodeListStorageV1CSIDriverResponse(response ListStorageV1CSIDriverRes, w 
 func encodeListStorageV1CSINodeResponse(response ListStorageV1CSINodeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1CSINodeList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListStorageV1CSINodeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5560,18 +7042,26 @@ func encodeListStorageV1CSINodeResponse(response ListStorageV1CSINodeRes, w http
 func encodeListStorageV1StorageClassResponse(response ListStorageV1StorageClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1StorageClassList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListStorageV1StorageClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5584,18 +7074,26 @@ func encodeListStorageV1StorageClassResponse(response ListStorageV1StorageClassR
 func encodeListStorageV1VolumeAttachmentResponse(response ListStorageV1VolumeAttachmentRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1VolumeAttachmentList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListStorageV1VolumeAttachmentUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5608,18 +7106,26 @@ func encodeListStorageV1VolumeAttachmentResponse(response ListStorageV1VolumeAtt
 func encodeListStorageV1alpha1CSIStorageCapacityForAllNamespacesResponse(response ListStorageV1alpha1CSIStorageCapacityForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1alpha1CSIStorageCapacityList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListStorageV1alpha1CSIStorageCapacityForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5632,18 +7138,26 @@ func encodeListStorageV1alpha1CSIStorageCapacityForAllNamespacesResponse(respons
 func encodeListStorageV1alpha1NamespacedCSIStorageCapacityResponse(response ListStorageV1alpha1NamespacedCSIStorageCapacityRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1alpha1CSIStorageCapacityList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListStorageV1alpha1NamespacedCSIStorageCapacityUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5656,18 +7170,26 @@ func encodeListStorageV1alpha1NamespacedCSIStorageCapacityResponse(response List
 func encodeListStorageV1beta1CSIStorageCapacityForAllNamespacesResponse(response ListStorageV1beta1CSIStorageCapacityForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1beta1CSIStorageCapacityList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListStorageV1beta1CSIStorageCapacityForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5680,18 +7202,26 @@ func encodeListStorageV1beta1CSIStorageCapacityForAllNamespacesResponse(response
 func encodeListStorageV1beta1NamespacedCSIStorageCapacityResponse(response ListStorageV1beta1NamespacedCSIStorageCapacityRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1beta1CSIStorageCapacityList:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ListStorageV1beta1NamespacedCSIStorageCapacityUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5716,30 +7246,43 @@ func encodeLogFileListHandlerResponse(response *LogFileListHandlerUnauthorized, 
 func encodePatchAdmissionregistrationV1MutatingWebhookConfigurationResponse(response PatchAdmissionregistrationV1MutatingWebhookConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAdmissionregistrationV1MutatingWebhookConfigurationOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAdmissionregistrationV1MutatingWebhookConfigurationCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAdmissionregistrationV1MutatingWebhookConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5752,30 +7295,43 @@ func encodePatchAdmissionregistrationV1MutatingWebhookConfigurationResponse(resp
 func encodePatchAdmissionregistrationV1ValidatingWebhookConfigurationResponse(response PatchAdmissionregistrationV1ValidatingWebhookConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAdmissionregistrationV1ValidatingWebhookConfigurationOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAdmissionregistrationV1ValidatingWebhookConfigurationCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAdmissionregistrationV1ValidatingWebhookConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5788,30 +7344,43 @@ func encodePatchAdmissionregistrationV1ValidatingWebhookConfigurationResponse(re
 func encodePatchApiextensionsV1CustomResourceDefinitionResponse(response PatchApiextensionsV1CustomResourceDefinitionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchApiextensionsV1CustomResourceDefinitionOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchApiextensionsV1CustomResourceDefinitionCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchApiextensionsV1CustomResourceDefinitionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5824,30 +7393,43 @@ func encodePatchApiextensionsV1CustomResourceDefinitionResponse(response PatchAp
 func encodePatchApiextensionsV1CustomResourceDefinitionStatusResponse(response PatchApiextensionsV1CustomResourceDefinitionStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchApiextensionsV1CustomResourceDefinitionStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchApiextensionsV1CustomResourceDefinitionStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchApiextensionsV1CustomResourceDefinitionStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5860,30 +7442,43 @@ func encodePatchApiextensionsV1CustomResourceDefinitionStatusResponse(response P
 func encodePatchApiregistrationV1APIServiceResponse(response PatchApiregistrationV1APIServiceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchApiregistrationV1APIServiceOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchApiregistrationV1APIServiceCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchApiregistrationV1APIServiceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5896,30 +7491,43 @@ func encodePatchApiregistrationV1APIServiceResponse(response PatchApiregistratio
 func encodePatchApiregistrationV1APIServiceStatusResponse(response PatchApiregistrationV1APIServiceStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchApiregistrationV1APIServiceStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchApiregistrationV1APIServiceStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchApiregistrationV1APIServiceStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5932,30 +7540,43 @@ func encodePatchApiregistrationV1APIServiceStatusResponse(response PatchApiregis
 func encodePatchAppsV1NamespacedControllerRevisionResponse(response PatchAppsV1NamespacedControllerRevisionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedControllerRevisionOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedControllerRevisionCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedControllerRevisionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -5968,30 +7589,43 @@ func encodePatchAppsV1NamespacedControllerRevisionResponse(response PatchAppsV1N
 func encodePatchAppsV1NamespacedDaemonSetResponse(response PatchAppsV1NamespacedDaemonSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedDaemonSetOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDaemonSetCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDaemonSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6004,30 +7638,43 @@ func encodePatchAppsV1NamespacedDaemonSetResponse(response PatchAppsV1Namespaced
 func encodePatchAppsV1NamespacedDaemonSetStatusResponse(response PatchAppsV1NamespacedDaemonSetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedDaemonSetStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDaemonSetStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDaemonSetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6040,30 +7687,43 @@ func encodePatchAppsV1NamespacedDaemonSetStatusResponse(response PatchAppsV1Name
 func encodePatchAppsV1NamespacedDeploymentResponse(response PatchAppsV1NamespacedDeploymentRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedDeploymentOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDeploymentCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDeploymentUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6076,30 +7736,43 @@ func encodePatchAppsV1NamespacedDeploymentResponse(response PatchAppsV1Namespace
 func encodePatchAppsV1NamespacedDeploymentScaleResponse(response PatchAppsV1NamespacedDeploymentScaleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedDeploymentScaleOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDeploymentScaleCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDeploymentScaleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6112,30 +7785,43 @@ func encodePatchAppsV1NamespacedDeploymentScaleResponse(response PatchAppsV1Name
 func encodePatchAppsV1NamespacedDeploymentStatusResponse(response PatchAppsV1NamespacedDeploymentStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedDeploymentStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDeploymentStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedDeploymentStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6148,30 +7834,43 @@ func encodePatchAppsV1NamespacedDeploymentStatusResponse(response PatchAppsV1Nam
 func encodePatchAppsV1NamespacedReplicaSetResponse(response PatchAppsV1NamespacedReplicaSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedReplicaSetOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedReplicaSetCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedReplicaSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6184,30 +7883,43 @@ func encodePatchAppsV1NamespacedReplicaSetResponse(response PatchAppsV1Namespace
 func encodePatchAppsV1NamespacedReplicaSetScaleResponse(response PatchAppsV1NamespacedReplicaSetScaleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedReplicaSetScaleOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedReplicaSetScaleCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedReplicaSetScaleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6220,30 +7932,43 @@ func encodePatchAppsV1NamespacedReplicaSetScaleResponse(response PatchAppsV1Name
 func encodePatchAppsV1NamespacedReplicaSetStatusResponse(response PatchAppsV1NamespacedReplicaSetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedReplicaSetStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedReplicaSetStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedReplicaSetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6256,30 +7981,43 @@ func encodePatchAppsV1NamespacedReplicaSetStatusResponse(response PatchAppsV1Nam
 func encodePatchAppsV1NamespacedStatefulSetResponse(response PatchAppsV1NamespacedStatefulSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedStatefulSetOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedStatefulSetCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedStatefulSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6292,30 +8030,43 @@ func encodePatchAppsV1NamespacedStatefulSetResponse(response PatchAppsV1Namespac
 func encodePatchAppsV1NamespacedStatefulSetScaleResponse(response PatchAppsV1NamespacedStatefulSetScaleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedStatefulSetScaleOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedStatefulSetScaleCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedStatefulSetScaleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6328,30 +8079,43 @@ func encodePatchAppsV1NamespacedStatefulSetScaleResponse(response PatchAppsV1Nam
 func encodePatchAppsV1NamespacedStatefulSetStatusResponse(response PatchAppsV1NamespacedStatefulSetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAppsV1NamespacedStatefulSetStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedStatefulSetStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAppsV1NamespacedStatefulSetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6364,30 +8128,43 @@ func encodePatchAppsV1NamespacedStatefulSetStatusResponse(response PatchAppsV1Na
 func encodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerResponse(response PatchAutoscalingV1NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6400,30 +8177,43 @@ func encodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerResponse(response 
 func encodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusResponse(response PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6436,30 +8226,43 @@ func encodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusResponse(res
 func encodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerResponse(response PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6472,30 +8275,43 @@ func encodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerResponse(resp
 func encodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusResponse(response PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6508,30 +8324,43 @@ func encodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusRespons
 func encodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerResponse(response PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6544,30 +8373,43 @@ func encodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerResponse(resp
 func encodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusResponse(response PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6580,30 +8422,43 @@ func encodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusRespons
 func encodePatchBatchV1NamespacedCronJobResponse(response PatchBatchV1NamespacedCronJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchBatchV1NamespacedCronJobOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1NamespacedCronJobCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1NamespacedCronJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6616,30 +8471,43 @@ func encodePatchBatchV1NamespacedCronJobResponse(response PatchBatchV1Namespaced
 func encodePatchBatchV1NamespacedCronJobStatusResponse(response PatchBatchV1NamespacedCronJobStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchBatchV1NamespacedCronJobStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1NamespacedCronJobStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1NamespacedCronJobStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6652,30 +8520,43 @@ func encodePatchBatchV1NamespacedCronJobStatusResponse(response PatchBatchV1Name
 func encodePatchBatchV1NamespacedJobResponse(response PatchBatchV1NamespacedJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchBatchV1NamespacedJobOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1NamespacedJobCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1NamespacedJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6688,30 +8569,43 @@ func encodePatchBatchV1NamespacedJobResponse(response PatchBatchV1NamespacedJobR
 func encodePatchBatchV1NamespacedJobStatusResponse(response PatchBatchV1NamespacedJobStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchBatchV1NamespacedJobStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1NamespacedJobStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1NamespacedJobStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6724,30 +8618,43 @@ func encodePatchBatchV1NamespacedJobStatusResponse(response PatchBatchV1Namespac
 func encodePatchBatchV1beta1NamespacedCronJobResponse(response PatchBatchV1beta1NamespacedCronJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchBatchV1beta1NamespacedCronJobOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1beta1NamespacedCronJobCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1beta1NamespacedCronJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6760,30 +8667,43 @@ func encodePatchBatchV1beta1NamespacedCronJobResponse(response PatchBatchV1beta1
 func encodePatchBatchV1beta1NamespacedCronJobStatusResponse(response PatchBatchV1beta1NamespacedCronJobStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchBatchV1beta1NamespacedCronJobStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1beta1NamespacedCronJobStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchBatchV1beta1NamespacedCronJobStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6796,30 +8716,43 @@ func encodePatchBatchV1beta1NamespacedCronJobStatusResponse(response PatchBatchV
 func encodePatchCertificatesV1CertificateSigningRequestResponse(response PatchCertificatesV1CertificateSigningRequestRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCertificatesV1CertificateSigningRequestOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCertificatesV1CertificateSigningRequestCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCertificatesV1CertificateSigningRequestUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6832,30 +8765,43 @@ func encodePatchCertificatesV1CertificateSigningRequestResponse(response PatchCe
 func encodePatchCertificatesV1CertificateSigningRequestApprovalResponse(response PatchCertificatesV1CertificateSigningRequestApprovalRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCertificatesV1CertificateSigningRequestApprovalOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCertificatesV1CertificateSigningRequestApprovalCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCertificatesV1CertificateSigningRequestApprovalUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6868,30 +8814,43 @@ func encodePatchCertificatesV1CertificateSigningRequestApprovalResponse(response
 func encodePatchCertificatesV1CertificateSigningRequestStatusResponse(response PatchCertificatesV1CertificateSigningRequestStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCertificatesV1CertificateSigningRequestStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCertificatesV1CertificateSigningRequestStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCertificatesV1CertificateSigningRequestStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6904,30 +8863,43 @@ func encodePatchCertificatesV1CertificateSigningRequestStatusResponse(response P
 func encodePatchCoordinationV1NamespacedLeaseResponse(response PatchCoordinationV1NamespacedLeaseRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoordinationV1NamespacedLeaseOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoordinationV1NamespacedLeaseCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoordinationV1NamespacedLeaseUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6940,30 +8912,43 @@ func encodePatchCoordinationV1NamespacedLeaseResponse(response PatchCoordination
 func encodePatchCoreV1NamespaceResponse(response PatchCoreV1NamespaceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespaceOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespaceCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespaceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -6976,30 +8961,43 @@ func encodePatchCoreV1NamespaceResponse(response PatchCoreV1NamespaceRes, w http
 func encodePatchCoreV1NamespaceStatusResponse(response PatchCoreV1NamespaceStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespaceStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespaceStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespaceStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7012,30 +9010,43 @@ func encodePatchCoreV1NamespaceStatusResponse(response PatchCoreV1NamespaceStatu
 func encodePatchCoreV1NamespacedConfigMapResponse(response PatchCoreV1NamespacedConfigMapRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedConfigMapOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedConfigMapCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedConfigMapUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7048,30 +9059,43 @@ func encodePatchCoreV1NamespacedConfigMapResponse(response PatchCoreV1Namespaced
 func encodePatchCoreV1NamespacedEndpointsResponse(response PatchCoreV1NamespacedEndpointsRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedEndpointsOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedEndpointsCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedEndpointsUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7084,30 +9108,43 @@ func encodePatchCoreV1NamespacedEndpointsResponse(response PatchCoreV1Namespaced
 func encodePatchCoreV1NamespacedEventResponse(response PatchCoreV1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedEventOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedEventCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7120,30 +9157,43 @@ func encodePatchCoreV1NamespacedEventResponse(response PatchCoreV1NamespacedEven
 func encodePatchCoreV1NamespacedLimitRangeResponse(response PatchCoreV1NamespacedLimitRangeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedLimitRangeOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedLimitRangeCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedLimitRangeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7156,30 +9206,43 @@ func encodePatchCoreV1NamespacedLimitRangeResponse(response PatchCoreV1Namespace
 func encodePatchCoreV1NamespacedPersistentVolumeClaimResponse(response PatchCoreV1NamespacedPersistentVolumeClaimRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedPersistentVolumeClaimOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPersistentVolumeClaimCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPersistentVolumeClaimUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7192,30 +9255,43 @@ func encodePatchCoreV1NamespacedPersistentVolumeClaimResponse(response PatchCore
 func encodePatchCoreV1NamespacedPersistentVolumeClaimStatusResponse(response PatchCoreV1NamespacedPersistentVolumeClaimStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedPersistentVolumeClaimStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPersistentVolumeClaimStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPersistentVolumeClaimStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7228,30 +9304,43 @@ func encodePatchCoreV1NamespacedPersistentVolumeClaimStatusResponse(response Pat
 func encodePatchCoreV1NamespacedPodResponse(response PatchCoreV1NamespacedPodRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedPodOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPodCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPodUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7264,30 +9353,43 @@ func encodePatchCoreV1NamespacedPodResponse(response PatchCoreV1NamespacedPodRes
 func encodePatchCoreV1NamespacedPodEphemeralcontainersResponse(response PatchCoreV1NamespacedPodEphemeralcontainersRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedPodEphemeralcontainersOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPodEphemeralcontainersCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPodEphemeralcontainersUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7300,30 +9402,43 @@ func encodePatchCoreV1NamespacedPodEphemeralcontainersResponse(response PatchCor
 func encodePatchCoreV1NamespacedPodStatusResponse(response PatchCoreV1NamespacedPodStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedPodStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPodStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPodStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7336,30 +9451,43 @@ func encodePatchCoreV1NamespacedPodStatusResponse(response PatchCoreV1Namespaced
 func encodePatchCoreV1NamespacedPodTemplateResponse(response PatchCoreV1NamespacedPodTemplateRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedPodTemplateOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPodTemplateCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedPodTemplateUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7372,30 +9500,43 @@ func encodePatchCoreV1NamespacedPodTemplateResponse(response PatchCoreV1Namespac
 func encodePatchCoreV1NamespacedReplicationControllerResponse(response PatchCoreV1NamespacedReplicationControllerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedReplicationControllerOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedReplicationControllerCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedReplicationControllerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7408,30 +9549,43 @@ func encodePatchCoreV1NamespacedReplicationControllerResponse(response PatchCore
 func encodePatchCoreV1NamespacedReplicationControllerScaleResponse(response PatchCoreV1NamespacedReplicationControllerScaleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedReplicationControllerScaleOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedReplicationControllerScaleCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedReplicationControllerScaleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7444,30 +9598,43 @@ func encodePatchCoreV1NamespacedReplicationControllerScaleResponse(response Patc
 func encodePatchCoreV1NamespacedReplicationControllerStatusResponse(response PatchCoreV1NamespacedReplicationControllerStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedReplicationControllerStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedReplicationControllerStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedReplicationControllerStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7480,30 +9647,43 @@ func encodePatchCoreV1NamespacedReplicationControllerStatusResponse(response Pat
 func encodePatchCoreV1NamespacedResourceQuotaResponse(response PatchCoreV1NamespacedResourceQuotaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedResourceQuotaOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedResourceQuotaCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedResourceQuotaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7516,30 +9696,43 @@ func encodePatchCoreV1NamespacedResourceQuotaResponse(response PatchCoreV1Namesp
 func encodePatchCoreV1NamespacedResourceQuotaStatusResponse(response PatchCoreV1NamespacedResourceQuotaStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedResourceQuotaStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedResourceQuotaStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedResourceQuotaStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7552,30 +9745,43 @@ func encodePatchCoreV1NamespacedResourceQuotaStatusResponse(response PatchCoreV1
 func encodePatchCoreV1NamespacedSecretResponse(response PatchCoreV1NamespacedSecretRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedSecretOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedSecretCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedSecretUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7588,30 +9794,43 @@ func encodePatchCoreV1NamespacedSecretResponse(response PatchCoreV1NamespacedSec
 func encodePatchCoreV1NamespacedServiceResponse(response PatchCoreV1NamespacedServiceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedServiceOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedServiceCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedServiceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7624,30 +9843,43 @@ func encodePatchCoreV1NamespacedServiceResponse(response PatchCoreV1NamespacedSe
 func encodePatchCoreV1NamespacedServiceAccountResponse(response PatchCoreV1NamespacedServiceAccountRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedServiceAccountOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedServiceAccountCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedServiceAccountUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7660,30 +9892,43 @@ func encodePatchCoreV1NamespacedServiceAccountResponse(response PatchCoreV1Names
 func encodePatchCoreV1NamespacedServiceStatusResponse(response PatchCoreV1NamespacedServiceStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NamespacedServiceStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedServiceStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NamespacedServiceStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7696,30 +9941,43 @@ func encodePatchCoreV1NamespacedServiceStatusResponse(response PatchCoreV1Namesp
 func encodePatchCoreV1NodeResponse(response PatchCoreV1NodeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NodeOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NodeCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NodeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7732,30 +9990,43 @@ func encodePatchCoreV1NodeResponse(response PatchCoreV1NodeRes, w http.ResponseW
 func encodePatchCoreV1NodeStatusResponse(response PatchCoreV1NodeStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1NodeStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NodeStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1NodeStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7768,30 +10039,43 @@ func encodePatchCoreV1NodeStatusResponse(response PatchCoreV1NodeStatusRes, w ht
 func encodePatchCoreV1PersistentVolumeResponse(response PatchCoreV1PersistentVolumeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1PersistentVolumeOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1PersistentVolumeCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1PersistentVolumeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7804,30 +10088,43 @@ func encodePatchCoreV1PersistentVolumeResponse(response PatchCoreV1PersistentVol
 func encodePatchCoreV1PersistentVolumeStatusResponse(response PatchCoreV1PersistentVolumeStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchCoreV1PersistentVolumeStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1PersistentVolumeStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchCoreV1PersistentVolumeStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7840,30 +10137,43 @@ func encodePatchCoreV1PersistentVolumeStatusResponse(response PatchCoreV1Persist
 func encodePatchDiscoveryV1NamespacedEndpointSliceResponse(response PatchDiscoveryV1NamespacedEndpointSliceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchDiscoveryV1NamespacedEndpointSliceOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchDiscoveryV1NamespacedEndpointSliceCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchDiscoveryV1NamespacedEndpointSliceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7876,30 +10186,43 @@ func encodePatchDiscoveryV1NamespacedEndpointSliceResponse(response PatchDiscove
 func encodePatchDiscoveryV1beta1NamespacedEndpointSliceResponse(response PatchDiscoveryV1beta1NamespacedEndpointSliceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchDiscoveryV1beta1NamespacedEndpointSliceOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchDiscoveryV1beta1NamespacedEndpointSliceCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchDiscoveryV1beta1NamespacedEndpointSliceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7912,30 +10235,43 @@ func encodePatchDiscoveryV1beta1NamespacedEndpointSliceResponse(response PatchDi
 func encodePatchEventsV1NamespacedEventResponse(response PatchEventsV1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchEventsV1NamespacedEventOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchEventsV1NamespacedEventCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchEventsV1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7948,30 +10284,43 @@ func encodePatchEventsV1NamespacedEventResponse(response PatchEventsV1Namespaced
 func encodePatchEventsV1beta1NamespacedEventResponse(response PatchEventsV1beta1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchEventsV1beta1NamespacedEventOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchEventsV1beta1NamespacedEventCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchEventsV1beta1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -7984,30 +10333,43 @@ func encodePatchEventsV1beta1NamespacedEventResponse(response PatchEventsV1beta1
 func encodePatchFlowcontrolApiserverV1beta1FlowSchemaResponse(response PatchFlowcontrolApiserverV1beta1FlowSchemaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8020,30 +10382,43 @@ func encodePatchFlowcontrolApiserverV1beta1FlowSchemaResponse(response PatchFlow
 func encodePatchFlowcontrolApiserverV1beta1FlowSchemaStatusResponse(response PatchFlowcontrolApiserverV1beta1FlowSchemaStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8056,30 +10431,43 @@ func encodePatchFlowcontrolApiserverV1beta1FlowSchemaStatusResponse(response Pat
 func encodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationResponse(response PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8092,30 +10480,43 @@ func encodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationResponse(re
 func encodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusResponse(response PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8128,30 +10529,43 @@ func encodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusRespo
 func encodePatchFlowcontrolApiserverV1beta2FlowSchemaResponse(response PatchFlowcontrolApiserverV1beta2FlowSchemaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8164,30 +10578,43 @@ func encodePatchFlowcontrolApiserverV1beta2FlowSchemaResponse(response PatchFlow
 func encodePatchFlowcontrolApiserverV1beta2FlowSchemaStatusResponse(response PatchFlowcontrolApiserverV1beta2FlowSchemaStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8200,30 +10627,43 @@ func encodePatchFlowcontrolApiserverV1beta2FlowSchemaStatusResponse(response Pat
 func encodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationResponse(response PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8236,30 +10676,43 @@ func encodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationResponse(re
 func encodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusResponse(response PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8272,30 +10725,43 @@ func encodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusRespo
 func encodePatchInternalApiserverV1alpha1StorageVersionResponse(response PatchInternalApiserverV1alpha1StorageVersionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchInternalApiserverV1alpha1StorageVersionOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchInternalApiserverV1alpha1StorageVersionCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchInternalApiserverV1alpha1StorageVersionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8308,30 +10774,43 @@ func encodePatchInternalApiserverV1alpha1StorageVersionResponse(response PatchIn
 func encodePatchInternalApiserverV1alpha1StorageVersionStatusResponse(response PatchInternalApiserverV1alpha1StorageVersionStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchInternalApiserverV1alpha1StorageVersionStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchInternalApiserverV1alpha1StorageVersionStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchInternalApiserverV1alpha1StorageVersionStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8344,30 +10823,43 @@ func encodePatchInternalApiserverV1alpha1StorageVersionStatusResponse(response P
 func encodePatchNetworkingV1IngressClassResponse(response PatchNetworkingV1IngressClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchNetworkingV1IngressClassOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNetworkingV1IngressClassCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNetworkingV1IngressClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8380,30 +10872,43 @@ func encodePatchNetworkingV1IngressClassResponse(response PatchNetworkingV1Ingre
 func encodePatchNetworkingV1NamespacedIngressResponse(response PatchNetworkingV1NamespacedIngressRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchNetworkingV1NamespacedIngressOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNetworkingV1NamespacedIngressCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNetworkingV1NamespacedIngressUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8416,30 +10921,43 @@ func encodePatchNetworkingV1NamespacedIngressResponse(response PatchNetworkingV1
 func encodePatchNetworkingV1NamespacedIngressStatusResponse(response PatchNetworkingV1NamespacedIngressStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchNetworkingV1NamespacedIngressStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNetworkingV1NamespacedIngressStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNetworkingV1NamespacedIngressStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8452,30 +10970,43 @@ func encodePatchNetworkingV1NamespacedIngressStatusResponse(response PatchNetwor
 func encodePatchNetworkingV1NamespacedNetworkPolicyResponse(response PatchNetworkingV1NamespacedNetworkPolicyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchNetworkingV1NamespacedNetworkPolicyOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNetworkingV1NamespacedNetworkPolicyCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNetworkingV1NamespacedNetworkPolicyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8488,30 +11019,43 @@ func encodePatchNetworkingV1NamespacedNetworkPolicyResponse(response PatchNetwor
 func encodePatchNodeV1RuntimeClassResponse(response PatchNodeV1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchNodeV1RuntimeClassOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNodeV1RuntimeClassCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNodeV1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8524,30 +11068,43 @@ func encodePatchNodeV1RuntimeClassResponse(response PatchNodeV1RuntimeClassRes, 
 func encodePatchNodeV1alpha1RuntimeClassResponse(response PatchNodeV1alpha1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchNodeV1alpha1RuntimeClassOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNodeV1alpha1RuntimeClassCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNodeV1alpha1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8560,30 +11117,43 @@ func encodePatchNodeV1alpha1RuntimeClassResponse(response PatchNodeV1alpha1Runti
 func encodePatchNodeV1beta1RuntimeClassResponse(response PatchNodeV1beta1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchNodeV1beta1RuntimeClassOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNodeV1beta1RuntimeClassCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchNodeV1beta1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8596,30 +11166,43 @@ func encodePatchNodeV1beta1RuntimeClassResponse(response PatchNodeV1beta1Runtime
 func encodePatchPolicyV1NamespacedPodDisruptionBudgetResponse(response PatchPolicyV1NamespacedPodDisruptionBudgetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8632,30 +11215,43 @@ func encodePatchPolicyV1NamespacedPodDisruptionBudgetResponse(response PatchPoli
 func encodePatchPolicyV1NamespacedPodDisruptionBudgetStatusResponse(response PatchPolicyV1NamespacedPodDisruptionBudgetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8668,30 +11264,43 @@ func encodePatchPolicyV1NamespacedPodDisruptionBudgetStatusResponse(response Pat
 func encodePatchPolicyV1beta1NamespacedPodDisruptionBudgetResponse(response PatchPolicyV1beta1NamespacedPodDisruptionBudgetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8704,30 +11313,43 @@ func encodePatchPolicyV1beta1NamespacedPodDisruptionBudgetResponse(response Patc
 func encodePatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusResponse(response PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8740,30 +11362,43 @@ func encodePatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusResponse(respons
 func encodePatchPolicyV1beta1PodSecurityPolicyResponse(response PatchPolicyV1beta1PodSecurityPolicyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchPolicyV1beta1PodSecurityPolicyOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1beta1PodSecurityPolicyCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchPolicyV1beta1PodSecurityPolicyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8776,30 +11411,43 @@ func encodePatchPolicyV1beta1PodSecurityPolicyResponse(response PatchPolicyV1bet
 func encodePatchRbacAuthorizationV1ClusterRoleResponse(response PatchRbacAuthorizationV1ClusterRoleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchRbacAuthorizationV1ClusterRoleOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchRbacAuthorizationV1ClusterRoleCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchRbacAuthorizationV1ClusterRoleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8812,30 +11460,43 @@ func encodePatchRbacAuthorizationV1ClusterRoleResponse(response PatchRbacAuthori
 func encodePatchRbacAuthorizationV1ClusterRoleBindingResponse(response PatchRbacAuthorizationV1ClusterRoleBindingRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchRbacAuthorizationV1ClusterRoleBindingOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchRbacAuthorizationV1ClusterRoleBindingCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchRbacAuthorizationV1ClusterRoleBindingUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8848,30 +11509,43 @@ func encodePatchRbacAuthorizationV1ClusterRoleBindingResponse(response PatchRbac
 func encodePatchRbacAuthorizationV1NamespacedRoleResponse(response PatchRbacAuthorizationV1NamespacedRoleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchRbacAuthorizationV1NamespacedRoleOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchRbacAuthorizationV1NamespacedRoleCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchRbacAuthorizationV1NamespacedRoleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8884,30 +11558,43 @@ func encodePatchRbacAuthorizationV1NamespacedRoleResponse(response PatchRbacAuth
 func encodePatchRbacAuthorizationV1NamespacedRoleBindingResponse(response PatchRbacAuthorizationV1NamespacedRoleBindingRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchRbacAuthorizationV1NamespacedRoleBindingOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchRbacAuthorizationV1NamespacedRoleBindingCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchRbacAuthorizationV1NamespacedRoleBindingUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8920,30 +11607,43 @@ func encodePatchRbacAuthorizationV1NamespacedRoleBindingResponse(response PatchR
 func encodePatchSchedulingV1PriorityClassResponse(response PatchSchedulingV1PriorityClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchSchedulingV1PriorityClassOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchSchedulingV1PriorityClassCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchSchedulingV1PriorityClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8956,30 +11656,43 @@ func encodePatchSchedulingV1PriorityClassResponse(response PatchSchedulingV1Prio
 func encodePatchStorageV1CSIDriverResponse(response PatchStorageV1CSIDriverRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchStorageV1CSIDriverOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1CSIDriverCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1CSIDriverUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -8992,30 +11705,43 @@ func encodePatchStorageV1CSIDriverResponse(response PatchStorageV1CSIDriverRes, 
 func encodePatchStorageV1CSINodeResponse(response PatchStorageV1CSINodeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchStorageV1CSINodeOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1CSINodeCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1CSINodeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9028,30 +11754,43 @@ func encodePatchStorageV1CSINodeResponse(response PatchStorageV1CSINodeRes, w ht
 func encodePatchStorageV1StorageClassResponse(response PatchStorageV1StorageClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchStorageV1StorageClassOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1StorageClassCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1StorageClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9064,30 +11803,43 @@ func encodePatchStorageV1StorageClassResponse(response PatchStorageV1StorageClas
 func encodePatchStorageV1VolumeAttachmentResponse(response PatchStorageV1VolumeAttachmentRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchStorageV1VolumeAttachmentOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1VolumeAttachmentCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1VolumeAttachmentUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9100,30 +11852,43 @@ func encodePatchStorageV1VolumeAttachmentResponse(response PatchStorageV1VolumeA
 func encodePatchStorageV1VolumeAttachmentStatusResponse(response PatchStorageV1VolumeAttachmentStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchStorageV1VolumeAttachmentStatusOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1VolumeAttachmentStatusCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1VolumeAttachmentStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9136,30 +11901,43 @@ func encodePatchStorageV1VolumeAttachmentStatusResponse(response PatchStorageV1V
 func encodePatchStorageV1alpha1NamespacedCSIStorageCapacityResponse(response PatchStorageV1alpha1NamespacedCSIStorageCapacityRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchStorageV1alpha1NamespacedCSIStorageCapacityOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1alpha1NamespacedCSIStorageCapacityCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1alpha1NamespacedCSIStorageCapacityUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9172,30 +11950,43 @@ func encodePatchStorageV1alpha1NamespacedCSIStorageCapacityResponse(response Pat
 func encodePatchStorageV1beta1NamespacedCSIStorageCapacityResponse(response PatchStorageV1beta1NamespacedCSIStorageCapacityRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *PatchStorageV1beta1NamespacedCSIStorageCapacityOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1beta1NamespacedCSIStorageCapacityCreated:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PatchStorageV1beta1NamespacedCSIStorageCapacityUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9208,18 +11999,26 @@ func encodePatchStorageV1beta1NamespacedCSIStorageCapacityResponse(response Patc
 func encodeReadAdmissionregistrationV1MutatingWebhookConfigurationResponse(response ReadAdmissionregistrationV1MutatingWebhookConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAdmissionregistrationV1MutatingWebhookConfiguration:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAdmissionregistrationV1MutatingWebhookConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9232,18 +12031,26 @@ func encodeReadAdmissionregistrationV1MutatingWebhookConfigurationResponse(respo
 func encodeReadAdmissionregistrationV1ValidatingWebhookConfigurationResponse(response ReadAdmissionregistrationV1ValidatingWebhookConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAdmissionregistrationV1ValidatingWebhookConfiguration:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAdmissionregistrationV1ValidatingWebhookConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9256,18 +12063,26 @@ func encodeReadAdmissionregistrationV1ValidatingWebhookConfigurationResponse(res
 func encodeReadApiextensionsV1CustomResourceDefinitionResponse(response ReadApiextensionsV1CustomResourceDefinitionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadApiextensionsV1CustomResourceDefinitionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9280,18 +12095,26 @@ func encodeReadApiextensionsV1CustomResourceDefinitionResponse(response ReadApie
 func encodeReadApiextensionsV1CustomResourceDefinitionStatusResponse(response ReadApiextensionsV1CustomResourceDefinitionStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadApiextensionsV1CustomResourceDefinitionStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9304,18 +12127,26 @@ func encodeReadApiextensionsV1CustomResourceDefinitionStatusResponse(response Re
 func encodeReadApiregistrationV1APIServiceResponse(response ReadApiregistrationV1APIServiceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sKubeAggregatorPkgApisApiregistrationV1APIService:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadApiregistrationV1APIServiceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9328,18 +12159,26 @@ func encodeReadApiregistrationV1APIServiceResponse(response ReadApiregistrationV
 func encodeReadApiregistrationV1APIServiceStatusResponse(response ReadApiregistrationV1APIServiceStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sKubeAggregatorPkgApisApiregistrationV1APIService:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadApiregistrationV1APIServiceStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9352,18 +12191,26 @@ func encodeReadApiregistrationV1APIServiceStatusResponse(response ReadApiregistr
 func encodeReadAppsV1NamespacedControllerRevisionResponse(response ReadAppsV1NamespacedControllerRevisionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1ControllerRevision:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedControllerRevisionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9376,18 +12223,26 @@ func encodeReadAppsV1NamespacedControllerRevisionResponse(response ReadAppsV1Nam
 func encodeReadAppsV1NamespacedDaemonSetResponse(response ReadAppsV1NamespacedDaemonSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1DaemonSet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedDaemonSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9400,18 +12255,26 @@ func encodeReadAppsV1NamespacedDaemonSetResponse(response ReadAppsV1NamespacedDa
 func encodeReadAppsV1NamespacedDaemonSetStatusResponse(response ReadAppsV1NamespacedDaemonSetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1DaemonSet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedDaemonSetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9424,18 +12287,26 @@ func encodeReadAppsV1NamespacedDaemonSetStatusResponse(response ReadAppsV1Namesp
 func encodeReadAppsV1NamespacedDeploymentResponse(response ReadAppsV1NamespacedDeploymentRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1Deployment:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedDeploymentUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9448,18 +12319,26 @@ func encodeReadAppsV1NamespacedDeploymentResponse(response ReadAppsV1NamespacedD
 func encodeReadAppsV1NamespacedDeploymentScaleResponse(response ReadAppsV1NamespacedDeploymentScaleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV1Scale:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedDeploymentScaleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9472,18 +12351,26 @@ func encodeReadAppsV1NamespacedDeploymentScaleResponse(response ReadAppsV1Namesp
 func encodeReadAppsV1NamespacedDeploymentStatusResponse(response ReadAppsV1NamespacedDeploymentStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1Deployment:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedDeploymentStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9496,18 +12383,26 @@ func encodeReadAppsV1NamespacedDeploymentStatusResponse(response ReadAppsV1Names
 func encodeReadAppsV1NamespacedReplicaSetResponse(response ReadAppsV1NamespacedReplicaSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1ReplicaSet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedReplicaSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9520,18 +12415,26 @@ func encodeReadAppsV1NamespacedReplicaSetResponse(response ReadAppsV1NamespacedR
 func encodeReadAppsV1NamespacedReplicaSetScaleResponse(response ReadAppsV1NamespacedReplicaSetScaleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV1Scale:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedReplicaSetScaleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9544,18 +12447,26 @@ func encodeReadAppsV1NamespacedReplicaSetScaleResponse(response ReadAppsV1Namesp
 func encodeReadAppsV1NamespacedReplicaSetStatusResponse(response ReadAppsV1NamespacedReplicaSetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1ReplicaSet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedReplicaSetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9568,18 +12479,26 @@ func encodeReadAppsV1NamespacedReplicaSetStatusResponse(response ReadAppsV1Names
 func encodeReadAppsV1NamespacedStatefulSetResponse(response ReadAppsV1NamespacedStatefulSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1StatefulSet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedStatefulSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9592,18 +12511,26 @@ func encodeReadAppsV1NamespacedStatefulSetResponse(response ReadAppsV1Namespaced
 func encodeReadAppsV1NamespacedStatefulSetScaleResponse(response ReadAppsV1NamespacedStatefulSetScaleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV1Scale:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedStatefulSetScaleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9616,18 +12543,26 @@ func encodeReadAppsV1NamespacedStatefulSetScaleResponse(response ReadAppsV1Names
 func encodeReadAppsV1NamespacedStatefulSetStatusResponse(response ReadAppsV1NamespacedStatefulSetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAppsV1StatefulSet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAppsV1NamespacedStatefulSetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9640,18 +12575,26 @@ func encodeReadAppsV1NamespacedStatefulSetStatusResponse(response ReadAppsV1Name
 func encodeReadAutoscalingV1NamespacedHorizontalPodAutoscalerResponse(response ReadAutoscalingV1NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV1HorizontalPodAutoscaler:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAutoscalingV1NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9664,18 +12607,26 @@ func encodeReadAutoscalingV1NamespacedHorizontalPodAutoscalerResponse(response R
 func encodeReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusResponse(response ReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV1HorizontalPodAutoscaler:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9688,18 +12639,26 @@ func encodeReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatusResponse(resp
 func encodeReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerResponse(response ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV2beta1HorizontalPodAutoscaler:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9712,18 +12671,26 @@ func encodeReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerResponse(respo
 func encodeReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusResponse(response ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV2beta1HorizontalPodAutoscaler:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9736,18 +12703,26 @@ func encodeReadAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusResponse
 func encodeReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerResponse(response ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV2beta2HorizontalPodAutoscaler:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9760,18 +12735,26 @@ func encodeReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerResponse(respo
 func encodeReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusResponse(response ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV2beta2HorizontalPodAutoscaler:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9784,18 +12767,26 @@ func encodeReadAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusResponse
 func encodeReadBatchV1NamespacedCronJobResponse(response ReadBatchV1NamespacedCronJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1CronJob:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadBatchV1NamespacedCronJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9808,18 +12799,26 @@ func encodeReadBatchV1NamespacedCronJobResponse(response ReadBatchV1NamespacedCr
 func encodeReadBatchV1NamespacedCronJobStatusResponse(response ReadBatchV1NamespacedCronJobStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1CronJob:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadBatchV1NamespacedCronJobStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9832,18 +12831,26 @@ func encodeReadBatchV1NamespacedCronJobStatusResponse(response ReadBatchV1Namesp
 func encodeReadBatchV1NamespacedJobResponse(response ReadBatchV1NamespacedJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1Job:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadBatchV1NamespacedJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9856,18 +12863,26 @@ func encodeReadBatchV1NamespacedJobResponse(response ReadBatchV1NamespacedJobRes
 func encodeReadBatchV1NamespacedJobStatusResponse(response ReadBatchV1NamespacedJobStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1Job:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadBatchV1NamespacedJobStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9880,18 +12895,26 @@ func encodeReadBatchV1NamespacedJobStatusResponse(response ReadBatchV1Namespaced
 func encodeReadBatchV1beta1NamespacedCronJobResponse(response ReadBatchV1beta1NamespacedCronJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1beta1CronJob:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadBatchV1beta1NamespacedCronJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9904,18 +12927,26 @@ func encodeReadBatchV1beta1NamespacedCronJobResponse(response ReadBatchV1beta1Na
 func encodeReadBatchV1beta1NamespacedCronJobStatusResponse(response ReadBatchV1beta1NamespacedCronJobStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIBatchV1beta1CronJob:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadBatchV1beta1NamespacedCronJobStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9928,18 +12959,26 @@ func encodeReadBatchV1beta1NamespacedCronJobStatusResponse(response ReadBatchV1b
 func encodeReadCertificatesV1CertificateSigningRequestResponse(response ReadCertificatesV1CertificateSigningRequestRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICertificatesV1CertificateSigningRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCertificatesV1CertificateSigningRequestUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9952,18 +12991,26 @@ func encodeReadCertificatesV1CertificateSigningRequestResponse(response ReadCert
 func encodeReadCertificatesV1CertificateSigningRequestApprovalResponse(response ReadCertificatesV1CertificateSigningRequestApprovalRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICertificatesV1CertificateSigningRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCertificatesV1CertificateSigningRequestApprovalUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -9976,18 +13023,26 @@ func encodeReadCertificatesV1CertificateSigningRequestApprovalResponse(response 
 func encodeReadCertificatesV1CertificateSigningRequestStatusResponse(response ReadCertificatesV1CertificateSigningRequestStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICertificatesV1CertificateSigningRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCertificatesV1CertificateSigningRequestStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10000,18 +13055,26 @@ func encodeReadCertificatesV1CertificateSigningRequestStatusResponse(response Re
 func encodeReadCoordinationV1NamespacedLeaseResponse(response ReadCoordinationV1NamespacedLeaseRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoordinationV1Lease:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoordinationV1NamespacedLeaseUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10024,18 +13087,26 @@ func encodeReadCoordinationV1NamespacedLeaseResponse(response ReadCoordinationV1
 func encodeReadCoreV1ComponentStatusResponse(response ReadCoreV1ComponentStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ComponentStatus:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1ComponentStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10048,18 +13119,26 @@ func encodeReadCoreV1ComponentStatusResponse(response ReadCoreV1ComponentStatusR
 func encodeReadCoreV1NamespaceResponse(response ReadCoreV1NamespaceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Namespace:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespaceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10072,18 +13151,26 @@ func encodeReadCoreV1NamespaceResponse(response ReadCoreV1NamespaceRes, w http.R
 func encodeReadCoreV1NamespaceStatusResponse(response ReadCoreV1NamespaceStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Namespace:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespaceStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10096,18 +13183,26 @@ func encodeReadCoreV1NamespaceStatusResponse(response ReadCoreV1NamespaceStatusR
 func encodeReadCoreV1NamespacedConfigMapResponse(response ReadCoreV1NamespacedConfigMapRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ConfigMap:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedConfigMapUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10120,18 +13215,26 @@ func encodeReadCoreV1NamespacedConfigMapResponse(response ReadCoreV1NamespacedCo
 func encodeReadCoreV1NamespacedEndpointsResponse(response ReadCoreV1NamespacedEndpointsRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Endpoints:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedEndpointsUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10144,18 +13247,26 @@ func encodeReadCoreV1NamespacedEndpointsResponse(response ReadCoreV1NamespacedEn
 func encodeReadCoreV1NamespacedEventResponse(response ReadCoreV1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Event:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10168,18 +13279,26 @@ func encodeReadCoreV1NamespacedEventResponse(response ReadCoreV1NamespacedEventR
 func encodeReadCoreV1NamespacedLimitRangeResponse(response ReadCoreV1NamespacedLimitRangeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1LimitRange:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedLimitRangeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10192,18 +13311,26 @@ func encodeReadCoreV1NamespacedLimitRangeResponse(response ReadCoreV1NamespacedL
 func encodeReadCoreV1NamespacedPersistentVolumeClaimResponse(response ReadCoreV1NamespacedPersistentVolumeClaimRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PersistentVolumeClaim:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedPersistentVolumeClaimUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10216,18 +13343,26 @@ func encodeReadCoreV1NamespacedPersistentVolumeClaimResponse(response ReadCoreV1
 func encodeReadCoreV1NamespacedPersistentVolumeClaimStatusResponse(response ReadCoreV1NamespacedPersistentVolumeClaimStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PersistentVolumeClaim:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedPersistentVolumeClaimStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10240,18 +13375,26 @@ func encodeReadCoreV1NamespacedPersistentVolumeClaimStatusResponse(response Read
 func encodeReadCoreV1NamespacedPodResponse(response ReadCoreV1NamespacedPodRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Pod:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedPodUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10264,18 +13407,26 @@ func encodeReadCoreV1NamespacedPodResponse(response ReadCoreV1NamespacedPodRes, 
 func encodeReadCoreV1NamespacedPodEphemeralcontainersResponse(response ReadCoreV1NamespacedPodEphemeralcontainersRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Pod:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedPodEphemeralcontainersUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10288,18 +13439,26 @@ func encodeReadCoreV1NamespacedPodEphemeralcontainersResponse(response ReadCoreV
 func encodeReadCoreV1NamespacedPodLogResponse(response ReadCoreV1NamespacedPodLogRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ReadCoreV1NamespacedPodLogOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedPodLogOKApplicationVndKubernetesProtobuf:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "application/vnd.kubernetes.protobuf")
 		w.WriteHeader(200)
 
@@ -10314,6 +13473,9 @@ func encodeReadCoreV1NamespacedPodLogResponse(response ReadCoreV1NamespacedPodLo
 		return nil
 
 	case *ReadCoreV1NamespacedPodLogOKApplicationYaml:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "application/yaml")
 		w.WriteHeader(200)
 
@@ -10328,6 +13490,9 @@ func encodeReadCoreV1NamespacedPodLogResponse(response ReadCoreV1NamespacedPodLo
 		return nil
 
 	case *ReadCoreV1NamespacedPodLogOKTextPlain:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.WriteHeader(200)
 
@@ -10342,6 +13507,9 @@ func encodeReadCoreV1NamespacedPodLogResponse(response ReadCoreV1NamespacedPodLo
 		return nil
 
 	case *ReadCoreV1NamespacedPodLogUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10354,18 +13522,26 @@ func encodeReadCoreV1NamespacedPodLogResponse(response ReadCoreV1NamespacedPodLo
 func encodeReadCoreV1NamespacedPodStatusResponse(response ReadCoreV1NamespacedPodStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Pod:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedPodStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10378,18 +13554,26 @@ func encodeReadCoreV1NamespacedPodStatusResponse(response ReadCoreV1NamespacedPo
 func encodeReadCoreV1NamespacedPodTemplateResponse(response ReadCoreV1NamespacedPodTemplateRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PodTemplate:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedPodTemplateUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10402,18 +13586,26 @@ func encodeReadCoreV1NamespacedPodTemplateResponse(response ReadCoreV1Namespaced
 func encodeReadCoreV1NamespacedReplicationControllerResponse(response ReadCoreV1NamespacedReplicationControllerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ReplicationController:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedReplicationControllerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10426,18 +13618,26 @@ func encodeReadCoreV1NamespacedReplicationControllerResponse(response ReadCoreV1
 func encodeReadCoreV1NamespacedReplicationControllerScaleResponse(response ReadCoreV1NamespacedReplicationControllerScaleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIAutoscalingV1Scale:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedReplicationControllerScaleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10450,18 +13650,26 @@ func encodeReadCoreV1NamespacedReplicationControllerScaleResponse(response ReadC
 func encodeReadCoreV1NamespacedReplicationControllerStatusResponse(response ReadCoreV1NamespacedReplicationControllerStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ReplicationController:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedReplicationControllerStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10474,18 +13682,26 @@ func encodeReadCoreV1NamespacedReplicationControllerStatusResponse(response Read
 func encodeReadCoreV1NamespacedResourceQuotaResponse(response ReadCoreV1NamespacedResourceQuotaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ResourceQuota:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedResourceQuotaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10498,18 +13714,26 @@ func encodeReadCoreV1NamespacedResourceQuotaResponse(response ReadCoreV1Namespac
 func encodeReadCoreV1NamespacedResourceQuotaStatusResponse(response ReadCoreV1NamespacedResourceQuotaStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ResourceQuota:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedResourceQuotaStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10522,18 +13746,26 @@ func encodeReadCoreV1NamespacedResourceQuotaStatusResponse(response ReadCoreV1Na
 func encodeReadCoreV1NamespacedSecretResponse(response ReadCoreV1NamespacedSecretRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Secret:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedSecretUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10546,18 +13778,26 @@ func encodeReadCoreV1NamespacedSecretResponse(response ReadCoreV1NamespacedSecre
 func encodeReadCoreV1NamespacedServiceResponse(response ReadCoreV1NamespacedServiceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Service:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedServiceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10570,18 +13810,26 @@ func encodeReadCoreV1NamespacedServiceResponse(response ReadCoreV1NamespacedServ
 func encodeReadCoreV1NamespacedServiceAccountResponse(response ReadCoreV1NamespacedServiceAccountRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1ServiceAccount:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedServiceAccountUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10594,18 +13842,26 @@ func encodeReadCoreV1NamespacedServiceAccountResponse(response ReadCoreV1Namespa
 func encodeReadCoreV1NamespacedServiceStatusResponse(response ReadCoreV1NamespacedServiceStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Service:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NamespacedServiceStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10618,18 +13874,26 @@ func encodeReadCoreV1NamespacedServiceStatusResponse(response ReadCoreV1Namespac
 func encodeReadCoreV1NodeResponse(response ReadCoreV1NodeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Node:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NodeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10642,18 +13906,26 @@ func encodeReadCoreV1NodeResponse(response ReadCoreV1NodeRes, w http.ResponseWri
 func encodeReadCoreV1NodeStatusResponse(response ReadCoreV1NodeStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1Node:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1NodeStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10666,18 +13938,26 @@ func encodeReadCoreV1NodeStatusResponse(response ReadCoreV1NodeStatusRes, w http
 func encodeReadCoreV1PersistentVolumeResponse(response ReadCoreV1PersistentVolumeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PersistentVolume:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1PersistentVolumeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10690,18 +13970,26 @@ func encodeReadCoreV1PersistentVolumeResponse(response ReadCoreV1PersistentVolum
 func encodeReadCoreV1PersistentVolumeStatusResponse(response ReadCoreV1PersistentVolumeStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPICoreV1PersistentVolume:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadCoreV1PersistentVolumeStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10714,18 +14002,26 @@ func encodeReadCoreV1PersistentVolumeStatusResponse(response ReadCoreV1Persisten
 func encodeReadDiscoveryV1NamespacedEndpointSliceResponse(response ReadDiscoveryV1NamespacedEndpointSliceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIDiscoveryV1EndpointSlice:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadDiscoveryV1NamespacedEndpointSliceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10738,18 +14034,26 @@ func encodeReadDiscoveryV1NamespacedEndpointSliceResponse(response ReadDiscovery
 func encodeReadDiscoveryV1beta1NamespacedEndpointSliceResponse(response ReadDiscoveryV1beta1NamespacedEndpointSliceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIDiscoveryV1beta1EndpointSlice:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadDiscoveryV1beta1NamespacedEndpointSliceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10762,18 +14066,26 @@ func encodeReadDiscoveryV1beta1NamespacedEndpointSliceResponse(response ReadDisc
 func encodeReadEventsV1NamespacedEventResponse(response ReadEventsV1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIEventsV1Event:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadEventsV1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10786,18 +14098,26 @@ func encodeReadEventsV1NamespacedEventResponse(response ReadEventsV1NamespacedEv
 func encodeReadEventsV1beta1NamespacedEventResponse(response ReadEventsV1beta1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIEventsV1beta1Event:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadEventsV1beta1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10810,18 +14130,26 @@ func encodeReadEventsV1beta1NamespacedEventResponse(response ReadEventsV1beta1Na
 func encodeReadFlowcontrolApiserverV1beta1FlowSchemaResponse(response ReadFlowcontrolApiserverV1beta1FlowSchemaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta1FlowSchema:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadFlowcontrolApiserverV1beta1FlowSchemaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10834,18 +14162,26 @@ func encodeReadFlowcontrolApiserverV1beta1FlowSchemaResponse(response ReadFlowco
 func encodeReadFlowcontrolApiserverV1beta1FlowSchemaStatusResponse(response ReadFlowcontrolApiserverV1beta1FlowSchemaStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta1FlowSchema:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadFlowcontrolApiserverV1beta1FlowSchemaStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10858,18 +14194,26 @@ func encodeReadFlowcontrolApiserverV1beta1FlowSchemaStatusResponse(response Read
 func encodeReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationResponse(response ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta1PriorityLevelConfiguration:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10882,18 +14226,26 @@ func encodeReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationResponse(res
 func encodeReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusResponse(response ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta1PriorityLevelConfiguration:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10906,18 +14258,26 @@ func encodeReadFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusRespon
 func encodeReadFlowcontrolApiserverV1beta2FlowSchemaResponse(response ReadFlowcontrolApiserverV1beta2FlowSchemaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta2FlowSchema:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadFlowcontrolApiserverV1beta2FlowSchemaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10930,18 +14290,26 @@ func encodeReadFlowcontrolApiserverV1beta2FlowSchemaResponse(response ReadFlowco
 func encodeReadFlowcontrolApiserverV1beta2FlowSchemaStatusResponse(response ReadFlowcontrolApiserverV1beta2FlowSchemaStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta2FlowSchema:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadFlowcontrolApiserverV1beta2FlowSchemaStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10954,18 +14322,26 @@ func encodeReadFlowcontrolApiserverV1beta2FlowSchemaStatusResponse(response Read
 func encodeReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationResponse(response ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta2PriorityLevelConfiguration:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -10978,18 +14354,26 @@ func encodeReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationResponse(res
 func encodeReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusResponse(response ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIFlowcontrolV1beta2PriorityLevelConfiguration:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11002,18 +14386,26 @@ func encodeReadFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusRespon
 func encodeReadInternalApiserverV1alpha1StorageVersionResponse(response ReadInternalApiserverV1alpha1StorageVersionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIApiserverinternalV1alpha1StorageVersion:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadInternalApiserverV1alpha1StorageVersionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11026,18 +14418,26 @@ func encodeReadInternalApiserverV1alpha1StorageVersionResponse(response ReadInte
 func encodeReadInternalApiserverV1alpha1StorageVersionStatusResponse(response ReadInternalApiserverV1alpha1StorageVersionStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIApiserverinternalV1alpha1StorageVersion:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadInternalApiserverV1alpha1StorageVersionStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11050,18 +14450,26 @@ func encodeReadInternalApiserverV1alpha1StorageVersionStatusResponse(response Re
 func encodeReadNetworkingV1IngressClassResponse(response ReadNetworkingV1IngressClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINetworkingV1IngressClass:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadNetworkingV1IngressClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11074,18 +14482,26 @@ func encodeReadNetworkingV1IngressClassResponse(response ReadNetworkingV1Ingress
 func encodeReadNetworkingV1NamespacedIngressResponse(response ReadNetworkingV1NamespacedIngressRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINetworkingV1Ingress:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadNetworkingV1NamespacedIngressUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11098,18 +14514,26 @@ func encodeReadNetworkingV1NamespacedIngressResponse(response ReadNetworkingV1Na
 func encodeReadNetworkingV1NamespacedIngressStatusResponse(response ReadNetworkingV1NamespacedIngressStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINetworkingV1Ingress:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadNetworkingV1NamespacedIngressStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11122,18 +14546,26 @@ func encodeReadNetworkingV1NamespacedIngressStatusResponse(response ReadNetworki
 func encodeReadNetworkingV1NamespacedNetworkPolicyResponse(response ReadNetworkingV1NamespacedNetworkPolicyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINetworkingV1NetworkPolicy:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadNetworkingV1NamespacedNetworkPolicyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11146,18 +14578,26 @@ func encodeReadNetworkingV1NamespacedNetworkPolicyResponse(response ReadNetworki
 func encodeReadNodeV1RuntimeClassResponse(response ReadNodeV1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINodeV1RuntimeClass:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadNodeV1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11170,18 +14610,26 @@ func encodeReadNodeV1RuntimeClassResponse(response ReadNodeV1RuntimeClassRes, w 
 func encodeReadNodeV1alpha1RuntimeClassResponse(response ReadNodeV1alpha1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINodeV1alpha1RuntimeClass:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadNodeV1alpha1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11194,18 +14642,26 @@ func encodeReadNodeV1alpha1RuntimeClassResponse(response ReadNodeV1alpha1Runtime
 func encodeReadNodeV1beta1RuntimeClassResponse(response ReadNodeV1beta1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPINodeV1beta1RuntimeClass:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadNodeV1beta1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11218,18 +14674,26 @@ func encodeReadNodeV1beta1RuntimeClassResponse(response ReadNodeV1beta1RuntimeCl
 func encodeReadPolicyV1NamespacedPodDisruptionBudgetResponse(response ReadPolicyV1NamespacedPodDisruptionBudgetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1PodDisruptionBudget:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadPolicyV1NamespacedPodDisruptionBudgetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11242,18 +14706,26 @@ func encodeReadPolicyV1NamespacedPodDisruptionBudgetResponse(response ReadPolicy
 func encodeReadPolicyV1NamespacedPodDisruptionBudgetStatusResponse(response ReadPolicyV1NamespacedPodDisruptionBudgetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1PodDisruptionBudget:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadPolicyV1NamespacedPodDisruptionBudgetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11266,18 +14738,26 @@ func encodeReadPolicyV1NamespacedPodDisruptionBudgetStatusResponse(response Read
 func encodeReadPolicyV1beta1NamespacedPodDisruptionBudgetResponse(response ReadPolicyV1beta1NamespacedPodDisruptionBudgetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1beta1PodDisruptionBudget:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadPolicyV1beta1NamespacedPodDisruptionBudgetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11290,18 +14770,26 @@ func encodeReadPolicyV1beta1NamespacedPodDisruptionBudgetResponse(response ReadP
 func encodeReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusResponse(response ReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1beta1PodDisruptionBudget:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11314,18 +14802,26 @@ func encodeReadPolicyV1beta1NamespacedPodDisruptionBudgetStatusResponse(response
 func encodeReadPolicyV1beta1PodSecurityPolicyResponse(response ReadPolicyV1beta1PodSecurityPolicyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIPolicyV1beta1PodSecurityPolicy:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadPolicyV1beta1PodSecurityPolicyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11338,18 +14834,26 @@ func encodeReadPolicyV1beta1PodSecurityPolicyResponse(response ReadPolicyV1beta1
 func encodeReadRbacAuthorizationV1ClusterRoleResponse(response ReadRbacAuthorizationV1ClusterRoleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1ClusterRole:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadRbacAuthorizationV1ClusterRoleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11362,18 +14866,26 @@ func encodeReadRbacAuthorizationV1ClusterRoleResponse(response ReadRbacAuthoriza
 func encodeReadRbacAuthorizationV1ClusterRoleBindingResponse(response ReadRbacAuthorizationV1ClusterRoleBindingRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1ClusterRoleBinding:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadRbacAuthorizationV1ClusterRoleBindingUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11386,18 +14898,26 @@ func encodeReadRbacAuthorizationV1ClusterRoleBindingResponse(response ReadRbacAu
 func encodeReadRbacAuthorizationV1NamespacedRoleResponse(response ReadRbacAuthorizationV1NamespacedRoleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1Role:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadRbacAuthorizationV1NamespacedRoleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11410,18 +14930,26 @@ func encodeReadRbacAuthorizationV1NamespacedRoleResponse(response ReadRbacAuthor
 func encodeReadRbacAuthorizationV1NamespacedRoleBindingResponse(response ReadRbacAuthorizationV1NamespacedRoleBindingRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIRbacV1RoleBinding:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadRbacAuthorizationV1NamespacedRoleBindingUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11434,18 +14962,26 @@ func encodeReadRbacAuthorizationV1NamespacedRoleBindingResponse(response ReadRba
 func encodeReadSchedulingV1PriorityClassResponse(response ReadSchedulingV1PriorityClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPISchedulingV1PriorityClass:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadSchedulingV1PriorityClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11458,18 +14994,26 @@ func encodeReadSchedulingV1PriorityClassResponse(response ReadSchedulingV1Priori
 func encodeReadStorageV1CSIDriverResponse(response ReadStorageV1CSIDriverRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1CSIDriver:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadStorageV1CSIDriverUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11482,18 +15026,26 @@ func encodeReadStorageV1CSIDriverResponse(response ReadStorageV1CSIDriverRes, w 
 func encodeReadStorageV1CSINodeResponse(response ReadStorageV1CSINodeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1CSINode:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadStorageV1CSINodeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11506,18 +15058,26 @@ func encodeReadStorageV1CSINodeResponse(response ReadStorageV1CSINodeRes, w http
 func encodeReadStorageV1StorageClassResponse(response ReadStorageV1StorageClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1StorageClass:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadStorageV1StorageClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11530,18 +15090,26 @@ func encodeReadStorageV1StorageClassResponse(response ReadStorageV1StorageClassR
 func encodeReadStorageV1VolumeAttachmentResponse(response ReadStorageV1VolumeAttachmentRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1VolumeAttachment:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadStorageV1VolumeAttachmentUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11554,18 +15122,26 @@ func encodeReadStorageV1VolumeAttachmentResponse(response ReadStorageV1VolumeAtt
 func encodeReadStorageV1VolumeAttachmentStatusResponse(response ReadStorageV1VolumeAttachmentStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1VolumeAttachment:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadStorageV1VolumeAttachmentStatusUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11578,18 +15154,26 @@ func encodeReadStorageV1VolumeAttachmentStatusResponse(response ReadStorageV1Vol
 func encodeReadStorageV1alpha1NamespacedCSIStorageCapacityResponse(response ReadStorageV1alpha1NamespacedCSIStorageCapacityRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1alpha1CSIStorageCapacity:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadStorageV1alpha1NamespacedCSIStorageCapacityUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11602,18 +15186,26 @@ func encodeReadStorageV1alpha1NamespacedCSIStorageCapacityResponse(response Read
 func encodeReadStorageV1beta1NamespacedCSIStorageCapacityResponse(response ReadStorageV1beta1NamespacedCSIStorageCapacityRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sAPIStorageV1beta1CSIStorageCapacity:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ReadStorageV1beta1NamespacedCSIStorageCapacityUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11626,18 +15218,26 @@ func encodeReadStorageV1beta1NamespacedCSIStorageCapacityResponse(response ReadS
 func encodeWatchAdmissionregistrationV1MutatingWebhookConfigurationResponse(response WatchAdmissionregistrationV1MutatingWebhookConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAdmissionregistrationV1MutatingWebhookConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11650,18 +15250,26 @@ func encodeWatchAdmissionregistrationV1MutatingWebhookConfigurationResponse(resp
 func encodeWatchAdmissionregistrationV1MutatingWebhookConfigurationListResponse(response WatchAdmissionregistrationV1MutatingWebhookConfigurationListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAdmissionregistrationV1MutatingWebhookConfigurationListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11674,18 +15282,26 @@ func encodeWatchAdmissionregistrationV1MutatingWebhookConfigurationListResponse(
 func encodeWatchAdmissionregistrationV1ValidatingWebhookConfigurationResponse(response WatchAdmissionregistrationV1ValidatingWebhookConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAdmissionregistrationV1ValidatingWebhookConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11698,18 +15314,26 @@ func encodeWatchAdmissionregistrationV1ValidatingWebhookConfigurationResponse(re
 func encodeWatchAdmissionregistrationV1ValidatingWebhookConfigurationListResponse(response WatchAdmissionregistrationV1ValidatingWebhookConfigurationListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAdmissionregistrationV1ValidatingWebhookConfigurationListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11722,18 +15346,26 @@ func encodeWatchAdmissionregistrationV1ValidatingWebhookConfigurationListRespons
 func encodeWatchApiextensionsV1CustomResourceDefinitionResponse(response WatchApiextensionsV1CustomResourceDefinitionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchApiextensionsV1CustomResourceDefinitionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11746,18 +15378,26 @@ func encodeWatchApiextensionsV1CustomResourceDefinitionResponse(response WatchAp
 func encodeWatchApiextensionsV1CustomResourceDefinitionListResponse(response WatchApiextensionsV1CustomResourceDefinitionListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchApiextensionsV1CustomResourceDefinitionListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11770,18 +15410,26 @@ func encodeWatchApiextensionsV1CustomResourceDefinitionListResponse(response Wat
 func encodeWatchApiregistrationV1APIServiceResponse(response WatchApiregistrationV1APIServiceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchApiregistrationV1APIServiceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11794,18 +15442,26 @@ func encodeWatchApiregistrationV1APIServiceResponse(response WatchApiregistratio
 func encodeWatchApiregistrationV1APIServiceListResponse(response WatchApiregistrationV1APIServiceListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchApiregistrationV1APIServiceListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11818,18 +15474,26 @@ func encodeWatchApiregistrationV1APIServiceListResponse(response WatchApiregistr
 func encodeWatchAppsV1ControllerRevisionListForAllNamespacesResponse(response WatchAppsV1ControllerRevisionListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1ControllerRevisionListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11842,18 +15506,26 @@ func encodeWatchAppsV1ControllerRevisionListForAllNamespacesResponse(response Wa
 func encodeWatchAppsV1DaemonSetListForAllNamespacesResponse(response WatchAppsV1DaemonSetListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1DaemonSetListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11866,18 +15538,26 @@ func encodeWatchAppsV1DaemonSetListForAllNamespacesResponse(response WatchAppsV1
 func encodeWatchAppsV1DeploymentListForAllNamespacesResponse(response WatchAppsV1DeploymentListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1DeploymentListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11890,18 +15570,26 @@ func encodeWatchAppsV1DeploymentListForAllNamespacesResponse(response WatchAppsV
 func encodeWatchAppsV1NamespacedControllerRevisionResponse(response WatchAppsV1NamespacedControllerRevisionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedControllerRevisionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11914,18 +15602,26 @@ func encodeWatchAppsV1NamespacedControllerRevisionResponse(response WatchAppsV1N
 func encodeWatchAppsV1NamespacedControllerRevisionListResponse(response WatchAppsV1NamespacedControllerRevisionListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedControllerRevisionListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11938,18 +15634,26 @@ func encodeWatchAppsV1NamespacedControllerRevisionListResponse(response WatchApp
 func encodeWatchAppsV1NamespacedDaemonSetResponse(response WatchAppsV1NamespacedDaemonSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedDaemonSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11962,18 +15666,26 @@ func encodeWatchAppsV1NamespacedDaemonSetResponse(response WatchAppsV1Namespaced
 func encodeWatchAppsV1NamespacedDaemonSetListResponse(response WatchAppsV1NamespacedDaemonSetListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedDaemonSetListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -11986,18 +15698,26 @@ func encodeWatchAppsV1NamespacedDaemonSetListResponse(response WatchAppsV1Namesp
 func encodeWatchAppsV1NamespacedDeploymentResponse(response WatchAppsV1NamespacedDeploymentRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedDeploymentUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12010,18 +15730,26 @@ func encodeWatchAppsV1NamespacedDeploymentResponse(response WatchAppsV1Namespace
 func encodeWatchAppsV1NamespacedDeploymentListResponse(response WatchAppsV1NamespacedDeploymentListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedDeploymentListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12034,18 +15762,26 @@ func encodeWatchAppsV1NamespacedDeploymentListResponse(response WatchAppsV1Names
 func encodeWatchAppsV1NamespacedReplicaSetResponse(response WatchAppsV1NamespacedReplicaSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedReplicaSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12058,18 +15794,26 @@ func encodeWatchAppsV1NamespacedReplicaSetResponse(response WatchAppsV1Namespace
 func encodeWatchAppsV1NamespacedReplicaSetListResponse(response WatchAppsV1NamespacedReplicaSetListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedReplicaSetListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12082,18 +15826,26 @@ func encodeWatchAppsV1NamespacedReplicaSetListResponse(response WatchAppsV1Names
 func encodeWatchAppsV1NamespacedStatefulSetResponse(response WatchAppsV1NamespacedStatefulSetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedStatefulSetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12106,18 +15858,26 @@ func encodeWatchAppsV1NamespacedStatefulSetResponse(response WatchAppsV1Namespac
 func encodeWatchAppsV1NamespacedStatefulSetListResponse(response WatchAppsV1NamespacedStatefulSetListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1NamespacedStatefulSetListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12130,18 +15890,26 @@ func encodeWatchAppsV1NamespacedStatefulSetListResponse(response WatchAppsV1Name
 func encodeWatchAppsV1ReplicaSetListForAllNamespacesResponse(response WatchAppsV1ReplicaSetListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1ReplicaSetListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12154,18 +15922,26 @@ func encodeWatchAppsV1ReplicaSetListForAllNamespacesResponse(response WatchAppsV
 func encodeWatchAppsV1StatefulSetListForAllNamespacesResponse(response WatchAppsV1StatefulSetListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAppsV1StatefulSetListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12178,18 +15954,26 @@ func encodeWatchAppsV1StatefulSetListForAllNamespacesResponse(response WatchApps
 func encodeWatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesResponse(response WatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12202,18 +15986,26 @@ func encodeWatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespacesResponse
 func encodeWatchAutoscalingV1NamespacedHorizontalPodAutoscalerResponse(response WatchAutoscalingV1NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAutoscalingV1NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12226,18 +16018,26 @@ func encodeWatchAutoscalingV1NamespacedHorizontalPodAutoscalerResponse(response 
 func encodeWatchAutoscalingV1NamespacedHorizontalPodAutoscalerListResponse(response WatchAutoscalingV1NamespacedHorizontalPodAutoscalerListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAutoscalingV1NamespacedHorizontalPodAutoscalerListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12250,18 +16050,26 @@ func encodeWatchAutoscalingV1NamespacedHorizontalPodAutoscalerListResponse(respo
 func encodeWatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesResponse(response WatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12274,18 +16082,26 @@ func encodeWatchAutoscalingV2beta1HorizontalPodAutoscalerListForAllNamespacesRes
 func encodeWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerResponse(response WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12298,18 +16114,26 @@ func encodeWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerResponse(resp
 func encodeWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListResponse(response WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12322,18 +16146,26 @@ func encodeWatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerListResponse(
 func encodeWatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesResponse(response WatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12346,18 +16178,26 @@ func encodeWatchAutoscalingV2beta2HorizontalPodAutoscalerListForAllNamespacesRes
 func encodeWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerResponse(response WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12370,18 +16210,26 @@ func encodeWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerResponse(resp
 func encodeWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListResponse(response WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12394,18 +16242,26 @@ func encodeWatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerListResponse(
 func encodeWatchBatchV1CronJobListForAllNamespacesResponse(response WatchBatchV1CronJobListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchBatchV1CronJobListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12418,18 +16274,26 @@ func encodeWatchBatchV1CronJobListForAllNamespacesResponse(response WatchBatchV1
 func encodeWatchBatchV1JobListForAllNamespacesResponse(response WatchBatchV1JobListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchBatchV1JobListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12442,18 +16306,26 @@ func encodeWatchBatchV1JobListForAllNamespacesResponse(response WatchBatchV1JobL
 func encodeWatchBatchV1NamespacedCronJobResponse(response WatchBatchV1NamespacedCronJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchBatchV1NamespacedCronJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12466,18 +16338,26 @@ func encodeWatchBatchV1NamespacedCronJobResponse(response WatchBatchV1Namespaced
 func encodeWatchBatchV1NamespacedCronJobListResponse(response WatchBatchV1NamespacedCronJobListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchBatchV1NamespacedCronJobListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12490,18 +16370,26 @@ func encodeWatchBatchV1NamespacedCronJobListResponse(response WatchBatchV1Namesp
 func encodeWatchBatchV1NamespacedJobResponse(response WatchBatchV1NamespacedJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchBatchV1NamespacedJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12514,18 +16402,26 @@ func encodeWatchBatchV1NamespacedJobResponse(response WatchBatchV1NamespacedJobR
 func encodeWatchBatchV1NamespacedJobListResponse(response WatchBatchV1NamespacedJobListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchBatchV1NamespacedJobListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12538,18 +16434,26 @@ func encodeWatchBatchV1NamespacedJobListResponse(response WatchBatchV1Namespaced
 func encodeWatchBatchV1beta1CronJobListForAllNamespacesResponse(response WatchBatchV1beta1CronJobListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchBatchV1beta1CronJobListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12562,18 +16466,26 @@ func encodeWatchBatchV1beta1CronJobListForAllNamespacesResponse(response WatchBa
 func encodeWatchBatchV1beta1NamespacedCronJobResponse(response WatchBatchV1beta1NamespacedCronJobRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchBatchV1beta1NamespacedCronJobUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12586,18 +16498,26 @@ func encodeWatchBatchV1beta1NamespacedCronJobResponse(response WatchBatchV1beta1
 func encodeWatchBatchV1beta1NamespacedCronJobListResponse(response WatchBatchV1beta1NamespacedCronJobListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchBatchV1beta1NamespacedCronJobListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12610,18 +16530,26 @@ func encodeWatchBatchV1beta1NamespacedCronJobListResponse(response WatchBatchV1b
 func encodeWatchCertificatesV1CertificateSigningRequestResponse(response WatchCertificatesV1CertificateSigningRequestRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCertificatesV1CertificateSigningRequestUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12634,18 +16562,26 @@ func encodeWatchCertificatesV1CertificateSigningRequestResponse(response WatchCe
 func encodeWatchCertificatesV1CertificateSigningRequestListResponse(response WatchCertificatesV1CertificateSigningRequestListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCertificatesV1CertificateSigningRequestListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12658,18 +16594,26 @@ func encodeWatchCertificatesV1CertificateSigningRequestListResponse(response Wat
 func encodeWatchCoordinationV1LeaseListForAllNamespacesResponse(response WatchCoordinationV1LeaseListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoordinationV1LeaseListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12682,18 +16626,26 @@ func encodeWatchCoordinationV1LeaseListForAllNamespacesResponse(response WatchCo
 func encodeWatchCoordinationV1NamespacedLeaseResponse(response WatchCoordinationV1NamespacedLeaseRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoordinationV1NamespacedLeaseUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12706,18 +16658,26 @@ func encodeWatchCoordinationV1NamespacedLeaseResponse(response WatchCoordination
 func encodeWatchCoordinationV1NamespacedLeaseListResponse(response WatchCoordinationV1NamespacedLeaseListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoordinationV1NamespacedLeaseListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12730,18 +16690,26 @@ func encodeWatchCoordinationV1NamespacedLeaseListResponse(response WatchCoordina
 func encodeWatchCoreV1ConfigMapListForAllNamespacesResponse(response WatchCoreV1ConfigMapListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1ConfigMapListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12754,18 +16722,26 @@ func encodeWatchCoreV1ConfigMapListForAllNamespacesResponse(response WatchCoreV1
 func encodeWatchCoreV1EndpointsListForAllNamespacesResponse(response WatchCoreV1EndpointsListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1EndpointsListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12778,18 +16754,26 @@ func encodeWatchCoreV1EndpointsListForAllNamespacesResponse(response WatchCoreV1
 func encodeWatchCoreV1EventListForAllNamespacesResponse(response WatchCoreV1EventListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1EventListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12802,18 +16786,26 @@ func encodeWatchCoreV1EventListForAllNamespacesResponse(response WatchCoreV1Even
 func encodeWatchCoreV1LimitRangeListForAllNamespacesResponse(response WatchCoreV1LimitRangeListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1LimitRangeListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12826,18 +16818,26 @@ func encodeWatchCoreV1LimitRangeListForAllNamespacesResponse(response WatchCoreV
 func encodeWatchCoreV1NamespaceResponse(response WatchCoreV1NamespaceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespaceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12850,18 +16850,26 @@ func encodeWatchCoreV1NamespaceResponse(response WatchCoreV1NamespaceRes, w http
 func encodeWatchCoreV1NamespaceListResponse(response WatchCoreV1NamespaceListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespaceListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12874,18 +16882,26 @@ func encodeWatchCoreV1NamespaceListResponse(response WatchCoreV1NamespaceListRes
 func encodeWatchCoreV1NamespacedConfigMapResponse(response WatchCoreV1NamespacedConfigMapRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedConfigMapUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12898,18 +16914,26 @@ func encodeWatchCoreV1NamespacedConfigMapResponse(response WatchCoreV1Namespaced
 func encodeWatchCoreV1NamespacedConfigMapListResponse(response WatchCoreV1NamespacedConfigMapListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedConfigMapListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12922,18 +16946,26 @@ func encodeWatchCoreV1NamespacedConfigMapListResponse(response WatchCoreV1Namesp
 func encodeWatchCoreV1NamespacedEndpointsResponse(response WatchCoreV1NamespacedEndpointsRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedEndpointsUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12946,18 +16978,26 @@ func encodeWatchCoreV1NamespacedEndpointsResponse(response WatchCoreV1Namespaced
 func encodeWatchCoreV1NamespacedEndpointsListResponse(response WatchCoreV1NamespacedEndpointsListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedEndpointsListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12970,18 +17010,26 @@ func encodeWatchCoreV1NamespacedEndpointsListResponse(response WatchCoreV1Namesp
 func encodeWatchCoreV1NamespacedEventResponse(response WatchCoreV1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -12994,18 +17042,26 @@ func encodeWatchCoreV1NamespacedEventResponse(response WatchCoreV1NamespacedEven
 func encodeWatchCoreV1NamespacedEventListResponse(response WatchCoreV1NamespacedEventListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedEventListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13018,18 +17074,26 @@ func encodeWatchCoreV1NamespacedEventListResponse(response WatchCoreV1Namespaced
 func encodeWatchCoreV1NamespacedLimitRangeResponse(response WatchCoreV1NamespacedLimitRangeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedLimitRangeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13042,18 +17106,26 @@ func encodeWatchCoreV1NamespacedLimitRangeResponse(response WatchCoreV1Namespace
 func encodeWatchCoreV1NamespacedLimitRangeListResponse(response WatchCoreV1NamespacedLimitRangeListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedLimitRangeListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13066,18 +17138,26 @@ func encodeWatchCoreV1NamespacedLimitRangeListResponse(response WatchCoreV1Names
 func encodeWatchCoreV1NamespacedPersistentVolumeClaimResponse(response WatchCoreV1NamespacedPersistentVolumeClaimRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedPersistentVolumeClaimUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13090,18 +17170,26 @@ func encodeWatchCoreV1NamespacedPersistentVolumeClaimResponse(response WatchCore
 func encodeWatchCoreV1NamespacedPersistentVolumeClaimListResponse(response WatchCoreV1NamespacedPersistentVolumeClaimListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedPersistentVolumeClaimListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13114,18 +17202,26 @@ func encodeWatchCoreV1NamespacedPersistentVolumeClaimListResponse(response Watch
 func encodeWatchCoreV1NamespacedPodResponse(response WatchCoreV1NamespacedPodRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedPodUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13138,18 +17234,26 @@ func encodeWatchCoreV1NamespacedPodResponse(response WatchCoreV1NamespacedPodRes
 func encodeWatchCoreV1NamespacedPodListResponse(response WatchCoreV1NamespacedPodListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedPodListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13162,18 +17266,26 @@ func encodeWatchCoreV1NamespacedPodListResponse(response WatchCoreV1NamespacedPo
 func encodeWatchCoreV1NamespacedPodTemplateResponse(response WatchCoreV1NamespacedPodTemplateRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedPodTemplateUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13186,18 +17298,26 @@ func encodeWatchCoreV1NamespacedPodTemplateResponse(response WatchCoreV1Namespac
 func encodeWatchCoreV1NamespacedPodTemplateListResponse(response WatchCoreV1NamespacedPodTemplateListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedPodTemplateListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13210,18 +17330,26 @@ func encodeWatchCoreV1NamespacedPodTemplateListResponse(response WatchCoreV1Name
 func encodeWatchCoreV1NamespacedReplicationControllerResponse(response WatchCoreV1NamespacedReplicationControllerRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedReplicationControllerUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13234,18 +17362,26 @@ func encodeWatchCoreV1NamespacedReplicationControllerResponse(response WatchCore
 func encodeWatchCoreV1NamespacedReplicationControllerListResponse(response WatchCoreV1NamespacedReplicationControllerListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedReplicationControllerListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13258,18 +17394,26 @@ func encodeWatchCoreV1NamespacedReplicationControllerListResponse(response Watch
 func encodeWatchCoreV1NamespacedResourceQuotaResponse(response WatchCoreV1NamespacedResourceQuotaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedResourceQuotaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13282,18 +17426,26 @@ func encodeWatchCoreV1NamespacedResourceQuotaResponse(response WatchCoreV1Namesp
 func encodeWatchCoreV1NamespacedResourceQuotaListResponse(response WatchCoreV1NamespacedResourceQuotaListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedResourceQuotaListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13306,18 +17458,26 @@ func encodeWatchCoreV1NamespacedResourceQuotaListResponse(response WatchCoreV1Na
 func encodeWatchCoreV1NamespacedSecretResponse(response WatchCoreV1NamespacedSecretRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedSecretUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13330,18 +17490,26 @@ func encodeWatchCoreV1NamespacedSecretResponse(response WatchCoreV1NamespacedSec
 func encodeWatchCoreV1NamespacedSecretListResponse(response WatchCoreV1NamespacedSecretListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedSecretListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13354,18 +17522,26 @@ func encodeWatchCoreV1NamespacedSecretListResponse(response WatchCoreV1Namespace
 func encodeWatchCoreV1NamespacedServiceResponse(response WatchCoreV1NamespacedServiceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedServiceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13378,18 +17554,26 @@ func encodeWatchCoreV1NamespacedServiceResponse(response WatchCoreV1NamespacedSe
 func encodeWatchCoreV1NamespacedServiceAccountResponse(response WatchCoreV1NamespacedServiceAccountRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedServiceAccountUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13402,18 +17586,26 @@ func encodeWatchCoreV1NamespacedServiceAccountResponse(response WatchCoreV1Names
 func encodeWatchCoreV1NamespacedServiceAccountListResponse(response WatchCoreV1NamespacedServiceAccountListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedServiceAccountListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13426,18 +17618,26 @@ func encodeWatchCoreV1NamespacedServiceAccountListResponse(response WatchCoreV1N
 func encodeWatchCoreV1NamespacedServiceListResponse(response WatchCoreV1NamespacedServiceListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NamespacedServiceListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13450,18 +17650,26 @@ func encodeWatchCoreV1NamespacedServiceListResponse(response WatchCoreV1Namespac
 func encodeWatchCoreV1NodeResponse(response WatchCoreV1NodeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NodeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13474,18 +17682,26 @@ func encodeWatchCoreV1NodeResponse(response WatchCoreV1NodeRes, w http.ResponseW
 func encodeWatchCoreV1NodeListResponse(response WatchCoreV1NodeListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1NodeListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13498,18 +17714,26 @@ func encodeWatchCoreV1NodeListResponse(response WatchCoreV1NodeListRes, w http.R
 func encodeWatchCoreV1PersistentVolumeResponse(response WatchCoreV1PersistentVolumeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1PersistentVolumeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13522,18 +17746,26 @@ func encodeWatchCoreV1PersistentVolumeResponse(response WatchCoreV1PersistentVol
 func encodeWatchCoreV1PersistentVolumeClaimListForAllNamespacesResponse(response WatchCoreV1PersistentVolumeClaimListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1PersistentVolumeClaimListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13546,18 +17778,26 @@ func encodeWatchCoreV1PersistentVolumeClaimListForAllNamespacesResponse(response
 func encodeWatchCoreV1PersistentVolumeListResponse(response WatchCoreV1PersistentVolumeListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1PersistentVolumeListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13570,18 +17810,26 @@ func encodeWatchCoreV1PersistentVolumeListResponse(response WatchCoreV1Persisten
 func encodeWatchCoreV1PodListForAllNamespacesResponse(response WatchCoreV1PodListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1PodListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13594,18 +17842,26 @@ func encodeWatchCoreV1PodListForAllNamespacesResponse(response WatchCoreV1PodLis
 func encodeWatchCoreV1PodTemplateListForAllNamespacesResponse(response WatchCoreV1PodTemplateListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1PodTemplateListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13618,18 +17874,26 @@ func encodeWatchCoreV1PodTemplateListForAllNamespacesResponse(response WatchCore
 func encodeWatchCoreV1ReplicationControllerListForAllNamespacesResponse(response WatchCoreV1ReplicationControllerListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1ReplicationControllerListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13642,18 +17906,26 @@ func encodeWatchCoreV1ReplicationControllerListForAllNamespacesResponse(response
 func encodeWatchCoreV1ResourceQuotaListForAllNamespacesResponse(response WatchCoreV1ResourceQuotaListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1ResourceQuotaListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13666,18 +17938,26 @@ func encodeWatchCoreV1ResourceQuotaListForAllNamespacesResponse(response WatchCo
 func encodeWatchCoreV1SecretListForAllNamespacesResponse(response WatchCoreV1SecretListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1SecretListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13690,18 +17970,26 @@ func encodeWatchCoreV1SecretListForAllNamespacesResponse(response WatchCoreV1Sec
 func encodeWatchCoreV1ServiceAccountListForAllNamespacesResponse(response WatchCoreV1ServiceAccountListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1ServiceAccountListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13714,18 +18002,26 @@ func encodeWatchCoreV1ServiceAccountListForAllNamespacesResponse(response WatchC
 func encodeWatchCoreV1ServiceListForAllNamespacesResponse(response WatchCoreV1ServiceListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchCoreV1ServiceListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13738,18 +18034,26 @@ func encodeWatchCoreV1ServiceListForAllNamespacesResponse(response WatchCoreV1Se
 func encodeWatchDiscoveryV1EndpointSliceListForAllNamespacesResponse(response WatchDiscoveryV1EndpointSliceListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchDiscoveryV1EndpointSliceListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13762,18 +18066,26 @@ func encodeWatchDiscoveryV1EndpointSliceListForAllNamespacesResponse(response Wa
 func encodeWatchDiscoveryV1NamespacedEndpointSliceResponse(response WatchDiscoveryV1NamespacedEndpointSliceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchDiscoveryV1NamespacedEndpointSliceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13786,18 +18098,26 @@ func encodeWatchDiscoveryV1NamespacedEndpointSliceResponse(response WatchDiscove
 func encodeWatchDiscoveryV1NamespacedEndpointSliceListResponse(response WatchDiscoveryV1NamespacedEndpointSliceListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchDiscoveryV1NamespacedEndpointSliceListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13810,18 +18130,26 @@ func encodeWatchDiscoveryV1NamespacedEndpointSliceListResponse(response WatchDis
 func encodeWatchDiscoveryV1beta1EndpointSliceListForAllNamespacesResponse(response WatchDiscoveryV1beta1EndpointSliceListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchDiscoveryV1beta1EndpointSliceListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13834,18 +18162,26 @@ func encodeWatchDiscoveryV1beta1EndpointSliceListForAllNamespacesResponse(respon
 func encodeWatchDiscoveryV1beta1NamespacedEndpointSliceResponse(response WatchDiscoveryV1beta1NamespacedEndpointSliceRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchDiscoveryV1beta1NamespacedEndpointSliceUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13858,18 +18194,26 @@ func encodeWatchDiscoveryV1beta1NamespacedEndpointSliceResponse(response WatchDi
 func encodeWatchDiscoveryV1beta1NamespacedEndpointSliceListResponse(response WatchDiscoveryV1beta1NamespacedEndpointSliceListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchDiscoveryV1beta1NamespacedEndpointSliceListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13882,18 +18226,26 @@ func encodeWatchDiscoveryV1beta1NamespacedEndpointSliceListResponse(response Wat
 func encodeWatchEventsV1EventListForAllNamespacesResponse(response WatchEventsV1EventListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchEventsV1EventListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13906,18 +18258,26 @@ func encodeWatchEventsV1EventListForAllNamespacesResponse(response WatchEventsV1
 func encodeWatchEventsV1NamespacedEventResponse(response WatchEventsV1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchEventsV1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13930,18 +18290,26 @@ func encodeWatchEventsV1NamespacedEventResponse(response WatchEventsV1Namespaced
 func encodeWatchEventsV1NamespacedEventListResponse(response WatchEventsV1NamespacedEventListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchEventsV1NamespacedEventListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13954,18 +18322,26 @@ func encodeWatchEventsV1NamespacedEventListResponse(response WatchEventsV1Namesp
 func encodeWatchEventsV1beta1EventListForAllNamespacesResponse(response WatchEventsV1beta1EventListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchEventsV1beta1EventListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -13978,18 +18354,26 @@ func encodeWatchEventsV1beta1EventListForAllNamespacesResponse(response WatchEve
 func encodeWatchEventsV1beta1NamespacedEventResponse(response WatchEventsV1beta1NamespacedEventRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchEventsV1beta1NamespacedEventUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14002,18 +18386,26 @@ func encodeWatchEventsV1beta1NamespacedEventResponse(response WatchEventsV1beta1
 func encodeWatchEventsV1beta1NamespacedEventListResponse(response WatchEventsV1beta1NamespacedEventListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchEventsV1beta1NamespacedEventListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14026,18 +18418,26 @@ func encodeWatchEventsV1beta1NamespacedEventListResponse(response WatchEventsV1b
 func encodeWatchFlowcontrolApiserverV1beta1FlowSchemaResponse(response WatchFlowcontrolApiserverV1beta1FlowSchemaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchFlowcontrolApiserverV1beta1FlowSchemaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14050,18 +18450,26 @@ func encodeWatchFlowcontrolApiserverV1beta1FlowSchemaResponse(response WatchFlow
 func encodeWatchFlowcontrolApiserverV1beta1FlowSchemaListResponse(response WatchFlowcontrolApiserverV1beta1FlowSchemaListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchFlowcontrolApiserverV1beta1FlowSchemaListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14074,18 +18482,26 @@ func encodeWatchFlowcontrolApiserverV1beta1FlowSchemaListResponse(response Watch
 func encodeWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationResponse(response WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14098,18 +18514,26 @@ func encodeWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationResponse(re
 func encodeWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListResponse(response WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14122,18 +18546,26 @@ func encodeWatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationListRespons
 func encodeWatchFlowcontrolApiserverV1beta2FlowSchemaResponse(response WatchFlowcontrolApiserverV1beta2FlowSchemaRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchFlowcontrolApiserverV1beta2FlowSchemaUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14146,18 +18578,26 @@ func encodeWatchFlowcontrolApiserverV1beta2FlowSchemaResponse(response WatchFlow
 func encodeWatchFlowcontrolApiserverV1beta2FlowSchemaListResponse(response WatchFlowcontrolApiserverV1beta2FlowSchemaListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchFlowcontrolApiserverV1beta2FlowSchemaListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14170,18 +18610,26 @@ func encodeWatchFlowcontrolApiserverV1beta2FlowSchemaListResponse(response Watch
 func encodeWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationResponse(response WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14194,18 +18642,26 @@ func encodeWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationResponse(re
 func encodeWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListResponse(response WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14218,18 +18674,26 @@ func encodeWatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationListRespons
 func encodeWatchInternalApiserverV1alpha1StorageVersionResponse(response WatchInternalApiserverV1alpha1StorageVersionRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchInternalApiserverV1alpha1StorageVersionUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14242,18 +18706,26 @@ func encodeWatchInternalApiserverV1alpha1StorageVersionResponse(response WatchIn
 func encodeWatchInternalApiserverV1alpha1StorageVersionListResponse(response WatchInternalApiserverV1alpha1StorageVersionListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchInternalApiserverV1alpha1StorageVersionListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14266,18 +18738,26 @@ func encodeWatchInternalApiserverV1alpha1StorageVersionListResponse(response Wat
 func encodeWatchNetworkingV1IngressClassResponse(response WatchNetworkingV1IngressClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNetworkingV1IngressClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14290,18 +18770,26 @@ func encodeWatchNetworkingV1IngressClassResponse(response WatchNetworkingV1Ingre
 func encodeWatchNetworkingV1IngressClassListResponse(response WatchNetworkingV1IngressClassListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNetworkingV1IngressClassListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14314,18 +18802,26 @@ func encodeWatchNetworkingV1IngressClassListResponse(response WatchNetworkingV1I
 func encodeWatchNetworkingV1IngressListForAllNamespacesResponse(response WatchNetworkingV1IngressListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNetworkingV1IngressListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14338,18 +18834,26 @@ func encodeWatchNetworkingV1IngressListForAllNamespacesResponse(response WatchNe
 func encodeWatchNetworkingV1NamespacedIngressResponse(response WatchNetworkingV1NamespacedIngressRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNetworkingV1NamespacedIngressUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14362,18 +18866,26 @@ func encodeWatchNetworkingV1NamespacedIngressResponse(response WatchNetworkingV1
 func encodeWatchNetworkingV1NamespacedIngressListResponse(response WatchNetworkingV1NamespacedIngressListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNetworkingV1NamespacedIngressListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14386,18 +18898,26 @@ func encodeWatchNetworkingV1NamespacedIngressListResponse(response WatchNetworki
 func encodeWatchNetworkingV1NamespacedNetworkPolicyResponse(response WatchNetworkingV1NamespacedNetworkPolicyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNetworkingV1NamespacedNetworkPolicyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14410,18 +18930,26 @@ func encodeWatchNetworkingV1NamespacedNetworkPolicyResponse(response WatchNetwor
 func encodeWatchNetworkingV1NamespacedNetworkPolicyListResponse(response WatchNetworkingV1NamespacedNetworkPolicyListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNetworkingV1NamespacedNetworkPolicyListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14434,18 +18962,26 @@ func encodeWatchNetworkingV1NamespacedNetworkPolicyListResponse(response WatchNe
 func encodeWatchNetworkingV1NetworkPolicyListForAllNamespacesResponse(response WatchNetworkingV1NetworkPolicyListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNetworkingV1NetworkPolicyListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14458,18 +18994,26 @@ func encodeWatchNetworkingV1NetworkPolicyListForAllNamespacesResponse(response W
 func encodeWatchNodeV1RuntimeClassResponse(response WatchNodeV1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNodeV1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14482,18 +19026,26 @@ func encodeWatchNodeV1RuntimeClassResponse(response WatchNodeV1RuntimeClassRes, 
 func encodeWatchNodeV1RuntimeClassListResponse(response WatchNodeV1RuntimeClassListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNodeV1RuntimeClassListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14506,18 +19058,26 @@ func encodeWatchNodeV1RuntimeClassListResponse(response WatchNodeV1RuntimeClassL
 func encodeWatchNodeV1alpha1RuntimeClassResponse(response WatchNodeV1alpha1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNodeV1alpha1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14530,18 +19090,26 @@ func encodeWatchNodeV1alpha1RuntimeClassResponse(response WatchNodeV1alpha1Runti
 func encodeWatchNodeV1alpha1RuntimeClassListResponse(response WatchNodeV1alpha1RuntimeClassListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNodeV1alpha1RuntimeClassListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14554,18 +19122,26 @@ func encodeWatchNodeV1alpha1RuntimeClassListResponse(response WatchNodeV1alpha1R
 func encodeWatchNodeV1beta1RuntimeClassResponse(response WatchNodeV1beta1RuntimeClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNodeV1beta1RuntimeClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14578,18 +19154,26 @@ func encodeWatchNodeV1beta1RuntimeClassResponse(response WatchNodeV1beta1Runtime
 func encodeWatchNodeV1beta1RuntimeClassListResponse(response WatchNodeV1beta1RuntimeClassListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchNodeV1beta1RuntimeClassListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14602,18 +19186,26 @@ func encodeWatchNodeV1beta1RuntimeClassListResponse(response WatchNodeV1beta1Run
 func encodeWatchPolicyV1NamespacedPodDisruptionBudgetResponse(response WatchPolicyV1NamespacedPodDisruptionBudgetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchPolicyV1NamespacedPodDisruptionBudgetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14626,18 +19218,26 @@ func encodeWatchPolicyV1NamespacedPodDisruptionBudgetResponse(response WatchPoli
 func encodeWatchPolicyV1NamespacedPodDisruptionBudgetListResponse(response WatchPolicyV1NamespacedPodDisruptionBudgetListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchPolicyV1NamespacedPodDisruptionBudgetListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14650,18 +19250,26 @@ func encodeWatchPolicyV1NamespacedPodDisruptionBudgetListResponse(response Watch
 func encodeWatchPolicyV1PodDisruptionBudgetListForAllNamespacesResponse(response WatchPolicyV1PodDisruptionBudgetListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchPolicyV1PodDisruptionBudgetListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14674,18 +19282,26 @@ func encodeWatchPolicyV1PodDisruptionBudgetListForAllNamespacesResponse(response
 func encodeWatchPolicyV1beta1NamespacedPodDisruptionBudgetResponse(response WatchPolicyV1beta1NamespacedPodDisruptionBudgetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchPolicyV1beta1NamespacedPodDisruptionBudgetUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14698,18 +19314,26 @@ func encodeWatchPolicyV1beta1NamespacedPodDisruptionBudgetResponse(response Watc
 func encodeWatchPolicyV1beta1NamespacedPodDisruptionBudgetListResponse(response WatchPolicyV1beta1NamespacedPodDisruptionBudgetListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchPolicyV1beta1NamespacedPodDisruptionBudgetListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14722,18 +19346,26 @@ func encodeWatchPolicyV1beta1NamespacedPodDisruptionBudgetListResponse(response 
 func encodeWatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesResponse(response WatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14746,18 +19378,26 @@ func encodeWatchPolicyV1beta1PodDisruptionBudgetListForAllNamespacesResponse(res
 func encodeWatchPolicyV1beta1PodSecurityPolicyResponse(response WatchPolicyV1beta1PodSecurityPolicyRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchPolicyV1beta1PodSecurityPolicyUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14770,18 +19410,26 @@ func encodeWatchPolicyV1beta1PodSecurityPolicyResponse(response WatchPolicyV1bet
 func encodeWatchPolicyV1beta1PodSecurityPolicyListResponse(response WatchPolicyV1beta1PodSecurityPolicyListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchPolicyV1beta1PodSecurityPolicyListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14794,18 +19442,26 @@ func encodeWatchPolicyV1beta1PodSecurityPolicyListResponse(response WatchPolicyV
 func encodeWatchRbacAuthorizationV1ClusterRoleResponse(response WatchRbacAuthorizationV1ClusterRoleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1ClusterRoleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14818,18 +19474,26 @@ func encodeWatchRbacAuthorizationV1ClusterRoleResponse(response WatchRbacAuthori
 func encodeWatchRbacAuthorizationV1ClusterRoleBindingResponse(response WatchRbacAuthorizationV1ClusterRoleBindingRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1ClusterRoleBindingUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14842,18 +19506,26 @@ func encodeWatchRbacAuthorizationV1ClusterRoleBindingResponse(response WatchRbac
 func encodeWatchRbacAuthorizationV1ClusterRoleBindingListResponse(response WatchRbacAuthorizationV1ClusterRoleBindingListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1ClusterRoleBindingListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14866,18 +19538,26 @@ func encodeWatchRbacAuthorizationV1ClusterRoleBindingListResponse(response Watch
 func encodeWatchRbacAuthorizationV1ClusterRoleListResponse(response WatchRbacAuthorizationV1ClusterRoleListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1ClusterRoleListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14890,18 +19570,26 @@ func encodeWatchRbacAuthorizationV1ClusterRoleListResponse(response WatchRbacAut
 func encodeWatchRbacAuthorizationV1NamespacedRoleResponse(response WatchRbacAuthorizationV1NamespacedRoleRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1NamespacedRoleUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14914,18 +19602,26 @@ func encodeWatchRbacAuthorizationV1NamespacedRoleResponse(response WatchRbacAuth
 func encodeWatchRbacAuthorizationV1NamespacedRoleBindingResponse(response WatchRbacAuthorizationV1NamespacedRoleBindingRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1NamespacedRoleBindingUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14938,18 +19634,26 @@ func encodeWatchRbacAuthorizationV1NamespacedRoleBindingResponse(response WatchR
 func encodeWatchRbacAuthorizationV1NamespacedRoleBindingListResponse(response WatchRbacAuthorizationV1NamespacedRoleBindingListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1NamespacedRoleBindingListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14962,18 +19666,26 @@ func encodeWatchRbacAuthorizationV1NamespacedRoleBindingListResponse(response Wa
 func encodeWatchRbacAuthorizationV1NamespacedRoleListResponse(response WatchRbacAuthorizationV1NamespacedRoleListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1NamespacedRoleListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -14986,18 +19698,26 @@ func encodeWatchRbacAuthorizationV1NamespacedRoleListResponse(response WatchRbac
 func encodeWatchRbacAuthorizationV1RoleBindingListForAllNamespacesResponse(response WatchRbacAuthorizationV1RoleBindingListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1RoleBindingListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15010,18 +19730,26 @@ func encodeWatchRbacAuthorizationV1RoleBindingListForAllNamespacesResponse(respo
 func encodeWatchRbacAuthorizationV1RoleListForAllNamespacesResponse(response WatchRbacAuthorizationV1RoleListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchRbacAuthorizationV1RoleListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15034,18 +19762,26 @@ func encodeWatchRbacAuthorizationV1RoleListForAllNamespacesResponse(response Wat
 func encodeWatchSchedulingV1PriorityClassResponse(response WatchSchedulingV1PriorityClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchSchedulingV1PriorityClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15058,18 +19794,26 @@ func encodeWatchSchedulingV1PriorityClassResponse(response WatchSchedulingV1Prio
 func encodeWatchSchedulingV1PriorityClassListResponse(response WatchSchedulingV1PriorityClassListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchSchedulingV1PriorityClassListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15082,18 +19826,26 @@ func encodeWatchSchedulingV1PriorityClassListResponse(response WatchSchedulingV1
 func encodeWatchStorageV1CSIDriverResponse(response WatchStorageV1CSIDriverRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1CSIDriverUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15106,18 +19858,26 @@ func encodeWatchStorageV1CSIDriverResponse(response WatchStorageV1CSIDriverRes, 
 func encodeWatchStorageV1CSIDriverListResponse(response WatchStorageV1CSIDriverListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1CSIDriverListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15130,18 +19890,26 @@ func encodeWatchStorageV1CSIDriverListResponse(response WatchStorageV1CSIDriverL
 func encodeWatchStorageV1CSINodeResponse(response WatchStorageV1CSINodeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1CSINodeUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15154,18 +19922,26 @@ func encodeWatchStorageV1CSINodeResponse(response WatchStorageV1CSINodeRes, w ht
 func encodeWatchStorageV1CSINodeListResponse(response WatchStorageV1CSINodeListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1CSINodeListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15178,18 +19954,26 @@ func encodeWatchStorageV1CSINodeListResponse(response WatchStorageV1CSINodeListR
 func encodeWatchStorageV1StorageClassResponse(response WatchStorageV1StorageClassRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1StorageClassUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15202,18 +19986,26 @@ func encodeWatchStorageV1StorageClassResponse(response WatchStorageV1StorageClas
 func encodeWatchStorageV1StorageClassListResponse(response WatchStorageV1StorageClassListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1StorageClassListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15226,18 +20018,26 @@ func encodeWatchStorageV1StorageClassListResponse(response WatchStorageV1Storage
 func encodeWatchStorageV1VolumeAttachmentResponse(response WatchStorageV1VolumeAttachmentRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1VolumeAttachmentUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15250,18 +20050,26 @@ func encodeWatchStorageV1VolumeAttachmentResponse(response WatchStorageV1VolumeA
 func encodeWatchStorageV1VolumeAttachmentListResponse(response WatchStorageV1VolumeAttachmentListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1VolumeAttachmentListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15274,18 +20082,26 @@ func encodeWatchStorageV1VolumeAttachmentListResponse(response WatchStorageV1Vol
 func encodeWatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesResponse(response WatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15298,18 +20114,26 @@ func encodeWatchStorageV1alpha1CSIStorageCapacityListForAllNamespacesResponse(re
 func encodeWatchStorageV1alpha1NamespacedCSIStorageCapacityResponse(response WatchStorageV1alpha1NamespacedCSIStorageCapacityRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1alpha1NamespacedCSIStorageCapacityUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15322,18 +20146,26 @@ func encodeWatchStorageV1alpha1NamespacedCSIStorageCapacityResponse(response Wat
 func encodeWatchStorageV1alpha1NamespacedCSIStorageCapacityListResponse(response WatchStorageV1alpha1NamespacedCSIStorageCapacityListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1alpha1NamespacedCSIStorageCapacityListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15346,18 +20178,26 @@ func encodeWatchStorageV1alpha1NamespacedCSIStorageCapacityListResponse(response
 func encodeWatchStorageV1beta1CSIStorageCapacityListForAllNamespacesResponse(response WatchStorageV1beta1CSIStorageCapacityListForAllNamespacesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1beta1CSIStorageCapacityListForAllNamespacesUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15370,18 +20210,26 @@ func encodeWatchStorageV1beta1CSIStorageCapacityListForAllNamespacesResponse(res
 func encodeWatchStorageV1beta1NamespacedCSIStorageCapacityResponse(response WatchStorageV1beta1NamespacedCSIStorageCapacityRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1beta1NamespacedCSIStorageCapacityUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil
@@ -15394,18 +20242,26 @@ func encodeWatchStorageV1beta1NamespacedCSIStorageCapacityResponse(response Watc
 func encodeWatchStorageV1beta1NamespacedCSIStorageCapacityListResponse(response WatchStorageV1beta1NamespacedCSIStorageCapacityListRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IoK8sApimachineryPkgApisMetaV1WatchEvent:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *WatchStorageV1beta1NamespacedCSIStorageCapacityListUnauthorized:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(401)
 
 		return nil

@@ -3,13 +3,14 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"net/http"
+	"strings"
 
-	"github.com/go-faster/jx"
 	decimal3 "github.com/ogen-go/ogen/_testdata/testtypes/bar/decimal"
 	decimal2 "github.com/ogen-go/ogen/_testdata/testtypes/foo/decimal"
 	"github.com/ogen-go/ogen/conv"
-	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/uri"
@@ -47,7 +48,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	q := uri.NewQueryDecoder(r.URL.Query())
 	// Set default value for query: foo.
 	{
-		val, _ := json.DecodeExternal[decimal2.Decimal](jx.DecodeStr("\"1.23\""))
+		val, _ := jsoncodec.DecodeExternal[decimal2.Decimal](jsontext.NewDecoder(strings.NewReader("\"1.23\"")))
 		params.Foo.SetTo(val)
 	}
 	// Decode query: foo.
@@ -93,7 +94,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: bar.
 	{
-		val, _ := json.DecodeExternal[decimal3.Decimal](jx.DecodeStr("1.23"))
+		val, _ := jsoncodec.DecodeExternal[decimal3.Decimal](jsontext.NewDecoder(strings.NewReader("1.23")))
 		params.Bar.SetTo(val)
 	}
 	// Decode query: bar.

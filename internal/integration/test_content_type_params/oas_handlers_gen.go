@@ -171,7 +171,7 @@ func (s *Server) handleGetMixedRequest(args [0]string, argsEscaped bool, w http.
 
 	if err := encodeGetMixedResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -297,7 +297,7 @@ func (s *Server) handleGetSameSchemaRequest(args [0]string, argsEscaped bool, w 
 
 	if err := encodeGetSameSchemaResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -442,7 +442,7 @@ func (s *Server) handleGetVersionedRequest(args [0]string, argsEscaped bool, w h
 
 	if err := encodeGetVersionedResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -587,7 +587,7 @@ func (s *Server) handlePostVersionedRequest(args [0]string, argsEscaped bool, w 
 
 	if err := encodePostVersionedResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return

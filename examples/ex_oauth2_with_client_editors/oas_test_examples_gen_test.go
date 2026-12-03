@@ -3,7 +3,7 @@
 package api
 
 import (
-	"github.com/go-faster/jx"
+	jsonv2 "encoding/json/v2"
 
 	std "encoding/json"
 	"testing"
@@ -15,23 +15,21 @@ func TestError_EncodeDecode(t *testing.T) {
 	var typ Error
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 Error
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 func TestTesttestReq_EncodeDecode(t *testing.T) {
 	var typ TesttestReq
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 TesttestReq
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }

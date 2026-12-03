@@ -3,11 +3,12 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"net/http"
+	"strings"
 	"time"
 
-	"github.com/go-faster/jx"
-	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/uri"
@@ -65,7 +66,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	q := uri.NewQueryDecoder(r.URL.Query())
 	// Set default value for query: date.
 	{
-		val, _ := json.DecodeTimeFormat(jx.DecodeStr("\"04/03/2001\""), "02/01/2006")
+		val, _ := jsoncodec.DecodeTimeFormat(jsontext.NewDecoder(strings.NewReader("\"04/03/2001\"")), "02/01/2006")
 		params.Date.SetTo(val)
 	}
 	// Decode query: date.
@@ -111,7 +112,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: time.
 	{
-		val, _ := json.DecodeTimeFormat(jx.DecodeStr("\"1:23AM\""), "3:04PM")
+		val, _ := jsoncodec.DecodeTimeFormat(jsontext.NewDecoder(strings.NewReader("\"1:23AM\"")), "3:04PM")
 		params.Time.SetTo(val)
 	}
 	// Decode query: time.
@@ -157,7 +158,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: dateTime.
 	{
-		val, _ := json.DecodeTimeFormat(jx.DecodeStr("\"2001-03-04T01:23:45.123456789-07:00\""), "2006-01-02T15:04:05.999999999Z07:00")
+		val, _ := jsoncodec.DecodeTimeFormat(jsontext.NewDecoder(strings.NewReader("\"2001-03-04T01:23:45.123456789-07:00\"")), "2006-01-02T15:04:05.999999999Z07:00")
 		params.DateTime.SetTo(val)
 	}
 	// Decode query: dateTime.
@@ -203,7 +204,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: alias.
 	{
-		val, _ := json.DecodeTimeFormat(jx.DecodeStr("\"04/03/2001 01:23:45AM\""), "02/01/2006 3:04:05PM")
+		val, _ := jsoncodec.DecodeTimeFormat(jsontext.NewDecoder(strings.NewReader("\"04/03/2001 01:23:45AM\"")), "02/01/2006 3:04:05PM")
 		params.Alias.SetTo(Alias(val))
 	}
 	// Decode query: alias.

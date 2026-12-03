@@ -3,13 +3,13 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"net"
 	"net/netip"
 	"net/url"
 	"time"
+	"uuid"
 
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
 )
 
@@ -7675,8 +7675,8 @@ func (o OptUnixSeconds) Or(d time.Time) time.Time {
 type TestRequestEmptyStructReq struct{}
 
 type TestRequestFormatTestReq struct {
-	RequiredAny                                jx.Raw               `json:"required_any"`
-	RequiredArrayAny                           []jx.Raw             `json:"required_array_any"`
+	RequiredAny                                jsontext.Value       `json:"required_any"`
+	RequiredArrayAny                           []jsontext.Value     `json:"required_array_any"`
 	RequiredArrayBoolean                       []bool               `json:"required_array_boolean"`
 	RequiredArrayInteger                       []int                `json:"required_array_integer"`
 	RequiredArrayIntegerInt16                  []int16              `json:"required_array_integer_int16"`
@@ -7739,7 +7739,7 @@ type TestRequestFormatTestReq struct {
 	RequiredArrayStringURI                     []url.URL            `json:"required_array_string_uri"`
 	RequiredArrayStringUUID                    []uuid.UUID          `json:"required_array_string_uuid"`
 	RequiredBoolean                            bool                 `json:"required_boolean"`
-	RequiredDoubleArrayAny                     [][]jx.Raw           `json:"required_double_array_any"`
+	RequiredDoubleArrayAny                     [][]jsontext.Value   `json:"required_double_array_any"`
 	RequiredDoubleArrayBoolean                 [][]bool             `json:"required_double_array_boolean"`
 	RequiredDoubleArrayInteger                 [][]int              `json:"required_double_array_integer"`
 	RequiredDoubleArrayIntegerInt16            [][]int16            `json:"required_double_array_integer_int16"`
@@ -7861,8 +7861,8 @@ type TestRequestFormatTestReq struct {
 	RequiredStringUnixtime                     time.Time            `json:"required_string_unixtime"`
 	RequiredStringURI                          url.URL              `json:"required_string_uri"`
 	RequiredStringUUID                         uuid.UUID            `json:"required_string_uuid"`
-	OptionalAny                                jx.Raw               `json:"optional_any"`
-	OptionalArrayAny                           []jx.Raw             `json:"optional_array_any"`
+	OptionalAny                                jsontext.Value       `json:"optional_any"`
+	OptionalArrayAny                           []jsontext.Value     `json:"optional_array_any"`
 	OptionalArrayBoolean                       []bool               `json:"optional_array_boolean"`
 	OptionalArrayInteger                       []int                `json:"optional_array_integer"`
 	OptionalArrayIntegerInt16                  []int16              `json:"optional_array_integer_int16"`
@@ -7925,7 +7925,7 @@ type TestRequestFormatTestReq struct {
 	OptionalArrayStringURI                     []url.URL            `json:"optional_array_string_uri"`
 	OptionalArrayStringUUID                    []uuid.UUID          `json:"optional_array_string_uuid"`
 	OptionalBoolean                            OptBool              `json:"optional_boolean"`
-	OptionalDoubleArrayAny                     [][]jx.Raw           `json:"optional_double_array_any"`
+	OptionalDoubleArrayAny                     [][]jsontext.Value   `json:"optional_double_array_any"`
 	OptionalDoubleArrayBoolean                 [][]bool             `json:"optional_double_array_boolean"`
 	OptionalDoubleArrayInteger                 [][]int              `json:"optional_double_array_integer"`
 	OptionalDoubleArrayIntegerInt16            [][]int16            `json:"optional_double_array_integer_int16"`
@@ -8050,12 +8050,12 @@ type TestRequestFormatTestReq struct {
 }
 
 // GetRequiredAny returns the value of RequiredAny.
-func (s *TestRequestFormatTestReq) GetRequiredAny() jx.Raw {
+func (s *TestRequestFormatTestReq) GetRequiredAny() jsontext.Value {
 	return s.RequiredAny
 }
 
 // GetRequiredArrayAny returns the value of RequiredArrayAny.
-func (s *TestRequestFormatTestReq) GetRequiredArrayAny() []jx.Raw {
+func (s *TestRequestFormatTestReq) GetRequiredArrayAny() []jsontext.Value {
 	return s.RequiredArrayAny
 }
 
@@ -8370,7 +8370,7 @@ func (s *TestRequestFormatTestReq) GetRequiredBoolean() bool {
 }
 
 // GetRequiredDoubleArrayAny returns the value of RequiredDoubleArrayAny.
-func (s *TestRequestFormatTestReq) GetRequiredDoubleArrayAny() [][]jx.Raw {
+func (s *TestRequestFormatTestReq) GetRequiredDoubleArrayAny() [][]jsontext.Value {
 	return s.RequiredDoubleArrayAny
 }
 
@@ -8980,12 +8980,12 @@ func (s *TestRequestFormatTestReq) GetRequiredStringUUID() uuid.UUID {
 }
 
 // GetOptionalAny returns the value of OptionalAny.
-func (s *TestRequestFormatTestReq) GetOptionalAny() jx.Raw {
+func (s *TestRequestFormatTestReq) GetOptionalAny() jsontext.Value {
 	return s.OptionalAny
 }
 
 // GetOptionalArrayAny returns the value of OptionalArrayAny.
-func (s *TestRequestFormatTestReq) GetOptionalArrayAny() []jx.Raw {
+func (s *TestRequestFormatTestReq) GetOptionalArrayAny() []jsontext.Value {
 	return s.OptionalArrayAny
 }
 
@@ -9300,7 +9300,7 @@ func (s *TestRequestFormatTestReq) GetOptionalBoolean() OptBool {
 }
 
 // GetOptionalDoubleArrayAny returns the value of OptionalDoubleArrayAny.
-func (s *TestRequestFormatTestReq) GetOptionalDoubleArrayAny() [][]jx.Raw {
+func (s *TestRequestFormatTestReq) GetOptionalDoubleArrayAny() [][]jsontext.Value {
 	return s.OptionalDoubleArrayAny
 }
 
@@ -9910,12 +9910,12 @@ func (s *TestRequestFormatTestReq) GetOptionalStringUUID() OptUUID {
 }
 
 // SetRequiredAny sets the value of RequiredAny.
-func (s *TestRequestFormatTestReq) SetRequiredAny(val jx.Raw) {
+func (s *TestRequestFormatTestReq) SetRequiredAny(val jsontext.Value) {
 	s.RequiredAny = val
 }
 
 // SetRequiredArrayAny sets the value of RequiredArrayAny.
-func (s *TestRequestFormatTestReq) SetRequiredArrayAny(val []jx.Raw) {
+func (s *TestRequestFormatTestReq) SetRequiredArrayAny(val []jsontext.Value) {
 	s.RequiredArrayAny = val
 }
 
@@ -10230,7 +10230,7 @@ func (s *TestRequestFormatTestReq) SetRequiredBoolean(val bool) {
 }
 
 // SetRequiredDoubleArrayAny sets the value of RequiredDoubleArrayAny.
-func (s *TestRequestFormatTestReq) SetRequiredDoubleArrayAny(val [][]jx.Raw) {
+func (s *TestRequestFormatTestReq) SetRequiredDoubleArrayAny(val [][]jsontext.Value) {
 	s.RequiredDoubleArrayAny = val
 }
 
@@ -10840,12 +10840,12 @@ func (s *TestRequestFormatTestReq) SetRequiredStringUUID(val uuid.UUID) {
 }
 
 // SetOptionalAny sets the value of OptionalAny.
-func (s *TestRequestFormatTestReq) SetOptionalAny(val jx.Raw) {
+func (s *TestRequestFormatTestReq) SetOptionalAny(val jsontext.Value) {
 	s.OptionalAny = val
 }
 
 // SetOptionalArrayAny sets the value of OptionalArrayAny.
-func (s *TestRequestFormatTestReq) SetOptionalArrayAny(val []jx.Raw) {
+func (s *TestRequestFormatTestReq) SetOptionalArrayAny(val []jsontext.Value) {
 	s.OptionalArrayAny = val
 }
 
@@ -11160,7 +11160,7 @@ func (s *TestRequestFormatTestReq) SetOptionalBoolean(val OptBool) {
 }
 
 // SetOptionalDoubleArrayAny sets the value of OptionalDoubleArrayAny.
-func (s *TestRequestFormatTestReq) SetOptionalDoubleArrayAny(val [][]jx.Raw) {
+func (s *TestRequestFormatTestReq) SetOptionalDoubleArrayAny(val [][]jsontext.Value) {
 	s.OptionalDoubleArrayAny = val
 }
 
@@ -11772,8 +11772,8 @@ func (s *TestRequestFormatTestReq) SetOptionalStringUUID(val OptUUID) {
 type TestRequestRequiredEmptyStructReq struct{}
 
 type TestRequestRequiredFormatTestReq struct {
-	RequiredAny                                jx.Raw               `json:"required_any"`
-	RequiredArrayAny                           []jx.Raw             `json:"required_array_any"`
+	RequiredAny                                jsontext.Value       `json:"required_any"`
+	RequiredArrayAny                           []jsontext.Value     `json:"required_array_any"`
 	RequiredArrayBoolean                       []bool               `json:"required_array_boolean"`
 	RequiredArrayInteger                       []int                `json:"required_array_integer"`
 	RequiredArrayIntegerInt16                  []int16              `json:"required_array_integer_int16"`
@@ -11836,7 +11836,7 @@ type TestRequestRequiredFormatTestReq struct {
 	RequiredArrayStringURI                     []url.URL            `json:"required_array_string_uri"`
 	RequiredArrayStringUUID                    []uuid.UUID          `json:"required_array_string_uuid"`
 	RequiredBoolean                            bool                 `json:"required_boolean"`
-	RequiredDoubleArrayAny                     [][]jx.Raw           `json:"required_double_array_any"`
+	RequiredDoubleArrayAny                     [][]jsontext.Value   `json:"required_double_array_any"`
 	RequiredDoubleArrayBoolean                 [][]bool             `json:"required_double_array_boolean"`
 	RequiredDoubleArrayInteger                 [][]int              `json:"required_double_array_integer"`
 	RequiredDoubleArrayIntegerInt16            [][]int16            `json:"required_double_array_integer_int16"`
@@ -11958,8 +11958,8 @@ type TestRequestRequiredFormatTestReq struct {
 	RequiredStringUnixtime                     time.Time            `json:"required_string_unixtime"`
 	RequiredStringURI                          url.URL              `json:"required_string_uri"`
 	RequiredStringUUID                         uuid.UUID            `json:"required_string_uuid"`
-	OptionalAny                                jx.Raw               `json:"optional_any"`
-	OptionalArrayAny                           []jx.Raw             `json:"optional_array_any"`
+	OptionalAny                                jsontext.Value       `json:"optional_any"`
+	OptionalArrayAny                           []jsontext.Value     `json:"optional_array_any"`
 	OptionalArrayBoolean                       []bool               `json:"optional_array_boolean"`
 	OptionalArrayInteger                       []int                `json:"optional_array_integer"`
 	OptionalArrayIntegerInt16                  []int16              `json:"optional_array_integer_int16"`
@@ -12022,7 +12022,7 @@ type TestRequestRequiredFormatTestReq struct {
 	OptionalArrayStringURI                     []url.URL            `json:"optional_array_string_uri"`
 	OptionalArrayStringUUID                    []uuid.UUID          `json:"optional_array_string_uuid"`
 	OptionalBoolean                            OptBool              `json:"optional_boolean"`
-	OptionalDoubleArrayAny                     [][]jx.Raw           `json:"optional_double_array_any"`
+	OptionalDoubleArrayAny                     [][]jsontext.Value   `json:"optional_double_array_any"`
 	OptionalDoubleArrayBoolean                 [][]bool             `json:"optional_double_array_boolean"`
 	OptionalDoubleArrayInteger                 [][]int              `json:"optional_double_array_integer"`
 	OptionalDoubleArrayIntegerInt16            [][]int16            `json:"optional_double_array_integer_int16"`
@@ -12147,12 +12147,12 @@ type TestRequestRequiredFormatTestReq struct {
 }
 
 // GetRequiredAny returns the value of RequiredAny.
-func (s *TestRequestRequiredFormatTestReq) GetRequiredAny() jx.Raw {
+func (s *TestRequestRequiredFormatTestReq) GetRequiredAny() jsontext.Value {
 	return s.RequiredAny
 }
 
 // GetRequiredArrayAny returns the value of RequiredArrayAny.
-func (s *TestRequestRequiredFormatTestReq) GetRequiredArrayAny() []jx.Raw {
+func (s *TestRequestRequiredFormatTestReq) GetRequiredArrayAny() []jsontext.Value {
 	return s.RequiredArrayAny
 }
 
@@ -12467,7 +12467,7 @@ func (s *TestRequestRequiredFormatTestReq) GetRequiredBoolean() bool {
 }
 
 // GetRequiredDoubleArrayAny returns the value of RequiredDoubleArrayAny.
-func (s *TestRequestRequiredFormatTestReq) GetRequiredDoubleArrayAny() [][]jx.Raw {
+func (s *TestRequestRequiredFormatTestReq) GetRequiredDoubleArrayAny() [][]jsontext.Value {
 	return s.RequiredDoubleArrayAny
 }
 
@@ -13077,12 +13077,12 @@ func (s *TestRequestRequiredFormatTestReq) GetRequiredStringUUID() uuid.UUID {
 }
 
 // GetOptionalAny returns the value of OptionalAny.
-func (s *TestRequestRequiredFormatTestReq) GetOptionalAny() jx.Raw {
+func (s *TestRequestRequiredFormatTestReq) GetOptionalAny() jsontext.Value {
 	return s.OptionalAny
 }
 
 // GetOptionalArrayAny returns the value of OptionalArrayAny.
-func (s *TestRequestRequiredFormatTestReq) GetOptionalArrayAny() []jx.Raw {
+func (s *TestRequestRequiredFormatTestReq) GetOptionalArrayAny() []jsontext.Value {
 	return s.OptionalArrayAny
 }
 
@@ -13397,7 +13397,7 @@ func (s *TestRequestRequiredFormatTestReq) GetOptionalBoolean() OptBool {
 }
 
 // GetOptionalDoubleArrayAny returns the value of OptionalDoubleArrayAny.
-func (s *TestRequestRequiredFormatTestReq) GetOptionalDoubleArrayAny() [][]jx.Raw {
+func (s *TestRequestRequiredFormatTestReq) GetOptionalDoubleArrayAny() [][]jsontext.Value {
 	return s.OptionalDoubleArrayAny
 }
 
@@ -14007,12 +14007,12 @@ func (s *TestRequestRequiredFormatTestReq) GetOptionalStringUUID() OptUUID {
 }
 
 // SetRequiredAny sets the value of RequiredAny.
-func (s *TestRequestRequiredFormatTestReq) SetRequiredAny(val jx.Raw) {
+func (s *TestRequestRequiredFormatTestReq) SetRequiredAny(val jsontext.Value) {
 	s.RequiredAny = val
 }
 
 // SetRequiredArrayAny sets the value of RequiredArrayAny.
-func (s *TestRequestRequiredFormatTestReq) SetRequiredArrayAny(val []jx.Raw) {
+func (s *TestRequestRequiredFormatTestReq) SetRequiredArrayAny(val []jsontext.Value) {
 	s.RequiredArrayAny = val
 }
 
@@ -14327,7 +14327,7 @@ func (s *TestRequestRequiredFormatTestReq) SetRequiredBoolean(val bool) {
 }
 
 // SetRequiredDoubleArrayAny sets the value of RequiredDoubleArrayAny.
-func (s *TestRequestRequiredFormatTestReq) SetRequiredDoubleArrayAny(val [][]jx.Raw) {
+func (s *TestRequestRequiredFormatTestReq) SetRequiredDoubleArrayAny(val [][]jsontext.Value) {
 	s.RequiredDoubleArrayAny = val
 }
 
@@ -14937,12 +14937,12 @@ func (s *TestRequestRequiredFormatTestReq) SetRequiredStringUUID(val uuid.UUID) 
 }
 
 // SetOptionalAny sets the value of OptionalAny.
-func (s *TestRequestRequiredFormatTestReq) SetOptionalAny(val jx.Raw) {
+func (s *TestRequestRequiredFormatTestReq) SetOptionalAny(val jsontext.Value) {
 	s.OptionalAny = val
 }
 
 // SetOptionalArrayAny sets the value of OptionalArrayAny.
-func (s *TestRequestRequiredFormatTestReq) SetOptionalArrayAny(val []jx.Raw) {
+func (s *TestRequestRequiredFormatTestReq) SetOptionalArrayAny(val []jsontext.Value) {
 	s.OptionalArrayAny = val
 }
 
@@ -15257,7 +15257,7 @@ func (s *TestRequestRequiredFormatTestReq) SetOptionalBoolean(val OptBool) {
 }
 
 // SetOptionalDoubleArrayAny sets the value of OptionalDoubleArrayAny.
-func (s *TestRequestRequiredFormatTestReq) SetOptionalDoubleArrayAny(val [][]jx.Raw) {
+func (s *TestRequestRequiredFormatTestReq) SetOptionalDoubleArrayAny(val [][]jsontext.Value) {
 	s.OptionalDoubleArrayAny = val
 }
 
@@ -15869,8 +15869,8 @@ func (s *TestRequestRequiredFormatTestReq) SetOptionalStringUUID(val OptUUID) {
 type TestResponseEmptyStructOK struct{}
 
 type TestResponseFormatTestOK struct {
-	RequiredAny                                jx.Raw               `json:"required_any"`
-	RequiredArrayAny                           []jx.Raw             `json:"required_array_any"`
+	RequiredAny                                jsontext.Value       `json:"required_any"`
+	RequiredArrayAny                           []jsontext.Value     `json:"required_array_any"`
 	RequiredArrayBoolean                       []bool               `json:"required_array_boolean"`
 	RequiredArrayInteger                       []int                `json:"required_array_integer"`
 	RequiredArrayIntegerInt16                  []int16              `json:"required_array_integer_int16"`
@@ -15933,7 +15933,7 @@ type TestResponseFormatTestOK struct {
 	RequiredArrayStringURI                     []url.URL            `json:"required_array_string_uri"`
 	RequiredArrayStringUUID                    []uuid.UUID          `json:"required_array_string_uuid"`
 	RequiredBoolean                            bool                 `json:"required_boolean"`
-	RequiredDoubleArrayAny                     [][]jx.Raw           `json:"required_double_array_any"`
+	RequiredDoubleArrayAny                     [][]jsontext.Value   `json:"required_double_array_any"`
 	RequiredDoubleArrayBoolean                 [][]bool             `json:"required_double_array_boolean"`
 	RequiredDoubleArrayInteger                 [][]int              `json:"required_double_array_integer"`
 	RequiredDoubleArrayIntegerInt16            [][]int16            `json:"required_double_array_integer_int16"`
@@ -16055,8 +16055,8 @@ type TestResponseFormatTestOK struct {
 	RequiredStringUnixtime                     time.Time            `json:"required_string_unixtime"`
 	RequiredStringURI                          url.URL              `json:"required_string_uri"`
 	RequiredStringUUID                         uuid.UUID            `json:"required_string_uuid"`
-	OptionalAny                                jx.Raw               `json:"optional_any"`
-	OptionalArrayAny                           []jx.Raw             `json:"optional_array_any"`
+	OptionalAny                                jsontext.Value       `json:"optional_any"`
+	OptionalArrayAny                           []jsontext.Value     `json:"optional_array_any"`
 	OptionalArrayBoolean                       []bool               `json:"optional_array_boolean"`
 	OptionalArrayInteger                       []int                `json:"optional_array_integer"`
 	OptionalArrayIntegerInt16                  []int16              `json:"optional_array_integer_int16"`
@@ -16119,7 +16119,7 @@ type TestResponseFormatTestOK struct {
 	OptionalArrayStringURI                     []url.URL            `json:"optional_array_string_uri"`
 	OptionalArrayStringUUID                    []uuid.UUID          `json:"optional_array_string_uuid"`
 	OptionalBoolean                            OptBool              `json:"optional_boolean"`
-	OptionalDoubleArrayAny                     [][]jx.Raw           `json:"optional_double_array_any"`
+	OptionalDoubleArrayAny                     [][]jsontext.Value   `json:"optional_double_array_any"`
 	OptionalDoubleArrayBoolean                 [][]bool             `json:"optional_double_array_boolean"`
 	OptionalDoubleArrayInteger                 [][]int              `json:"optional_double_array_integer"`
 	OptionalDoubleArrayIntegerInt16            [][]int16            `json:"optional_double_array_integer_int16"`
@@ -16244,12 +16244,12 @@ type TestResponseFormatTestOK struct {
 }
 
 // GetRequiredAny returns the value of RequiredAny.
-func (s *TestResponseFormatTestOK) GetRequiredAny() jx.Raw {
+func (s *TestResponseFormatTestOK) GetRequiredAny() jsontext.Value {
 	return s.RequiredAny
 }
 
 // GetRequiredArrayAny returns the value of RequiredArrayAny.
-func (s *TestResponseFormatTestOK) GetRequiredArrayAny() []jx.Raw {
+func (s *TestResponseFormatTestOK) GetRequiredArrayAny() []jsontext.Value {
 	return s.RequiredArrayAny
 }
 
@@ -16564,7 +16564,7 @@ func (s *TestResponseFormatTestOK) GetRequiredBoolean() bool {
 }
 
 // GetRequiredDoubleArrayAny returns the value of RequiredDoubleArrayAny.
-func (s *TestResponseFormatTestOK) GetRequiredDoubleArrayAny() [][]jx.Raw {
+func (s *TestResponseFormatTestOK) GetRequiredDoubleArrayAny() [][]jsontext.Value {
 	return s.RequiredDoubleArrayAny
 }
 
@@ -17174,12 +17174,12 @@ func (s *TestResponseFormatTestOK) GetRequiredStringUUID() uuid.UUID {
 }
 
 // GetOptionalAny returns the value of OptionalAny.
-func (s *TestResponseFormatTestOK) GetOptionalAny() jx.Raw {
+func (s *TestResponseFormatTestOK) GetOptionalAny() jsontext.Value {
 	return s.OptionalAny
 }
 
 // GetOptionalArrayAny returns the value of OptionalArrayAny.
-func (s *TestResponseFormatTestOK) GetOptionalArrayAny() []jx.Raw {
+func (s *TestResponseFormatTestOK) GetOptionalArrayAny() []jsontext.Value {
 	return s.OptionalArrayAny
 }
 
@@ -17494,7 +17494,7 @@ func (s *TestResponseFormatTestOK) GetOptionalBoolean() OptBool {
 }
 
 // GetOptionalDoubleArrayAny returns the value of OptionalDoubleArrayAny.
-func (s *TestResponseFormatTestOK) GetOptionalDoubleArrayAny() [][]jx.Raw {
+func (s *TestResponseFormatTestOK) GetOptionalDoubleArrayAny() [][]jsontext.Value {
 	return s.OptionalDoubleArrayAny
 }
 
@@ -18104,12 +18104,12 @@ func (s *TestResponseFormatTestOK) GetOptionalStringUUID() OptUUID {
 }
 
 // SetRequiredAny sets the value of RequiredAny.
-func (s *TestResponseFormatTestOK) SetRequiredAny(val jx.Raw) {
+func (s *TestResponseFormatTestOK) SetRequiredAny(val jsontext.Value) {
 	s.RequiredAny = val
 }
 
 // SetRequiredArrayAny sets the value of RequiredArrayAny.
-func (s *TestResponseFormatTestOK) SetRequiredArrayAny(val []jx.Raw) {
+func (s *TestResponseFormatTestOK) SetRequiredArrayAny(val []jsontext.Value) {
 	s.RequiredArrayAny = val
 }
 
@@ -18424,7 +18424,7 @@ func (s *TestResponseFormatTestOK) SetRequiredBoolean(val bool) {
 }
 
 // SetRequiredDoubleArrayAny sets the value of RequiredDoubleArrayAny.
-func (s *TestResponseFormatTestOK) SetRequiredDoubleArrayAny(val [][]jx.Raw) {
+func (s *TestResponseFormatTestOK) SetRequiredDoubleArrayAny(val [][]jsontext.Value) {
 	s.RequiredDoubleArrayAny = val
 }
 
@@ -19034,12 +19034,12 @@ func (s *TestResponseFormatTestOK) SetRequiredStringUUID(val uuid.UUID) {
 }
 
 // SetOptionalAny sets the value of OptionalAny.
-func (s *TestResponseFormatTestOK) SetOptionalAny(val jx.Raw) {
+func (s *TestResponseFormatTestOK) SetOptionalAny(val jsontext.Value) {
 	s.OptionalAny = val
 }
 
 // SetOptionalArrayAny sets the value of OptionalArrayAny.
-func (s *TestResponseFormatTestOK) SetOptionalArrayAny(val []jx.Raw) {
+func (s *TestResponseFormatTestOK) SetOptionalArrayAny(val []jsontext.Value) {
 	s.OptionalArrayAny = val
 }
 
@@ -19354,7 +19354,7 @@ func (s *TestResponseFormatTestOK) SetOptionalBoolean(val OptBool) {
 }
 
 // SetOptionalDoubleArrayAny sets the value of OptionalDoubleArrayAny.
-func (s *TestResponseFormatTestOK) SetOptionalDoubleArrayAny(val [][]jx.Raw) {
+func (s *TestResponseFormatTestOK) SetOptionalDoubleArrayAny(val [][]jsontext.Value) {
 	s.OptionalDoubleArrayAny = val
 }
 

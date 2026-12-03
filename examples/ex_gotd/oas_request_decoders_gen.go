@@ -4,12 +4,13 @@ package api
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/validate"
 )
@@ -45,9 +46,7 @@ func (s *Server) decodeAddStickerToSetRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -60,14 +59,14 @@ func (s *Server) decodeAddStickerToSetRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request AddStickerToSet
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -124,9 +123,7 @@ func (s *Server) decodeAnswerCallbackQueryRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -139,14 +136,14 @@ func (s *Server) decodeAnswerCallbackQueryRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request AnswerCallbackQuery
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -203,9 +200,7 @@ func (s *Server) decodeAnswerInlineQueryRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -218,14 +213,14 @@ func (s *Server) decodeAnswerInlineQueryRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request AnswerInlineQuery
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -282,9 +277,7 @@ func (s *Server) decodeAnswerPreCheckoutQueryRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -297,14 +290,14 @@ func (s *Server) decodeAnswerPreCheckoutQueryRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request AnswerPreCheckoutQuery
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -353,9 +346,7 @@ func (s *Server) decodeAnswerShippingQueryRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -368,14 +359,14 @@ func (s *Server) decodeAnswerShippingQueryRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request AnswerShippingQuery
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -432,9 +423,7 @@ func (s *Server) decodeAnswerWebAppQueryRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -447,14 +436,14 @@ func (s *Server) decodeAnswerWebAppQueryRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request AnswerWebAppQuery
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -511,9 +500,7 @@ func (s *Server) decodeApproveChatJoinRequestRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -526,14 +513,14 @@ func (s *Server) decodeApproveChatJoinRequestRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request ApproveChatJoinRequest
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -582,9 +569,7 @@ func (s *Server) decodeBanChatMemberRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -597,14 +582,14 @@ func (s *Server) decodeBanChatMemberRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request BanChatMember
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -653,9 +638,7 @@ func (s *Server) decodeBanChatSenderChatRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -668,14 +651,14 @@ func (s *Server) decodeBanChatSenderChatRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request BanChatSenderChat
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -724,9 +707,7 @@ func (s *Server) decodeCopyMessageRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -739,14 +720,14 @@ func (s *Server) decodeCopyMessageRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request CopyMessage
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -803,9 +784,7 @@ func (s *Server) decodeCreateChatInviteLinkRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -818,14 +797,14 @@ func (s *Server) decodeCreateChatInviteLinkRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request CreateChatInviteLink
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -882,9 +861,7 @@ func (s *Server) decodeCreateNewStickerSetRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -897,14 +874,14 @@ func (s *Server) decodeCreateNewStickerSetRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request CreateNewStickerSet
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -961,9 +938,7 @@ func (s *Server) decodeDeclineChatJoinRequestRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -976,14 +951,14 @@ func (s *Server) decodeDeclineChatJoinRequestRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request DeclineChatJoinRequest
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1032,9 +1007,7 @@ func (s *Server) decodeDeleteChatPhotoRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1047,14 +1020,14 @@ func (s *Server) decodeDeleteChatPhotoRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request DeleteChatPhoto
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1103,9 +1076,7 @@ func (s *Server) decodeDeleteChatStickerSetRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1118,14 +1089,14 @@ func (s *Server) decodeDeleteChatStickerSetRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request DeleteChatStickerSet
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1174,9 +1145,7 @@ func (s *Server) decodeDeleteMessageRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1189,14 +1158,14 @@ func (s *Server) decodeDeleteMessageRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request DeleteMessage
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1248,9 +1217,7 @@ func (s *Server) decodeDeleteMyCommandsRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1263,15 +1230,20 @@ func (s *Server) decodeDeleteMyCommandsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptDeleteMyCommands
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1320,9 +1292,7 @@ func (s *Server) decodeDeleteStickerFromSetRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1335,14 +1305,14 @@ func (s *Server) decodeDeleteStickerFromSetRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request DeleteStickerFromSet
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1394,9 +1364,7 @@ func (s *Server) decodeDeleteWebhookRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1409,15 +1377,20 @@ func (s *Server) decodeDeleteWebhookRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptDeleteWebhook
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1466,9 +1439,7 @@ func (s *Server) decodeEditChatInviteLinkRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1481,14 +1452,14 @@ func (s *Server) decodeEditChatInviteLinkRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request EditChatInviteLink
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1545,9 +1516,7 @@ func (s *Server) decodeEditMessageCaptionRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1560,14 +1529,14 @@ func (s *Server) decodeEditMessageCaptionRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request EditMessageCaption
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1624,9 +1593,7 @@ func (s *Server) decodeEditMessageLiveLocationRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1639,14 +1606,14 @@ func (s *Server) decodeEditMessageLiveLocationRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request EditMessageLiveLocation
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1703,9 +1670,7 @@ func (s *Server) decodeEditMessageMediaRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1718,14 +1683,14 @@ func (s *Server) decodeEditMessageMediaRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request EditMessageMedia
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1782,9 +1747,7 @@ func (s *Server) decodeEditMessageReplyMarkupRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1797,14 +1760,14 @@ func (s *Server) decodeEditMessageReplyMarkupRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request EditMessageReplyMarkup
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1861,9 +1824,7 @@ func (s *Server) decodeEditMessageTextRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1876,14 +1837,14 @@ func (s *Server) decodeEditMessageTextRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request EditMessageText
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1940,9 +1901,7 @@ func (s *Server) decodeExportChatInviteLinkRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1955,14 +1914,14 @@ func (s *Server) decodeExportChatInviteLinkRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request ExportChatInviteLink
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2011,9 +1970,7 @@ func (s *Server) decodeForwardMessageRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2026,14 +1983,14 @@ func (s *Server) decodeForwardMessageRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request ForwardMessage
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2082,9 +2039,7 @@ func (s *Server) decodeGetChatRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2097,14 +2052,14 @@ func (s *Server) decodeGetChatRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request GetChat
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2153,9 +2108,7 @@ func (s *Server) decodeGetChatAdministratorsRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2168,14 +2121,14 @@ func (s *Server) decodeGetChatAdministratorsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request GetChatAdministrators
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2224,9 +2177,7 @@ func (s *Server) decodeGetChatMemberRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2239,14 +2190,14 @@ func (s *Server) decodeGetChatMemberRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request GetChatMember
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2295,9 +2246,7 @@ func (s *Server) decodeGetChatMemberCountRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2310,14 +2259,14 @@ func (s *Server) decodeGetChatMemberCountRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request GetChatMemberCount
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2369,9 +2318,7 @@ func (s *Server) decodeGetChatMenuButtonRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2384,15 +2331,20 @@ func (s *Server) decodeGetChatMenuButtonRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptGetChatMenuButton
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2441,9 +2393,7 @@ func (s *Server) decodeGetFileRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2456,14 +2406,14 @@ func (s *Server) decodeGetFileRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request GetFile
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2512,9 +2462,7 @@ func (s *Server) decodeGetGameHighScoresRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2527,14 +2475,14 @@ func (s *Server) decodeGetGameHighScoresRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request GetGameHighScores
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2586,9 +2534,7 @@ func (s *Server) decodeGetMyCommandsRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2601,15 +2547,20 @@ func (s *Server) decodeGetMyCommandsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptGetMyCommands
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2661,9 +2612,7 @@ func (s *Server) decodeGetMyDefaultAdministratorRightsRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2676,15 +2625,20 @@ func (s *Server) decodeGetMyDefaultAdministratorRightsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptGetMyDefaultAdministratorRights
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2733,9 +2687,7 @@ func (s *Server) decodeGetStickerSetRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2748,14 +2700,14 @@ func (s *Server) decodeGetStickerSetRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request GetStickerSet
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2807,9 +2759,7 @@ func (s *Server) decodeGetUpdatesRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2822,15 +2772,20 @@ func (s *Server) decodeGetUpdatesRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptGetUpdates
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2894,9 +2849,7 @@ func (s *Server) decodeGetUserProfilePhotosRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2909,14 +2862,14 @@ func (s *Server) decodeGetUserProfilePhotosRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request GetUserProfilePhotos
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -2973,9 +2926,7 @@ func (s *Server) decodeLeaveChatRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -2988,14 +2939,14 @@ func (s *Server) decodeLeaveChatRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request LeaveChat
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3044,9 +2995,7 @@ func (s *Server) decodePinChatMessageRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3059,14 +3008,14 @@ func (s *Server) decodePinChatMessageRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request PinChatMessage
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3115,9 +3064,7 @@ func (s *Server) decodePromoteChatMemberRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3130,14 +3077,14 @@ func (s *Server) decodePromoteChatMemberRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request PromoteChatMember
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3186,9 +3133,7 @@ func (s *Server) decodeRestrictChatMemberRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3201,14 +3146,14 @@ func (s *Server) decodeRestrictChatMemberRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request RestrictChatMember
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3257,9 +3202,7 @@ func (s *Server) decodeRevokeChatInviteLinkRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3272,14 +3215,14 @@ func (s *Server) decodeRevokeChatInviteLinkRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request RevokeChatInviteLink
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3328,9 +3271,7 @@ func (s *Server) decodeSendAnimationRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3343,14 +3284,14 @@ func (s *Server) decodeSendAnimationRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendAnimation
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3407,9 +3348,7 @@ func (s *Server) decodeSendAudioRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3422,14 +3361,14 @@ func (s *Server) decodeSendAudioRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendAudio
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3486,9 +3425,7 @@ func (s *Server) decodeSendChatActionRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3501,14 +3438,14 @@ func (s *Server) decodeSendChatActionRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendChatAction
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3557,9 +3494,7 @@ func (s *Server) decodeSendContactRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3572,14 +3507,14 @@ func (s *Server) decodeSendContactRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendContact
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3636,9 +3571,7 @@ func (s *Server) decodeSendDiceRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3651,14 +3584,14 @@ func (s *Server) decodeSendDiceRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendDice
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3715,9 +3648,7 @@ func (s *Server) decodeSendDocumentRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3730,14 +3661,14 @@ func (s *Server) decodeSendDocumentRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendDocument
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3794,9 +3725,7 @@ func (s *Server) decodeSendGameRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3809,14 +3738,14 @@ func (s *Server) decodeSendGameRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendGame
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3873,9 +3802,7 @@ func (s *Server) decodeSendInvoiceRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3888,14 +3815,14 @@ func (s *Server) decodeSendInvoiceRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendInvoice
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -3952,9 +3879,7 @@ func (s *Server) decodeSendLocationRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -3967,14 +3892,14 @@ func (s *Server) decodeSendLocationRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendLocation
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4031,9 +3956,7 @@ func (s *Server) decodeSendMediaGroupRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4046,14 +3969,14 @@ func (s *Server) decodeSendMediaGroupRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendMediaGroup
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4110,9 +4033,7 @@ func (s *Server) decodeSendMessageRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4125,14 +4046,14 @@ func (s *Server) decodeSendMessageRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendMessage
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4189,9 +4110,7 @@ func (s *Server) decodeSendPhotoRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4204,14 +4123,14 @@ func (s *Server) decodeSendPhotoRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendPhoto
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4268,9 +4187,7 @@ func (s *Server) decodeSendPollRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4283,14 +4200,14 @@ func (s *Server) decodeSendPollRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendPoll
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4347,9 +4264,7 @@ func (s *Server) decodeSendStickerRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4362,14 +4277,14 @@ func (s *Server) decodeSendStickerRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendSticker
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4426,9 +4341,7 @@ func (s *Server) decodeSendVenueRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4441,14 +4354,14 @@ func (s *Server) decodeSendVenueRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendVenue
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4505,9 +4418,7 @@ func (s *Server) decodeSendVideoRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4520,14 +4431,14 @@ func (s *Server) decodeSendVideoRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendVideo
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4584,9 +4495,7 @@ func (s *Server) decodeSendVideoNoteRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4599,14 +4508,14 @@ func (s *Server) decodeSendVideoNoteRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendVideoNote
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4663,9 +4572,7 @@ func (s *Server) decodeSendVoiceRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4678,14 +4585,14 @@ func (s *Server) decodeSendVoiceRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SendVoice
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4742,9 +4649,7 @@ func (s *Server) decodeSetChatAdministratorCustomTitleRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4757,14 +4662,14 @@ func (s *Server) decodeSetChatAdministratorCustomTitleRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetChatAdministratorCustomTitle
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4821,9 +4726,7 @@ func (s *Server) decodeSetChatDescriptionRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4836,14 +4739,14 @@ func (s *Server) decodeSetChatDescriptionRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetChatDescription
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4903,9 +4806,7 @@ func (s *Server) decodeSetChatMenuButtonRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4918,15 +4819,20 @@ func (s *Server) decodeSetChatMenuButtonRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptSetChatMenuButton
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -4975,9 +4881,7 @@ func (s *Server) decodeSetChatPermissionsRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -4990,14 +4894,14 @@ func (s *Server) decodeSetChatPermissionsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetChatPermissions
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5046,9 +4950,7 @@ func (s *Server) decodeSetChatPhotoRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5061,14 +4963,14 @@ func (s *Server) decodeSetChatPhotoRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetChatPhoto
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5117,9 +5019,7 @@ func (s *Server) decodeSetChatStickerSetRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5132,14 +5032,14 @@ func (s *Server) decodeSetChatStickerSetRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetChatStickerSet
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5188,9 +5088,7 @@ func (s *Server) decodeSetChatTitleRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5203,14 +5101,14 @@ func (s *Server) decodeSetChatTitleRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetChatTitle
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5267,9 +5165,7 @@ func (s *Server) decodeSetGameScoreRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5282,14 +5178,14 @@ func (s *Server) decodeSetGameScoreRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetGameScore
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5338,9 +5234,7 @@ func (s *Server) decodeSetMyCommandsRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5353,14 +5247,14 @@ func (s *Server) decodeSetMyCommandsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetMyCommands
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5420,9 +5314,7 @@ func (s *Server) decodeSetMyDefaultAdministratorRightsRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5435,15 +5327,20 @@ func (s *Server) decodeSetMyDefaultAdministratorRightsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptSetMyDefaultAdministratorRights
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5492,9 +5389,7 @@ func (s *Server) decodeSetPassportDataErrorsRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5507,14 +5402,14 @@ func (s *Server) decodeSetPassportDataErrorsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetPassportDataErrors
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5571,9 +5466,7 @@ func (s *Server) decodeSetStickerPositionInSetRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5586,14 +5479,14 @@ func (s *Server) decodeSetStickerPositionInSetRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetStickerPositionInSet
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5642,9 +5535,7 @@ func (s *Server) decodeSetStickerSetThumbRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5657,14 +5548,14 @@ func (s *Server) decodeSetStickerSetThumbRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetStickerSetThumb
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5713,9 +5604,7 @@ func (s *Server) decodeSetWebhookRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5728,14 +5617,14 @@ func (s *Server) decodeSetWebhookRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SetWebhook
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5784,9 +5673,7 @@ func (s *Server) decodeStopMessageLiveLocationRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5799,14 +5686,14 @@ func (s *Server) decodeStopMessageLiveLocationRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request StopMessageLiveLocation
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5863,9 +5750,7 @@ func (s *Server) decodeStopPollRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5878,14 +5763,14 @@ func (s *Server) decodeStopPollRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request StopPoll
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -5942,9 +5827,7 @@ func (s *Server) decodeUnbanChatMemberRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -5957,14 +5840,14 @@ func (s *Server) decodeUnbanChatMemberRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request UnbanChatMember
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -6013,9 +5896,7 @@ func (s *Server) decodeUnbanChatSenderChatRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6028,14 +5909,14 @@ func (s *Server) decodeUnbanChatSenderChatRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request UnbanChatSenderChat
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -6084,9 +5965,7 @@ func (s *Server) decodeUnpinAllChatMessagesRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6099,14 +5978,14 @@ func (s *Server) decodeUnpinAllChatMessagesRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request UnpinAllChatMessages
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -6155,9 +6034,7 @@ func (s *Server) decodeUnpinChatMessageRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6170,14 +6047,14 @@ func (s *Server) decodeUnpinChatMessageRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request UnpinChatMessage
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -6226,9 +6103,7 @@ func (s *Server) decodeUploadStickerFileRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -6241,14 +6116,14 @@ func (s *Server) decodeUploadStickerFileRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request UploadStickerFile
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil

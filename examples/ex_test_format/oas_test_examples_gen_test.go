@@ -3,7 +3,7 @@
 package api
 
 import (
-	"github.com/go-faster/jx"
+	jsonv2 "encoding/json/v2"
 
 	std "encoding/json"
 	"testing"
@@ -15,83 +15,76 @@ func TestError_EncodeDecode(t *testing.T) {
 	var typ Error
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 Error
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 func TestTestRequestEmptyStructReq_EncodeDecode(t *testing.T) {
 	var typ TestRequestEmptyStructReq
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 TestRequestEmptyStructReq
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 func TestTestRequestFormatTestReq_EncodeDecode(t *testing.T) {
 	var typ TestRequestFormatTestReq
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 TestRequestFormatTestReq
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 func TestTestRequestRequiredEmptyStructReq_EncodeDecode(t *testing.T) {
 	var typ TestRequestRequiredEmptyStructReq
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 TestRequestRequiredEmptyStructReq
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 func TestTestRequestRequiredFormatTestReq_EncodeDecode(t *testing.T) {
 	var typ TestRequestRequiredFormatTestReq
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 TestRequestRequiredFormatTestReq
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 func TestTestResponseEmptyStructOK_EncodeDecode(t *testing.T) {
 	var typ TestResponseEmptyStructOK
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 TestResponseEmptyStructOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }
 func TestTestResponseFormatTestOK_EncodeDecode(t *testing.T) {
 	var typ TestResponseFormatTestOK
 	typ.SetFake()
 
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
+	data, err := jsonv2.Marshal(&typ)
+	require.NoError(t, err)
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 TestResponseFormatTestOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+	require.NoError(t, jsonv2.Unmarshal(data, &typ2))
 }

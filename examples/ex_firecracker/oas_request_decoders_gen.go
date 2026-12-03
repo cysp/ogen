@@ -4,12 +4,13 @@ package api
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/validate"
 )
@@ -45,9 +46,7 @@ func (s *Server) decodeCreateSnapshotRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -60,14 +59,14 @@ func (s *Server) decodeCreateSnapshotRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SnapshotCreateParams
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -124,9 +123,7 @@ func (s *Server) decodeCreateSyncActionRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -139,14 +136,14 @@ func (s *Server) decodeCreateSyncActionRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request InstanceActionInfo
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -203,9 +200,7 @@ func (s *Server) decodeLoadSnapshotRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -218,14 +213,14 @@ func (s *Server) decodeLoadSnapshotRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SnapshotLoadParams
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -274,9 +269,7 @@ func (s *Server) decodeMmdsConfigPutRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -289,14 +282,14 @@ func (s *Server) decodeMmdsConfigPutRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request MmdsConfig
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -348,9 +341,7 @@ func (s *Server) decodeMmdsPatchRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -363,17 +354,19 @@ func (s *Server) decodeMmdsPatchRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request *MmdsPatchReq
 		if err := func() error {
 			request = nil
+
 			var elem MmdsPatchReq
-			if err := elem.Decode(d); err != nil {
+
+			if err := jsonv2.UnmarshalDecode(d, &elem); err != nil {
 				return err
 			}
 			request = &elem
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -425,9 +418,7 @@ func (s *Server) decodeMmdsPutRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -440,17 +431,19 @@ func (s *Server) decodeMmdsPutRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request *MmdsPutReq
 		if err := func() error {
 			request = nil
+
 			var elem MmdsPutReq
-			if err := elem.Decode(d); err != nil {
+
+			if err := jsonv2.UnmarshalDecode(d, &elem); err != nil {
 				return err
 			}
 			request = &elem
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -499,9 +492,7 @@ func (s *Server) decodePatchBalloonRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -514,14 +505,14 @@ func (s *Server) decodePatchBalloonRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request BalloonUpdate
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -570,9 +561,7 @@ func (s *Server) decodePatchBalloonStatsIntervalRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -585,14 +574,14 @@ func (s *Server) decodePatchBalloonStatsIntervalRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request BalloonStatsUpdate
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -641,9 +630,7 @@ func (s *Server) decodePatchGuestDriveByIDRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -656,14 +643,14 @@ func (s *Server) decodePatchGuestDriveByIDRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request PartialDrive
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -720,9 +707,7 @@ func (s *Server) decodePatchGuestNetworkInterfaceByIDRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -735,14 +720,14 @@ func (s *Server) decodePatchGuestNetworkInterfaceByIDRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request PartialNetworkInterface
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -802,9 +787,7 @@ func (s *Server) decodePatchMachineConfigurationRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -817,15 +800,20 @@ func (s *Server) decodePatchMachineConfigurationRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptMachineConfiguration
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -889,9 +877,7 @@ func (s *Server) decodePatchVmRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -904,14 +890,14 @@ func (s *Server) decodePatchVmRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request VM
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -968,9 +954,7 @@ func (s *Server) decodePutBalloonRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -983,14 +967,14 @@ func (s *Server) decodePutBalloonRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request Balloon
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1039,9 +1023,7 @@ func (s *Server) decodePutGuestBootSourceRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1054,14 +1036,14 @@ func (s *Server) decodePutGuestBootSourceRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request BootSource
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1110,9 +1092,7 @@ func (s *Server) decodePutGuestDriveByIDRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1125,14 +1105,14 @@ func (s *Server) decodePutGuestDriveByIDRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request Drive
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1189,9 +1169,7 @@ func (s *Server) decodePutGuestNetworkInterfaceByIDRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1204,14 +1182,14 @@ func (s *Server) decodePutGuestNetworkInterfaceByIDRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request NetworkInterface
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1268,9 +1246,7 @@ func (s *Server) decodePutGuestVsockRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1283,14 +1259,14 @@ func (s *Server) decodePutGuestVsockRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request Vsock
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1347,9 +1323,7 @@ func (s *Server) decodePutLoggerRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1362,14 +1336,14 @@ func (s *Server) decodePutLoggerRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request Logger
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1429,9 +1403,7 @@ func (s *Server) decodePutMachineConfigurationRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1444,15 +1416,20 @@ func (s *Server) decodePutMachineConfigurationRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptMachineConfiguration
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -1516,9 +1493,7 @@ func (s *Server) decodePutMetricsRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1531,14 +1506,14 @@ func (s *Server) decodePutMetricsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request Metrics
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil

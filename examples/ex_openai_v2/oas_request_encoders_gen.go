@@ -4,22 +4,25 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodeCreateChatCompletionRequest(
 	req *CreateChatCompletionRequest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -28,12 +31,14 @@ func encodeCreateResponseRequest(
 	req *CreateResponse,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }

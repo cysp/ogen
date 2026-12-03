@@ -4,22 +4,25 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodeDefaultTestRequest(
 	req *DefaultTest,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -33,13 +36,10 @@ func encodeFoobarPostRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -48,12 +48,14 @@ func encodeOneofBugRequest(
 	req *OneOfBugs,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -67,13 +69,10 @@ func encodePetCreateRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -87,13 +86,10 @@ func encodePetUpdateNameAliasPostRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -107,13 +103,10 @@ func encodePetUpdateNamePostRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -132,12 +125,14 @@ func encodeTestDecimalValidationRequest(
 	req *TestDecimalValidation,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -146,12 +141,14 @@ func encodeTestFloatValidationRequest(
 	req *TestFloatValidation,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }

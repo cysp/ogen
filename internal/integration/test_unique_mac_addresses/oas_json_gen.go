@@ -3,83 +3,155 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"math/bits"
 	"net"
 	"strconv"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
-	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/validate"
 )
 
-// Encode implements json.Marshaler.
-func (s *AddressSet) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *AddressSet) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *AddressSet) encodeFields(e *jx.Encoder) {
+func (s *AddressSet) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("addresses")
-		e.ArrStart()
-		for _, elem := range s.Addresses {
-			json.EncodeMAC(e, elem)
+
+		if err := e.WriteToken(jsontext.String("addresses")); err != nil {
+			return err
 		}
-		e.ArrEnd()
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range s.Addresses {
+
+			if err := jsoncodec.EncodeMAC(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
 	}
 	{
 		if s.Aliases != nil {
-			e.FieldStart("aliases")
-			e.ArrStart()
-			for _, elem := range s.Aliases {
-				elem.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("aliases")); err != nil {
+				return err
 			}
-			e.ArrEnd()
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range s.Aliases {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Nullable != nil {
-			e.FieldStart("nullable")
-			e.ArrStart()
-			for _, elem := range s.Nullable {
-				elem.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("nullable")); err != nil {
+				return err
 			}
-			e.ArrEnd()
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range s.Nullable {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.NullableAliases != nil {
-			e.FieldStart("nullableAliases")
-			e.ArrStart()
-			for _, elem := range s.NullableAliases {
-				elem.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("nullableAliases")); err != nil {
+				return err
 			}
-			e.ArrEnd()
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range s.NullableAliases {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Unrestricted != nil {
-			e.FieldStart("unrestricted")
-			e.ArrStart()
-			for _, elem := range s.Unrestricted {
-				json.EncodeMAC(e, elem)
+
+			if err := e.WriteToken(jsontext.String("unrestricted")); err != nil {
+				return err
 			}
-			e.ArrEnd()
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range s.Unrestricted {
+
+				if err := jsoncodec.EncodeMAC(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Names != nil {
-			e.FieldStart("names")
-			e.ArrStart()
-			for _, elem := range s.Names {
-				e.Str(elem)
+
+			if err := e.WriteToken(jsontext.String("names")); err != nil {
+				return err
 			}
-			e.ArrEnd()
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range s.Names {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
 		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfAddressSet = [6]string{
@@ -91,26 +163,29 @@ var jsonFieldsNameOfAddressSet = [6]string{
 	5: "names",
 }
 
-// Decode decodes AddressSet from json.
-func (s *AddressSet) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *AddressSet) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode AddressSet to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "addresses":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
+
 				s.Addresses = make([]net.HardwareAddr, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem net.HardwareAddr
-					v, err := json.DecodeMAC(d)
-					elem = v
+
+					v, err := jsoncodec.DecodeMAC(d)
 					if err != nil {
 						return err
 					}
+					elem = v
 					s.Addresses = append(s.Addresses, elem)
 					return nil
 				}); err != nil {
@@ -118,14 +193,17 @@ func (s *AddressSet) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"addresses\"")
+				return err
 			}
 		case "aliases":
+
 			if err := func() error {
+
 				s.Aliases = make([]MACAddress, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem MACAddress
-					if err := elem.Decode(d); err != nil {
+
+					if err := jsonv2.UnmarshalDecode(d, &elem); err != nil {
 						return err
 					}
 					s.Aliases = append(s.Aliases, elem)
@@ -135,14 +213,17 @@ func (s *AddressSet) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"aliases\"")
+				return err
 			}
 		case "nullable":
+
 			if err := func() error {
+
 				s.Nullable = make([]NilHardwareAddr, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem NilHardwareAddr
-					if err := elem.Decode(d); err != nil {
+
+					if err := jsonv2.UnmarshalDecode(d, &elem); err != nil {
 						return err
 					}
 					s.Nullable = append(s.Nullable, elem)
@@ -152,14 +233,17 @@ func (s *AddressSet) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"nullable\"")
+				return err
 			}
 		case "nullableAliases":
+
 			if err := func() error {
+
 				s.NullableAliases = make([]NilNullableMACAddress, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem NilNullableMACAddress
-					if err := elem.Decode(d); err != nil {
+
+					if err := jsonv2.UnmarshalDecode(d, &elem); err != nil {
 						return err
 					}
 					s.NullableAliases = append(s.NullableAliases, elem)
@@ -169,18 +253,21 @@ func (s *AddressSet) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"nullableAliases\"")
+				return err
 			}
 		case "unrestricted":
+
 			if err := func() error {
+
 				s.Unrestricted = make([]net.HardwareAddr, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem net.HardwareAddr
-					v, err := json.DecodeMAC(d)
-					elem = v
+
+					v, err := jsoncodec.DecodeMAC(d)
 					if err != nil {
 						return err
 					}
+					elem = v
 					s.Unrestricted = append(s.Unrestricted, elem)
 					return nil
 				}); err != nil {
@@ -188,16 +275,17 @@ func (s *AddressSet) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"unrestricted\"")
+				return err
 			}
 		case "names":
+
 			if err := func() error {
+
 				s.Names = make([]string, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem string
-					v, err := d.Str()
-					elem = string(v)
-					if err != nil {
+
+					if err := jsoncodec.ReadNonNull(d, &elem); err != nil {
 						return err
 					}
 					s.Names = append(s.Names, elem)
@@ -207,14 +295,17 @@ func (s *AddressSet) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"names\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode AddressSet")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -252,85 +343,60 @@ func (s *AddressSet) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *AddressSet) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AddressSet) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes MACAddress as json.
-func (s MACAddress) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s MACAddress) MarshalJSONTo(e *jsontext.Encoder) error {
 	unwrapped := net.HardwareAddr(s)
 
-	json.EncodeMAC(e, unwrapped)
+	if err := jsoncodec.EncodeMAC(e, unwrapped); err != nil {
+		return err
+	}
+	return nil
 }
 
-// Decode decodes MACAddress from json.
-func (s *MACAddress) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *MACAddress) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode MACAddress to nil")
 	}
 	var unwrapped net.HardwareAddr
 	if err := func() error {
-		v, err := json.DecodeMAC(d)
-		unwrapped = v
+		v, err := jsoncodec.DecodeMAC(d)
 		if err != nil {
 			return err
 		}
+		unwrapped = v
 		return nil
 	}(); err != nil {
-		return errors.Wrap(err, "alias")
+		return err
 	}
 	*s = MACAddress(unwrapped)
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s MACAddress) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *MACAddress) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes net.HardwareAddr as json.
-func (o NilHardwareAddr) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o NilHardwareAddr) MarshalJSONTo(e *jsontext.Encoder) error {
 	if o.Null {
-		e.Null()
-		return
+		return e.WriteToken(jsontext.Null)
 	}
-	json.EncodeMAC(e, o.Value)
+
+	if err := jsoncodec.EncodeMAC(e, o.Value); err != nil {
+		return err
+	}
+	return nil
 }
 
-// Decode decodes net.HardwareAddr from json.
-func (o *NilHardwareAddr) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode NilHardwareAddr to nil")
-	}
-	if d.Next() == jx.Null {
-		if err := d.Null(); err != nil {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *NilHardwareAddr) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
 			return err
 		}
-
-		var v net.HardwareAddr
-		o.Value = v
-		o.Null = true
+		o.SetToNull()
 		return nil
 	}
 	o.Null = false
-	v, err := json.DecodeMAC(d)
+
+	v, err := jsoncodec.DecodeMAC(d)
 	if err != nil {
 		return err
 	}
@@ -338,99 +404,61 @@ func (o *NilHardwareAddr) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s NilHardwareAddr) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *NilHardwareAddr) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes NullableMACAddress as json.
-func (o NilNullableMACAddress) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o NilNullableMACAddress) MarshalJSONTo(e *jsontext.Encoder) error {
 	if o.Null {
-		e.Null()
-		return
+		return e.WriteToken(jsontext.Null)
 	}
-	o.Value.Encode(e)
-}
 
-// Decode decodes NullableMACAddress from json.
-func (o *NilNullableMACAddress) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode NilNullableMACAddress to nil")
-	}
-	if d.Next() == jx.Null {
-		if err := d.Null(); err != nil {
-			return err
-		}
-
-		var v NullableMACAddress
-		o.Value = v
-		o.Null = true
-		return nil
-	}
-	o.Null = false
-	if err := o.Value.Decode(d); err != nil {
+	if err := jsonv2.MarshalEncode(e, o.Value); err != nil {
 		return err
 	}
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s NilNullableMACAddress) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *NilNullableMACAddress) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.SetToNull()
+		return nil
+	}
+	o.Null = false
+
+	if err := jsonv2.UnmarshalDecode(d, &o.Value); err != nil {
+		return err
+	}
+	return nil
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *NilNullableMACAddress) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes NullableMACAddress as json.
-func (s NullableMACAddress) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s NullableMACAddress) MarshalJSONTo(e *jsontext.Encoder) error {
 	unwrapped := net.HardwareAddr(s)
 
-	json.EncodeMAC(e, unwrapped)
+	if err := jsoncodec.EncodeMAC(e, unwrapped); err != nil {
+		return err
+	}
+	return nil
 }
 
-// Decode decodes NullableMACAddress from json.
-func (s *NullableMACAddress) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *NullableMACAddress) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode NullableMACAddress to nil")
 	}
 	var unwrapped net.HardwareAddr
 	if err := func() error {
-		v, err := json.DecodeMAC(d)
-		unwrapped = v
+		v, err := jsoncodec.DecodeMAC(d)
 		if err != nil {
 			return err
 		}
+		unwrapped = v
 		return nil
 	}(); err != nil {
-		return errors.Wrap(err, "alias")
+		return err
 	}
 	*s = NullableMACAddress(unwrapped)
 	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s NullableMACAddress) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *NullableMACAddress) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
 }

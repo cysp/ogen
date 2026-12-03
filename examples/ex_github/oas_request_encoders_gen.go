@@ -4,23 +4,26 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodeActionsCreateOrUpdateEnvironmentSecretRequest(
 	req *ActionsCreateOrUpdateEnvironmentSecretReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -29,12 +32,14 @@ func encodeActionsCreateOrUpdateOrgSecretRequest(
 	req *ActionsCreateOrUpdateOrgSecretReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -43,12 +48,14 @@ func encodeActionsCreateOrUpdateRepoSecretRequest(
 	req *ActionsCreateOrUpdateRepoSecretReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -57,12 +64,14 @@ func encodeActionsCreateSelfHostedRunnerGroupForOrgRequest(
 	req *ActionsCreateSelfHostedRunnerGroupForOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -71,12 +80,14 @@ func encodeActionsCreateWorkflowDispatchRequest(
 	req *ActionsCreateWorkflowDispatchReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -85,12 +96,14 @@ func encodeActionsReviewPendingDeploymentsForRunRequest(
 	req *ActionsReviewPendingDeploymentsForRunReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -104,13 +117,10 @@ func encodeActionsSetAllowedActionsOrganizationRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -124,13 +134,10 @@ func encodeActionsSetAllowedActionsRepositoryRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -139,12 +146,14 @@ func encodeActionsSetGithubActionsPermissionsOrganizationRequest(
 	req *ActionsSetGithubActionsPermissionsOrganizationReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -153,12 +162,14 @@ func encodeActionsSetGithubActionsPermissionsRepositoryRequest(
 	req *ActionsSetGithubActionsPermissionsRepositoryReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -167,12 +178,14 @@ func encodeActionsSetRepoAccessToSelfHostedRunnerGroupInOrgRequest(
 	req *ActionsSetRepoAccessToSelfHostedRunnerGroupInOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -181,12 +194,14 @@ func encodeActionsSetSelectedReposForOrgSecretRequest(
 	req *ActionsSetSelectedReposForOrgSecretReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -195,12 +210,14 @@ func encodeActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationRequest
 	req *ActionsSetSelectedRepositoriesEnabledGithubActionsOrganizationReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -209,12 +226,14 @@ func encodeActionsSetSelfHostedRunnersInGroupForOrgRequest(
 	req *ActionsSetSelfHostedRunnersInGroupForOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -223,12 +242,14 @@ func encodeActionsUpdateSelfHostedRunnerGroupForOrgRequest(
 	req *ActionsUpdateSelfHostedRunnerGroupForOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -242,13 +263,10 @@ func encodeActivityMarkNotificationsAsReadRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -262,13 +280,10 @@ func encodeActivityMarkRepoNotificationsAsReadRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -282,13 +297,10 @@ func encodeActivitySetRepoSubscriptionRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -302,13 +314,10 @@ func encodeActivitySetThreadSubscriptionRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -317,12 +326,14 @@ func encodeAppsCheckTokenRequest(
 	req *AppsCheckTokenReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -331,12 +342,14 @@ func encodeAppsCreateContentAttachmentRequest(
 	req *AppsCreateContentAttachmentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -346,13 +359,10 @@ func encodeAppsCreateFromManifestRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -366,13 +376,10 @@ func encodeAppsCreateInstallationAccessTokenRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -381,12 +388,14 @@ func encodeAppsDeleteAuthorizationRequest(
 	req *AppsDeleteAuthorizationReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -395,12 +404,14 @@ func encodeAppsDeleteTokenRequest(
 	req *AppsDeleteTokenReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -409,12 +420,14 @@ func encodeAppsResetTokenRequest(
 	req *AppsResetTokenReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -423,12 +436,14 @@ func encodeAppsScopeTokenRequest(
 	req *AppsScopeTokenReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -442,13 +457,10 @@ func encodeAppsUpdateWebhookConfigForAppRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -457,12 +469,14 @@ func encodeChecksCreateRequest(
 	req *ChecksCreateReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -471,12 +485,14 @@ func encodeChecksCreateSuiteRequest(
 	req *ChecksCreateSuiteReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -485,12 +501,14 @@ func encodeChecksSetSuitesPreferencesRequest(
 	req *ChecksSetSuitesPreferencesReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -499,12 +517,14 @@ func encodeCodeScanningUpdateAlertRequest(
 	req *CodeScanningUpdateAlertReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -513,12 +533,14 @@ func encodeCodeScanningUploadSarifRequest(
 	req *CodeScanningUploadSarifReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -527,12 +549,14 @@ func encodeEnterpriseAdminCreateSelfHostedRunnerGroupForEnterpriseRequest(
 	req *EnterpriseAdminCreateSelfHostedRunnerGroupForEnterpriseReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -541,12 +565,14 @@ func encodeEnterpriseAdminProvisionAndInviteEnterpriseGroupRequest(
 	req *EnterpriseAdminProvisionAndInviteEnterpriseGroupReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -555,12 +581,14 @@ func encodeEnterpriseAdminProvisionAndInviteEnterpriseUserRequest(
 	req *EnterpriseAdminProvisionAndInviteEnterpriseUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -569,12 +597,14 @@ func encodeEnterpriseAdminSetAllowedActionsEnterpriseRequest(
 	req *SelectedActions,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -583,12 +613,14 @@ func encodeEnterpriseAdminSetGithubActionsPermissionsEnterpriseRequest(
 	req *EnterpriseAdminSetGithubActionsPermissionsEnterpriseReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -597,12 +629,14 @@ func encodeEnterpriseAdminSetInformationForProvisionedEnterpriseGroupRequest(
 	req *EnterpriseAdminSetInformationForProvisionedEnterpriseGroupReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -611,12 +645,14 @@ func encodeEnterpriseAdminSetInformationForProvisionedEnterpriseUserRequest(
 	req *EnterpriseAdminSetInformationForProvisionedEnterpriseUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -625,12 +661,14 @@ func encodeEnterpriseAdminSetOrgAccessToSelfHostedRunnerGroupInEnterpriseRequest
 	req *EnterpriseAdminSetOrgAccessToSelfHostedRunnerGroupInEnterpriseReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -639,12 +677,14 @@ func encodeEnterpriseAdminSetSelectedOrganizationsEnabledGithubActionsEnterprise
 	req *EnterpriseAdminSetSelectedOrganizationsEnabledGithubActionsEnterpriseReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -653,12 +693,14 @@ func encodeEnterpriseAdminSetSelfHostedRunnersInGroupForEnterpriseRequest(
 	req *EnterpriseAdminSetSelfHostedRunnersInGroupForEnterpriseReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -667,12 +709,14 @@ func encodeEnterpriseAdminUpdateAttributeForEnterpriseGroupRequest(
 	req *EnterpriseAdminUpdateAttributeForEnterpriseGroupReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -681,12 +725,14 @@ func encodeEnterpriseAdminUpdateAttributeForEnterpriseUserRequest(
 	req *EnterpriseAdminUpdateAttributeForEnterpriseUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -700,13 +746,10 @@ func encodeEnterpriseAdminUpdateSelfHostedRunnerGroupForEnterpriseRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -715,12 +758,14 @@ func encodeGistsCreateRequest(
 	req *GistsCreateReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -729,12 +774,14 @@ func encodeGistsCreateCommentRequest(
 	req *GistsCreateCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -743,12 +790,14 @@ func encodeGistsUpdateCommentRequest(
 	req *GistsUpdateCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -757,12 +806,14 @@ func encodeGitCreateBlobRequest(
 	req *GitCreateBlobReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -771,12 +822,14 @@ func encodeGitCreateCommitRequest(
 	req *GitCreateCommitReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -785,12 +838,14 @@ func encodeGitCreateRefRequest(
 	req *GitCreateRefReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -799,12 +854,14 @@ func encodeGitCreateTagRequest(
 	req *GitCreateTagReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -813,12 +870,14 @@ func encodeGitCreateTreeRequest(
 	req *GitCreateTreeReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -827,12 +886,14 @@ func encodeGitUpdateRefRequest(
 	req *GitUpdateRefReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -841,12 +902,14 @@ func encodeInteractionsSetRestrictionsForAuthenticatedUserRequest(
 	req *InteractionLimit,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -855,12 +918,14 @@ func encodeInteractionsSetRestrictionsForOrgRequest(
 	req *InteractionLimit,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -869,12 +934,14 @@ func encodeInteractionsSetRestrictionsForRepoRequest(
 	req *InteractionLimit,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -888,13 +955,10 @@ func encodeIssuesAddAssigneesRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -903,12 +967,14 @@ func encodeIssuesCreateRequest(
 	req *IssuesCreateReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -917,12 +983,14 @@ func encodeIssuesCreateCommentRequest(
 	req *IssuesCreateCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -931,12 +999,14 @@ func encodeIssuesCreateLabelRequest(
 	req *IssuesCreateLabelReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -945,12 +1015,14 @@ func encodeIssuesCreateMilestoneRequest(
 	req *IssuesCreateMilestoneReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -964,13 +1036,10 @@ func encodeIssuesLockRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -984,13 +1053,10 @@ func encodeIssuesRemoveAssigneesRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1004,13 +1070,10 @@ func encodeIssuesUpdateRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1019,12 +1082,14 @@ func encodeIssuesUpdateCommentRequest(
 	req *IssuesUpdateCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1038,13 +1103,10 @@ func encodeIssuesUpdateLabelRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1058,13 +1120,10 @@ func encodeIssuesUpdateMilestoneRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1073,12 +1132,14 @@ func encodeMarkdownRenderRequest(
 	req *MarkdownRenderReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1092,11 +1153,17 @@ func encodeMarkdownRenderRawRequest(
 		// Empty body case.
 		return nil
 	case *MarkdownRenderRawReqTextPlain:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "text/plain"
 		body := req
 		ht.SetBody(r, body, contentType)
 		return nil
 	case *MarkdownRenderRawReqTextXMarkdown:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "text/x-markdown"
 		body := req
 		ht.SetBody(r, body, contentType)
@@ -1115,13 +1182,10 @@ func encodeMigrationsMapCommitAuthorRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1130,12 +1194,14 @@ func encodeMigrationsSetLfsPreferenceRequest(
 	req *MigrationsSetLfsPreferenceReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1144,12 +1210,14 @@ func encodeMigrationsStartForAuthenticatedUserRequest(
 	req *MigrationsStartForAuthenticatedUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1158,12 +1226,14 @@ func encodeMigrationsStartForOrgRequest(
 	req *MigrationsStartForOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1172,12 +1242,14 @@ func encodeMigrationsStartImportRequest(
 	req *MigrationsStartImportReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1191,13 +1263,10 @@ func encodeMigrationsUpdateImportRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1211,13 +1280,10 @@ func encodeOAuthAuthorizationsCreateAuthorizationRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1226,12 +1292,14 @@ func encodeOAuthAuthorizationsGetOrCreateAuthorizationForAppRequest(
 	req *OAuthAuthorizationsGetOrCreateAuthorizationForAppReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1240,12 +1308,14 @@ func encodeOAuthAuthorizationsGetOrCreateAuthorizationForAppAndFingerprintReques
 	req *OAuthAuthorizationsGetOrCreateAuthorizationForAppAndFingerprintReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1259,13 +1329,10 @@ func encodeOAuthAuthorizationsUpdateAuthorizationRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1279,13 +1346,10 @@ func encodeOrgsCreateInvitationRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1294,12 +1358,14 @@ func encodeOrgsCreateWebhookRequest(
 	req *OrgsCreateWebhookReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1313,13 +1379,10 @@ func encodeOrgsSetMembershipForUserRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1328,12 +1391,14 @@ func encodeOrgsUpdateMembershipForAuthenticatedUserRequest(
 	req *OrgsUpdateMembershipForAuthenticatedUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1347,13 +1412,10 @@ func encodeOrgsUpdateWebhookRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1367,13 +1429,10 @@ func encodeOrgsUpdateWebhookConfigForOrgRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1387,13 +1446,10 @@ func encodeProjectsAddCollaboratorRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1402,12 +1458,14 @@ func encodeProjectsCreateColumnRequest(
 	req *ProjectsCreateColumnReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1416,12 +1474,14 @@ func encodeProjectsCreateForAuthenticatedUserRequest(
 	req *ProjectsCreateForAuthenticatedUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1430,12 +1490,14 @@ func encodeProjectsCreateForOrgRequest(
 	req *ProjectsCreateForOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1444,12 +1506,14 @@ func encodeProjectsCreateForRepoRequest(
 	req *ProjectsCreateForRepoReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1458,12 +1522,14 @@ func encodeProjectsMoveCardRequest(
 	req *ProjectsMoveCardReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1472,12 +1538,14 @@ func encodeProjectsMoveColumnRequest(
 	req *ProjectsMoveColumnReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1491,13 +1559,10 @@ func encodeProjectsUpdateRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1511,13 +1576,10 @@ func encodeProjectsUpdateCardRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1526,12 +1588,14 @@ func encodeProjectsUpdateColumnRequest(
 	req *ProjectsUpdateColumnReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1540,12 +1604,14 @@ func encodePullsCreateRequest(
 	req *PullsCreateReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1554,12 +1620,14 @@ func encodePullsCreateReplyForReviewCommentRequest(
 	req *PullsCreateReplyForReviewCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1573,13 +1641,10 @@ func encodePullsCreateReviewRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1588,12 +1653,14 @@ func encodePullsCreateReviewCommentRequest(
 	req *PullsCreateReviewCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1602,12 +1669,14 @@ func encodePullsDismissReviewRequest(
 	req *PullsDismissReviewReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1621,13 +1690,10 @@ func encodePullsMergeRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1636,12 +1702,14 @@ func encodePullsRemoveRequestedReviewersRequest(
 	req *PullsRemoveRequestedReviewersReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1650,12 +1718,14 @@ func encodePullsSubmitReviewRequest(
 	req *PullsSubmitReviewReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1669,13 +1739,10 @@ func encodePullsUpdateRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1689,13 +1756,10 @@ func encodePullsUpdateBranchRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1704,12 +1768,14 @@ func encodePullsUpdateReviewRequest(
 	req *PullsUpdateReviewReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1718,12 +1784,14 @@ func encodePullsUpdateReviewCommentRequest(
 	req *PullsUpdateReviewCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1732,12 +1800,14 @@ func encodeReactionsCreateForCommitCommentRequest(
 	req *ReactionsCreateForCommitCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1746,12 +1816,14 @@ func encodeReactionsCreateForIssueRequest(
 	req *ReactionsCreateForIssueReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1760,12 +1832,14 @@ func encodeReactionsCreateForIssueCommentRequest(
 	req *ReactionsCreateForIssueCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1774,12 +1848,14 @@ func encodeReactionsCreateForPullRequestReviewCommentRequest(
 	req *ReactionsCreateForPullRequestReviewCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1788,12 +1864,14 @@ func encodeReactionsCreateForReleaseRequest(
 	req *ReactionsCreateForReleaseReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1802,12 +1880,14 @@ func encodeReactionsCreateForTeamDiscussionCommentInOrgRequest(
 	req *ReactionsCreateForTeamDiscussionCommentInOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1816,12 +1896,14 @@ func encodeReactionsCreateForTeamDiscussionCommentLegacyRequest(
 	req *ReactionsCreateForTeamDiscussionCommentLegacyReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1830,12 +1912,14 @@ func encodeReactionsCreateForTeamDiscussionInOrgRequest(
 	req *ReactionsCreateForTeamDiscussionInOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1844,12 +1928,14 @@ func encodeReactionsCreateForTeamDiscussionLegacyRequest(
 	req *ReactionsCreateForTeamDiscussionLegacyReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1863,13 +1949,10 @@ func encodeReposAddAppAccessRestrictionsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1883,13 +1966,10 @@ func encodeReposAddCollaboratorRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1903,13 +1983,10 @@ func encodeReposAddStatusCheckContextsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1923,13 +2000,10 @@ func encodeReposAddTeamAccessRestrictionsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1943,13 +2017,10 @@ func encodeReposAddUserAccessRestrictionsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1958,12 +2029,14 @@ func encodeReposCreateAutolinkRequest(
 	req *ReposCreateAutolinkReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1972,12 +2045,14 @@ func encodeReposCreateCommitCommentRequest(
 	req *ReposCreateCommitCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1986,12 +2061,14 @@ func encodeReposCreateCommitStatusRequest(
 	req *ReposCreateCommitStatusReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2000,12 +2077,14 @@ func encodeReposCreateDeployKeyRequest(
 	req *ReposCreateDeployKeyReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2014,12 +2093,14 @@ func encodeReposCreateDeploymentRequest(
 	req *ReposCreateDeploymentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2028,12 +2109,14 @@ func encodeReposCreateDeploymentStatusRequest(
 	req *ReposCreateDeploymentStatusReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2042,12 +2125,14 @@ func encodeReposCreateDispatchEventRequest(
 	req *ReposCreateDispatchEventReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2056,12 +2141,14 @@ func encodeReposCreateForAuthenticatedUserRequest(
 	req *ReposCreateForAuthenticatedUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2075,13 +2162,10 @@ func encodeReposCreateForkRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2090,12 +2174,14 @@ func encodeReposCreateInOrgRequest(
 	req *ReposCreateInOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2104,12 +2190,14 @@ func encodeReposCreateOrUpdateFileContentsRequest(
 	req *ReposCreateOrUpdateFileContentsReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2119,11 +2207,10 @@ func encodeReposCreatePagesSiteRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2132,12 +2219,14 @@ func encodeReposCreateReleaseRequest(
 	req *ReposCreateReleaseReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2146,12 +2235,14 @@ func encodeReposCreateUsingTemplateRequest(
 	req *ReposCreateUsingTemplateReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2165,13 +2256,10 @@ func encodeReposCreateWebhookRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2180,12 +2268,14 @@ func encodeReposDeleteFileRequest(
 	req *ReposDeleteFileReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2194,12 +2284,14 @@ func encodeReposMergeRequest(
 	req *ReposMergeReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2208,12 +2300,14 @@ func encodeReposMergeUpstreamRequest(
 	req *ReposMergeUpstreamReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2227,13 +2321,10 @@ func encodeReposRemoveAppAccessRestrictionsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2247,13 +2338,10 @@ func encodeReposRemoveStatusCheckContextsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2267,13 +2355,10 @@ func encodeReposRemoveTeamAccessRestrictionsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2287,13 +2372,10 @@ func encodeReposRemoveUserAccessRestrictionsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2307,13 +2389,10 @@ func encodeReposRenameBranchRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2322,12 +2401,14 @@ func encodeReposReplaceAllTopicsRequest(
 	req *ReposReplaceAllTopicsReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2341,13 +2422,10 @@ func encodeReposSetAppAccessRestrictionsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2361,13 +2439,10 @@ func encodeReposSetStatusCheckContextsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2381,13 +2456,10 @@ func encodeReposSetTeamAccessRestrictionsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2401,13 +2473,10 @@ func encodeReposSetUserAccessRestrictionsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2416,12 +2485,14 @@ func encodeReposTransferRequest(
 	req *ReposTransferReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2435,13 +2506,10 @@ func encodeReposUpdateRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2450,12 +2518,14 @@ func encodeReposUpdateBranchProtectionRequest(
 	req *ReposUpdateBranchProtectionReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2464,12 +2534,14 @@ func encodeReposUpdateCommitCommentRequest(
 	req *ReposUpdateCommitCommentReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2483,13 +2555,10 @@ func encodeReposUpdateInvitationRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2503,13 +2572,10 @@ func encodeReposUpdatePullRequestReviewProtectionRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2523,13 +2589,10 @@ func encodeReposUpdateReleaseRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2543,13 +2606,10 @@ func encodeReposUpdateReleaseAssetRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2563,13 +2623,10 @@ func encodeReposUpdateStatusCheckProtectionRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2583,13 +2640,10 @@ func encodeReposUpdateWebhookRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2603,13 +2657,10 @@ func encodeReposUpdateWebhookConfigForRepoRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2618,6 +2669,9 @@ func encodeReposUploadReleaseAssetRequest(
 	req *ReposUploadReleaseAssetReqWithContentType,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	contentType := req.ContentType
 	if contentType != "" && !ht.MatchContentType("*/*", contentType) {
 		return errors.Errorf("%q does not match mask %q", contentType, "*/*")
@@ -2634,12 +2688,14 @@ func encodeScimProvisionAndInviteUserRequest(
 	req *ScimProvisionAndInviteUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2648,12 +2704,14 @@ func encodeScimSetInformationForProvisionedUserRequest(
 	req *ScimSetInformationForProvisionedUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2662,12 +2720,14 @@ func encodeScimUpdateAttributeForUserRequest(
 	req *ScimUpdateAttributeForUserReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2676,12 +2736,14 @@ func encodeSecretScanningUpdateAlertRequest(
 	req *SecretScanningUpdateAlertReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2695,13 +2757,10 @@ func encodeTeamsAddOrUpdateMembershipForUserInOrgRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2715,13 +2774,10 @@ func encodeTeamsAddOrUpdateMembershipForUserLegacyRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2735,13 +2791,10 @@ func encodeTeamsAddOrUpdateProjectPermissionsInOrgRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2755,13 +2808,10 @@ func encodeTeamsAddOrUpdateProjectPermissionsLegacyRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2775,13 +2825,10 @@ func encodeTeamsAddOrUpdateRepoPermissionsInOrgRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2795,13 +2842,10 @@ func encodeTeamsAddOrUpdateRepoPermissionsLegacyRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2810,12 +2854,14 @@ func encodeTeamsCreateRequest(
 	req *TeamsCreateReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2824,12 +2870,14 @@ func encodeTeamsCreateDiscussionCommentInOrgRequest(
 	req *TeamsCreateDiscussionCommentInOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2838,12 +2886,14 @@ func encodeTeamsCreateDiscussionCommentLegacyRequest(
 	req *TeamsCreateDiscussionCommentLegacyReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2852,12 +2902,14 @@ func encodeTeamsCreateDiscussionInOrgRequest(
 	req *TeamsCreateDiscussionInOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2866,12 +2918,14 @@ func encodeTeamsCreateDiscussionLegacyRequest(
 	req *TeamsCreateDiscussionLegacyReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2880,12 +2934,14 @@ func encodeTeamsCreateOrUpdateIdpGroupConnectionsInOrgRequest(
 	req *TeamsCreateOrUpdateIdpGroupConnectionsInOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2894,12 +2950,14 @@ func encodeTeamsCreateOrUpdateIdpGroupConnectionsLegacyRequest(
 	req *TeamsCreateOrUpdateIdpGroupConnectionsLegacyReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2908,12 +2966,14 @@ func encodeTeamsUpdateDiscussionCommentInOrgRequest(
 	req *TeamsUpdateDiscussionCommentInOrgReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2922,12 +2982,14 @@ func encodeTeamsUpdateDiscussionCommentLegacyRequest(
 	req *TeamsUpdateDiscussionCommentLegacyReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2941,13 +3003,10 @@ func encodeTeamsUpdateDiscussionInOrgRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2961,13 +3020,10 @@ func encodeTeamsUpdateDiscussionLegacyRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2981,13 +3037,10 @@ func encodeTeamsUpdateInOrgRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2996,12 +3049,14 @@ func encodeTeamsUpdateLegacyRequest(
 	req *TeamsUpdateLegacyReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3015,13 +3070,10 @@ func encodeUsersAddEmailForAuthenticatedRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3030,12 +3082,14 @@ func encodeUsersCreateGpgKeyForAuthenticatedRequest(
 	req *UsersCreateGpgKeyForAuthenticatedReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3044,12 +3098,14 @@ func encodeUsersCreatePublicSSHKeyForAuthenticatedRequest(
 	req *UsersCreatePublicSSHKeyForAuthenticatedReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3063,13 +3119,10 @@ func encodeUsersDeleteEmailForAuthenticatedRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3078,12 +3131,14 @@ func encodeUsersSetPrimaryEmailVisibilityForAuthenticatedRequest(
 	req *UsersSetPrimaryEmailVisibilityForAuthenticatedReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3097,13 +3152,10 @@ func encodeUsersUpdateAuthenticatedRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }

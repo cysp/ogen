@@ -3,8 +3,9 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
 )
 
@@ -4025,13 +4026,13 @@ func (s *DeleteModelResponse) SetDeleted(val bool) {
 	s.Deleted = val
 }
 
-type Engine jx.Raw
+type Engine jsontext.Value
 
-type FineTune jx.Raw
+type FineTune jsontext.Value
 
-type FineTuneEvent jx.Raw
+type FineTuneEvent jsontext.Value
 
-type ImagesResponse jx.Raw
+type ImagesResponse jsontext.Value
 
 // Ref: #/components/schemas/ListEnginesResponse
 type ListEnginesResponse struct {
@@ -4163,9 +4164,9 @@ func (s *ListModelsResponse) SetData(val []Model) {
 	s.Data = val
 }
 
-type Model jx.Raw
+type Model jsontext.Value
 
-type OpenAIFile jx.Raw
+type OpenAIFile jsontext.Value
 
 // NewOptBool returns new OptBool with value set to v.
 func NewOptBool(v bool) OptBool {
@@ -4674,16 +4675,16 @@ func (o OptMultipartFile) Or(d ht.MultipartFile) ht.MultipartFile {
 }
 
 // NewOptNilAnyArray returns new OptNilAnyArray with value set to v.
-func NewOptNilAnyArray(v []jx.Raw) OptNilAnyArray {
+func NewOptNilAnyArray(v []jsontext.Value) OptNilAnyArray {
 	return OptNilAnyArray{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptNilAnyArray is optional nullable []jx.Raw.
+// OptNilAnyArray is optional nullable []jsontext.Value.
 type OptNilAnyArray struct {
-	Value []jx.Raw
+	Value []jsontext.Value
 	Set   bool
 	Null  bool
 }
@@ -4693,14 +4694,14 @@ func (o OptNilAnyArray) IsSet() bool { return o.Set }
 
 // Reset unsets value.
 func (o *OptNilAnyArray) Reset() {
-	var v []jx.Raw
+	var v []jsontext.Value
 	o.Value = v
 	o.Set = false
 	o.Null = false
 }
 
 // SetTo sets value to v.
-func (o *OptNilAnyArray) SetTo(v []jx.Raw) {
+func (o *OptNilAnyArray) SetTo(v []jsontext.Value) {
 	o.Set = true
 	o.Null = false
 	o.Value = v
@@ -4713,7 +4714,7 @@ func (o OptNilAnyArray) IsNull() bool { return o.Null }
 func (o *OptNilAnyArray) SetToNull() {
 	o.Set = true
 	o.Null = true
-	var v []jx.Raw
+	var v []jsontext.Value
 	o.Value = v
 }
 
@@ -4723,7 +4724,7 @@ func (o OptNilAnyArray) IsEmpty() bool {
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptNilAnyArray) Get() (v []jx.Raw, ok bool) {
+func (o OptNilAnyArray) Get() (v []jsontext.Value, ok bool) {
 	if o.Null {
 		return v, false
 	}
@@ -4734,7 +4735,7 @@ func (o OptNilAnyArray) Get() (v []jx.Raw, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptNilAnyArray) Or(d []jx.Raw) []jx.Raw {
+func (o OptNilAnyArray) Or(d []jsontext.Value) []jsontext.Value {
 	if v, ok := o.Get(); ok {
 		return v
 	}

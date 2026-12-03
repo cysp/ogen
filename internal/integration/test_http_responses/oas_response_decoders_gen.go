@@ -4,14 +4,17 @@ package api
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
 	"net/http"
+	"strings"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/uri"
 	"github.com/ogen-go/ogen/validate"
@@ -154,14 +157,14 @@ func decodeCombinedResponse(resp *http.Response) (res CombinedRes, _ error) {
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CombinedOK
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -192,16 +195,14 @@ func decodeCombinedResponse(resp *http.Response) (res CombinedRes, _ error) {
 				if err != nil {
 					return res, err
 				}
-				d := jx.DecodeBytes(buf)
+				d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 				var response int
 				if err := func() error {
-					v, err := d.Int()
-					response = int(v)
-					if err != nil {
+					if err := jsoncodec.ReadNonNull(d, &response); err != nil {
 						return err
 					}
-					if err := d.Skip(); err != io.EOF {
+					if err := d.SkipValue(); err != io.EOF {
 						return errors.New("unexpected trailing data")
 					}
 					return nil
@@ -238,16 +239,14 @@ func decodeCombinedResponse(resp *http.Response) (res CombinedRes, _ error) {
 				if err != nil {
 					return res, err
 				}
-				d := jx.DecodeBytes(buf)
+				d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 				var response bool
 				if err := func() error {
-					v, err := d.Bool()
-					response = bool(v)
-					if err != nil {
+					if err := jsoncodec.ReadNonNull(d, &response); err != nil {
 						return err
 					}
-					if err := d.Skip(); err != io.EOF {
+					if err := d.SkipValue(); err != io.EOF {
 						return errors.New("unexpected trailing data")
 					}
 					return nil
@@ -284,16 +283,16 @@ func decodeCombinedResponse(resp *http.Response) (res CombinedRes, _ error) {
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response []string
 			if err := func() error {
+
 				response = make([]string, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem string
-					v, err := d.Str()
-					elem = string(v)
-					if err != nil {
+
+					if err := jsoncodec.ReadNonNull(d, &elem); err != nil {
 						return err
 					}
 					response = append(response, elem)
@@ -301,7 +300,7 @@ func decodeCombinedResponse(resp *http.Response) (res CombinedRes, _ error) {
 				}); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -575,17 +574,16 @@ func decodeHeadersJSONResponse(resp *http.Response) (res *HeadersJSONOK, _ error
 						if err != nil {
 							return err
 						}
-						if err := func(d *jx.Decoder) error {
-							v, err := d.RawAppend(nil)
-							wrapper.XJSONCustomHeader = jx.Raw(v)
-							if err != nil {
+						{
+							d := jsontext.NewDecoder(strings.NewReader(val))
+							if err := jsonv2.UnmarshalDecode(d, &wrapper.XJSONCustomHeader); err != nil {
 								return err
 							}
+							if err := d.SkipValue(); err != io.EOF {
+								return errors.New("unexpected trailing data")
+							}
 							return nil
-						}(jx.DecodeStr(val)); err != nil {
-							return err
 						}
-						return nil
 					}); err != nil {
 						return err
 					}
@@ -610,15 +608,16 @@ func decodeHeadersJSONResponse(resp *http.Response) (res *HeadersJSONOK, _ error
 						if err != nil {
 							return err
 						}
-						if err := func(d *jx.Decoder) error {
-							if err := wrapper.XJSONHeader.Decode(d); err != nil {
+						{
+							d := jsontext.NewDecoder(strings.NewReader(val))
+							if err := jsonv2.UnmarshalDecode(d, &wrapper.XJSONHeader); err != nil {
 								return err
 							}
+							if err := d.SkipValue(); err != io.EOF {
+								return errors.New("unexpected trailing data")
+							}
 							return nil
-						}(jx.DecodeStr(val)); err != nil {
-							return err
 						}
-						return nil
 					}); err != nil {
 						return err
 					}
@@ -707,14 +706,14 @@ func decodeIntersectPatternCodeResponse(resp *http.Response) (res IntersectPatte
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response IntersectPatternCodeOKApplicationJSON
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -745,16 +744,14 @@ func decodeIntersectPatternCodeResponse(resp *http.Response) (res IntersectPatte
 				if err != nil {
 					return res, err
 				}
-				d := jx.DecodeBytes(buf)
+				d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 				var response int
 				if err := func() error {
-					v, err := d.Int()
-					response = int(v)
-					if err != nil {
+					if err := jsoncodec.ReadNonNull(d, &response); err != nil {
 						return err
 					}
-					if err := d.Skip(); err != io.EOF {
+					if err := d.SkipValue(); err != io.EOF {
 						return errors.New("unexpected trailing data")
 					}
 					return nil
@@ -796,14 +793,14 @@ func decodeMultipleGenericResponsesResponse(resp *http.Response) (res MultipleGe
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response NilInt
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -831,14 +828,14 @@ func decodeMultipleGenericResponsesResponse(resp *http.Response) (res MultipleGe
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response NilString
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -998,14 +995,14 @@ func decodeStreamJSONResponse(resp *http.Response) (res StreamJSONRes, _ error) 
 		}
 		switch {
 		case ct == "application/json":
-			d := jx.Decode(resp.Body, -1)
+			d := jsontext.NewDecoder(resp.Body)
 
 			var response QueryData
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -1037,14 +1034,14 @@ func decodeStreamJSONResponse(resp *http.Response) (res StreamJSONRes, _ error) 
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response Error
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil

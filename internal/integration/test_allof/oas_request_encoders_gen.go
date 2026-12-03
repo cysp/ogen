@@ -4,27 +4,30 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"mime"
 	"mime/multipart"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodeAllOfWithSiblingExtensionsRequest(
 	req *AllOfWithSiblingExtensionsReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -33,12 +36,14 @@ func encodeAllOfWithSiblingPropertiesRequest(
 	req *AllOfWithSiblingPropertiesReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -47,12 +52,14 @@ func encodeMultiAllOfWithSiblingPropertiesRequest(
 	req *MultiAllOfWithSiblingPropertiesReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -62,11 +69,10 @@ func encodeNullableStringsRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -75,12 +81,14 @@ func encodeObjectsWithConflictingArrayPropertyRequest(
 	req *ObjectsWithConflictingArrayPropertyReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -89,12 +97,14 @@ func encodeObjectsWithConflictingPropertiesRequest(
 	req *ObjectsWithConflictingPropertiesReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -108,15 +118,20 @@ func encodeReferencedAllOfNullableRequest(
 		// Empty body case.
 		return nil
 	case *ReferencedAllOfNullable:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *ReferencedAllOfNullableMultipart:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "multipart/form-data"
 		request := req
 
@@ -133,13 +148,14 @@ func encodeReferencedAllOfNullableRequest(
 				Explode: true,
 			}
 			if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-				var enc jx.Encoder
-				func(e *jx.Encoder) {
-					if request.Location.Set {
-						request.Location.Encode(e)
-					}
-				}(&enc)
-				return e.EncodeValue(string(enc.Bytes()))
+				if !request.Location.Set {
+					return nil
+				}
+				encoded, err := jsonv2.Marshal(request.Location)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(string(encoded))
 			}); err != nil {
 				return errors.Wrap(err, "encode query")
 			}
@@ -152,13 +168,14 @@ func encodeReferencedAllOfNullableRequest(
 				Explode: true,
 			}
 			if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-				var enc jx.Encoder
-				func(e *jx.Encoder) {
-					if request.AllOfLocation.Set {
-						request.AllOfLocation.Encode(e)
-					}
-				}(&enc)
-				return e.EncodeValue(string(enc.Bytes()))
+				if !request.AllOfLocation.Set {
+					return nil
+				}
+				encoded, err := jsonv2.Marshal(request.AllOfLocation)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(string(encoded))
 			}); err != nil {
 				return errors.Wrap(err, "encode query")
 			}
@@ -171,13 +188,14 @@ func encodeReferencedAllOfNullableRequest(
 				Explode: true,
 			}
 			if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-				var enc jx.Encoder
-				func(e *jx.Encoder) {
-					if request.NullableAllOfLocation.Set {
-						request.NullableAllOfLocation.Encode(e)
-					}
-				}(&enc)
-				return e.EncodeValue(string(enc.Bytes()))
+				if !request.NullableAllOfLocation.Set {
+					return nil
+				}
+				encoded, err := jsonv2.Marshal(request.NullableAllOfLocation)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(string(encoded))
 			}); err != nil {
 				return errors.Wrap(err, "encode query")
 			}
@@ -201,15 +219,20 @@ func encodeReferencedAllofRequest(
 ) error {
 	switch req := req.(type) {
 	case *Robot:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *RobotMultipart:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "multipart/form-data"
 		request := req
 
@@ -237,7 +260,7 @@ func encodeReferencedAllofRequest(
 				Explode: true,
 			}
 			if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-				return e.EncodeValue(conv.UUIDToString(request.ID))
+				return e.EncodeValue(conv.UUIDOfToString(request.ID))
 			}); err != nil {
 				return errors.Wrap(err, "encode query")
 			}
@@ -250,11 +273,11 @@ func encodeReferencedAllofRequest(
 				Explode: true,
 			}
 			if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-				var enc jx.Encoder
-				func(e *jx.Encoder) {
-					request.Location.Encode(e)
-				}(&enc)
-				return e.EncodeValue(string(enc.Bytes()))
+				encoded, err := jsonv2.Marshal(request.Location)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(string(encoded))
 			}); err != nil {
 				return errors.Wrap(err, "encode query")
 			}
@@ -281,15 +304,20 @@ func encodeReferencedAllofOptionalRequest(
 		// Empty body case.
 		return nil
 	case *Robot:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *RobotMultipart:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "multipart/form-data"
 		request := req
 
@@ -317,7 +345,7 @@ func encodeReferencedAllofOptionalRequest(
 				Explode: true,
 			}
 			if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-				return e.EncodeValue(conv.UUIDToString(request.ID))
+				return e.EncodeValue(conv.UUIDOfToString(request.ID))
 			}); err != nil {
 				return errors.Wrap(err, "encode query")
 			}
@@ -330,11 +358,11 @@ func encodeReferencedAllofOptionalRequest(
 				Explode: true,
 			}
 			if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-				var enc jx.Encoder
-				func(e *jx.Encoder) {
-					request.Location.Encode(e)
-				}(&enc)
-				return e.EncodeValue(string(enc.Bytes()))
+				encoded, err := jsonv2.Marshal(request.Location)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(string(encoded))
 			}); err != nil {
 				return errors.Wrap(err, "encode query")
 			}
@@ -357,11 +385,10 @@ func encodeSimpleIntegerRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Int(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -370,12 +397,14 @@ func encodeSimpleObjectsRequest(
 	req *SimpleObjectsReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -385,11 +414,10 @@ func encodeStringsNotypeRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }

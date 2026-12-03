@@ -4,11 +4,12 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodePostVersionedRequest(
@@ -17,21 +18,25 @@ func encodePostVersionedRequest(
 ) error {
 	switch req := req.(type) {
 	case *V1:
-		const contentType = "application/vnd.ogen+json; version=1"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/vnd.ogen+json; version=1"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *V2:
-		const contentType = "application/vnd.ogen+json; version=2"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/vnd.ogen+json; version=2"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:

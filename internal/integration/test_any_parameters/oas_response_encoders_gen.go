@@ -3,51 +3,64 @@
 package api
 
 import (
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
-	"go.opentelemetry.io/otel/codes"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/trace"
 )
 
 func encodeAnyArrayParamResponse(response *AnyArrayParamOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
-	span.SetStatus(codes.Ok, http.StatusText(200))
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeAnyParamsResponse(response *AnyParamsOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
-	span.SetStatus(codes.Ok, http.StatusText(200))
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeAnyParamsRequiredResponse(response *AnyParamsRequiredOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
-	span.SetStatus(codes.Ok, http.StatusText(200))
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil

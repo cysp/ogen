@@ -3,11 +3,10 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"fmt"
 	"net/url"
 	"time"
-
-	"github.com/go-faster/jx"
 )
 
 // SetFake set fake values.
@@ -1964,8 +1963,8 @@ func (s *AppsCreateFromManifestCreated) SetFake() {
 // SetFake set fake values.
 func (s *AppsCreateFromManifestCreatedAdditional) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -2534,7 +2533,7 @@ func (s *AuditLogEvent) SetFake() {
 		{
 			s.Config = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -2546,7 +2545,7 @@ func (s *AuditLogEvent) SetFake() {
 		{
 			s.ConfigWas = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -2583,7 +2582,7 @@ func (s *AuditLogEvent) SetFake() {
 		{
 			s.Events = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -2595,7 +2594,7 @@ func (s *AuditLogEvent) SetFake() {
 		{
 			s.EventsWere = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -2717,8 +2716,8 @@ func (s *AuditLogEventActorLocation) SetFake() {
 // SetFake set fake values.
 func (s *AuditLogEventData) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -3029,7 +3028,7 @@ func (s *BaseGist) SetFake() {
 		{
 			s.Forks = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -3041,7 +3040,7 @@ func (s *BaseGist) SetFake() {
 		{
 			s.History = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -4413,8 +4412,8 @@ func (s *ChecksCreateReqSum0) SetFake() {
 // SetFake set fake values.
 func (s *ChecksCreateReqSum0Additional) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -4443,8 +4442,8 @@ func (s *ChecksCreateReqSum1) SetFake() {
 // SetFake set fake values.
 func (s *ChecksCreateReqSum1Additional) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -6988,8 +6987,8 @@ func (s *DeploymentPayload) SetFake() {
 // SetFake set fake values.
 func (s *DeploymentPayload0) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -9400,7 +9399,7 @@ func (s *GistSimpleForkOf) SetFake() {
 		{
 			s.Forks = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -9412,7 +9411,7 @@ func (s *GistSimpleForkOf) SetFake() {
 		{
 			s.History = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -10584,7 +10583,7 @@ func (s *GpgKeySubkeysItem) SetFake() {
 		{
 			s.Emails = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -10596,7 +10595,7 @@ func (s *GpgKeySubkeysItem) SetFake() {
 		{
 			s.Subkeys = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -10966,8 +10965,8 @@ func (s *HookDeliveryRequest) SetFake() {
 // SetFake set fake values.
 func (s *HookDeliveryRequestHeaders) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -10977,8 +10976,8 @@ func (s *HookDeliveryRequestHeaders) SetFake() {
 // SetFake set fake values.
 func (s *HookDeliveryRequestPayload) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -11002,8 +11001,8 @@ func (s *HookDeliveryResponse) SetFake() {
 // SetFake set fake values.
 func (s *HookDeliveryResponseHeaders) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -14143,7 +14142,7 @@ func (s *Migration) SetFake() {
 		{
 			s.Exclude = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -21781,7 +21780,7 @@ func (s *PackageVersionMetadataContainer) SetFake() {
 		{
 			s.Tags = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -21797,7 +21796,7 @@ func (s *PackageVersionMetadataDocker) SetFake() {
 		{
 			s.Tag = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -22509,7 +22508,7 @@ func (s *PagesHTTPSCertificate) SetFake() {
 		{
 			s.Domains = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -29180,8 +29179,8 @@ func (s *ReposCreateDeploymentReqPayload) SetFake() {
 // SetFake set fake values.
 func (s *ReposCreateDeploymentReqPayload0) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -29254,8 +29253,8 @@ func (s *ReposCreateDispatchEventReq) SetFake() {
 // SetFake set fake values.
 func (s *ReposCreateDispatchEventReqClientPayload) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem

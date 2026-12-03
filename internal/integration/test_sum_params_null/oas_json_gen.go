@@ -3,31 +3,50 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"math/bits"
 	"strconv"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/validate"
 )
 
-// Encode implements json.Marshaler.
-func (s *SearchOK) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *SearchOK) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *SearchOK) encodeFields(e *jx.Encoder) {
+func (s *SearchOK) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("type")
-		e.Str(s.Type)
+
+		if err := e.WriteToken(jsontext.String("type")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Type); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("value")
-		e.Str(s.Value)
+
+		if err := e.WriteToken(jsontext.String("value")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Value); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfSearchOK = [2]string{
@@ -35,45 +54,46 @@ var jsonFieldsNameOfSearchOK = [2]string{
 	1: "value",
 }
 
-// Decode decodes SearchOK from json.
-func (s *SearchOK) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *SearchOK) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode SearchOK to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "type":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Type); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
+				return err
 			}
 		case "value":
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Value = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Value); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"value\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode SearchOK")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -109,17 +129,4 @@ func (s *SearchOK) Decode(d *jx.Decoder) error {
 	}
 
 	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *SearchOK) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *SearchOK) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
 }

@@ -3,7 +3,10 @@
 package api
 
 import (
+	"bytes"
 	"context"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"iter"
 	"net/http"
@@ -12,8 +15,7 @@ import (
 	"time"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
-	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/sse"
 )
 
@@ -234,13 +236,17 @@ func (s *DataOnlyOK) All(ctx context.Context,
 func (s *DataOnlyOK) decodeEvent(raw sse.Event,
 ) (DataOnlyOKEvent, error) {
 	var data Message
-	buf := []byte(raw.Data)
-	d := jx.DecodeBytes(buf)
+	buf, err := raw.JSONData(false)
+	if err != nil {
+		var event DataOnlyOKEvent
+		return event, err
+	}
+	d := jsontext.NewDecoder(bytes.NewReader(buf))
 	if err := func() error {
-		if err := data.Decode(d); err != nil {
+		if err := jsonv2.UnmarshalDecode(d, &data); err != nil {
 			return err
 		}
-		if err := d.Skip(); err != io.EOF {
+		if err := d.SkipValue(); err != io.EOF {
 			return errors.New("unexpected trailing data")
 		}
 		return nil
@@ -810,21 +816,19 @@ func (s *DataOnlyTimeOK) All(ctx context.Context,
 func (s *DataOnlyTimeOK) decodeEvent(raw sse.Event,
 ) (DataOnlyTimeOKEvent, error) {
 	var data time.Time
-	buf := []byte(raw.Data)
-	if !jx.Valid(buf) {
-		e := jx.GetEncoder()
-		e.Str(raw.Data)
-		buf = append([]byte(nil), e.Bytes()...)
-		jx.PutEncoder(e)
+	buf, err := raw.JSONData(true)
+	if err != nil {
+		var event DataOnlyTimeOKEvent
+		return event, err
 	}
-	d := jx.DecodeBytes(buf)
+	d := jsontext.NewDecoder(bytes.NewReader(buf))
 	if err := func() error {
-		v, err := json.DecodeDateTime(d)
-		data = v
+		v, err := jsoncodec.DecodeDateTime(d)
 		if err != nil {
 			return err
 		}
-		if err := d.Skip(); err != io.EOF {
+		data = v
+		if err := d.SkipValue(); err != io.EOF {
 			return errors.New("unexpected trailing data")
 		}
 		return nil
@@ -1289,48 +1293,19 @@ func (s *FullEventsOK) All(ctx context.Context,
 
 func (s *FullEventsOK) decodeEvent(raw sse.Event,
 ) (FullEventsOKEvent, error) {
-	e := jx.GetEncoder()
-	e.ObjStart()
-	e.FieldStart("id")
-	e.Str(raw.ID)
-	e.FieldStart("event")
-	e.Str(raw.Type)
-	e.FieldStart("data")
+	var event FullEventsOKEvent
+	acceptsString := true
 	switch raw.Type {
 	case "event_a":
-		e.Raw([]byte(raw.Data))
+		acceptsString = false
 	case "event_b":
-		if jx.Valid([]byte(raw.Data)) {
-			e.Raw([]byte(raw.Data))
-		} else {
-			e.Str(raw.Data)
-		}
-	default:
-		if jx.Valid([]byte(raw.Data)) {
-			e.Raw([]byte(raw.Data))
-		} else {
-			e.Str(raw.Data)
-		}
+		acceptsString = true
 	}
-	if raw.Retry != nil {
-		e.FieldStart("retry")
-		e.Int(int((*raw.Retry) / time.Millisecond))
+	buf, err := raw.JSONEnvelope(acceptsString)
+	if err != nil {
+		return event, err
 	}
-	e.ObjEnd()
-	buf := e.Bytes()
-	jx.PutEncoder(e)
-
-	d := jx.DecodeBytes(buf)
-	var event FullEventsOKEvent
-	if err := func() error {
-		if err := event.Decode(d); err != nil {
-			return err
-		}
-		if err := d.Skip(); err != io.EOF {
-			return errors.New("unexpected trailing data")
-		}
-		return nil
-	}(); err != nil {
+	if err := jsonv2.Unmarshal(buf, &event); err != nil {
 		return event, err
 	}
 	if err := func() error {
@@ -1744,13 +1719,17 @@ func (s *OptionalStreamOK) All(ctx context.Context,
 func (s *OptionalStreamOK) decodeEvent(raw sse.Event,
 ) (OptionalStreamOKEvent, error) {
 	var data Message
-	buf := []byte(raw.Data)
-	d := jx.DecodeBytes(buf)
+	buf, err := raw.JSONData(false)
+	if err != nil {
+		var event OptionalStreamOKEvent
+		return event, err
+	}
+	d := jsontext.NewDecoder(bytes.NewReader(buf))
 	if err := func() error {
-		if err := data.Decode(d); err != nil {
+		if err := jsonv2.UnmarshalDecode(d, &data); err != nil {
 			return err
 		}
-		if err := d.Skip(); err != io.EOF {
+		if err := d.SkipValue(); err != io.EOF {
 			return errors.New("unexpected trailing data")
 		}
 		return nil
@@ -2045,13 +2024,17 @@ func (s *WithHeadersOK) All(ctx context.Context,
 func (s *WithHeadersOK) decodeEvent(raw sse.Event,
 ) (WithHeadersOKEvent, error) {
 	var data Message
-	buf := []byte(raw.Data)
-	d := jx.DecodeBytes(buf)
+	buf, err := raw.JSONData(false)
+	if err != nil {
+		var event WithHeadersOKEvent
+		return event, err
+	}
+	d := jsontext.NewDecoder(bytes.NewReader(buf))
 	if err := func() error {
-		if err := data.Decode(d); err != nil {
+		if err := jsonv2.UnmarshalDecode(d, &data); err != nil {
 			return err
 		}
-		if err := d.Skip(); err != io.EOF {
+		if err := d.SkipValue(); err != io.EOF {
 			return errors.New("unexpected trailing data")
 		}
 		return nil

@@ -17,10 +17,11 @@ import (
 )
 
 var regexMap = map[string]ogenregex.Regexp{
-	"^\\d-\\d$":    ogenregex.MustCompile("^\\d-\\d$"),
-	"^variant3_.*": ogenregex.MustCompile("^variant3_.*"),
-	"foo.*":        ogenregex.MustCompile("foo.*"),
-	"string_.*":    ogenregex.MustCompile("string_.*"),
+	"^\\d-\\d$":          ogenregex.MustCompile("^\\d-\\d$"),
+	"^variant3_.*":       ogenregex.MustCompile("^variant3_.*"),
+	"^variant3_overlap$": ogenregex.MustCompile("^variant3_overlap$"),
+	"foo.*":              ogenregex.MustCompile("foo.*"),
+	"string_.*":          ogenregex.MustCompile("string_.*"),
 }
 var ratMap = map[string]*big.Rat{
 	"10": func() *big.Rat {

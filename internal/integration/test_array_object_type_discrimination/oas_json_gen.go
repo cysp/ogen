@@ -3,35 +3,59 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"math/bits"
 	"strconv"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/validate"
 )
 
-// Encode implements json.Marshaler.
-func (s *CollectionResource) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *CollectionResource) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *CollectionResource) encodeFields(e *jx.Encoder) {
+func (s *CollectionResource) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("name")
-		e.Str(s.Name)
-	}
-	{
-		e.FieldStart("items")
-		e.ArrStart()
-		for _, elem := range s.Items {
-			e.Str(elem)
+
+		if err := e.WriteToken(jsontext.String("name")); err != nil {
+			return err
 		}
-		e.ArrEnd()
+
+		if err := jsonv2.MarshalEncode(e, s.Name); err != nil {
+			return err
+		}
 	}
+	{
+
+		if err := e.WriteToken(jsontext.String("items")); err != nil {
+			return err
+		}
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range s.Items {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 var jsonFieldsNameOfCollectionResource = [2]string{
@@ -39,36 +63,36 @@ var jsonFieldsNameOfCollectionResource = [2]string{
 	1: "items",
 }
 
-// Decode decodes CollectionResource from json.
-func (s *CollectionResource) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *CollectionResource) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode CollectionResource to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "name":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Name); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
+				return err
 			}
 		case "items":
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
+
 				s.Items = make([]string, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem string
-					v, err := d.Str()
-					elem = string(v)
-					if err != nil {
+
+					if err := jsoncodec.ReadNonNull(d, &elem); err != nil {
 						return err
 					}
 					s.Items = append(s.Items, elem)
@@ -78,14 +102,17 @@ func (s *CollectionResource) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"items\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode CollectionResource")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -123,92 +150,103 @@ func (s *CollectionResource) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *CollectionResource) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *CollectionResource) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes Resource as json.
-func (s Resource) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s Resource) MarshalJSONTo(e *jsontext.Encoder) error {
 	switch s.Type {
 	case CollectionResourceResource:
-		s.CollectionResource.Encode(e)
+
+		if err := jsonv2.MarshalEncode(e, s.CollectionResource); err != nil {
+			return err
+		}
 	case SingleResourceResource:
-		s.SingleResource.Encode(e)
+
+		if err := jsonv2.MarshalEncode(e, s.SingleResource); err != nil {
+			return err
+		}
+	default:
+		return errors.Errorf("unknown sum variant %q", s.Type)
 	}
+	return nil
 }
 
-func (s Resource) encodeFields(e *jx.Encoder) {
+func (s Resource) encodeFields(e *jsontext.Encoder) error {
 	switch s.Type {
 	case CollectionResourceResource:
-		s.CollectionResource.encodeFields(e)
+		if err := s.CollectionResource.encodeFields(e); err != nil {
+			return err
+		}
 	case SingleResourceResource:
-		s.SingleResource.encodeFields(e)
+		if err := s.SingleResource.encodeFields(e); err != nil {
+			return err
+		}
+	default:
+		return errors.Errorf("unknown sum variant %q", s.Type)
 	}
+	return nil
 }
 
-// Decode decodes Resource from json.
-func (s *Resource) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *Resource) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode Resource to nil")
 	}
 	// Sum type fields.
-	if typ := d.Next(); typ != jx.Object {
+	if typ := jsoncodec.DiscriminatorKind(d); typ != jsontext.KindBeginObject {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
 	var found bool
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-			switch string(key) {
-			case "items":
-				// Multiple variants have this field - use type checking to discriminate
-				typ := d.Next()
-				switch typ {
-				case jx.Array:
-					match := CollectionResourceResource
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
-				case jx.Object:
-					match := SingleResourceResource
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
-				default:
-					// Unknown type for this field
-					return d.Skip()
+	raw, err := d.ReadValue()
+	if err != nil {
+		return err
+	}
+	scan := jsoncodec.Replay(raw, d)
+	if err := jsoncodec.Object(scan, func(key string) error {
+		d := scan
+
+		switch key {
+		case "items":
+			// Multiple variants have this field - use type checking to discriminate
+			typ := jsoncodec.DiscriminatorKind(d)
+			switch typ {
+			case jsontext.KindBeginArray:
+				match := CollectionResourceResource
+				if found && s.Type != match {
+					s.Type = ""
+					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
 				}
+				found = true
+				s.Type = match
+			case jsontext.KindBeginObject:
+				match := SingleResourceResource
+				if found && s.Type != match {
+					s.Type = ""
+					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				}
+				found = true
+				s.Type = match
+			default:
+				// Unknown type for this field
+				return d.SkipValue()
 			}
-			return d.Skip()
-		})
+		}
+		return d.SkipValue()
 	}); err != nil {
-		return errors.Wrap(err, "capture")
+		return err
 	}
 	if !found {
 		return errors.New("unable to detect sum type variant")
 	}
+	d = jsoncodec.Replay(raw, d)
 	switch s.Type {
 	case CollectionResourceResource:
-		if err := s.CollectionResource.Decode(d); err != nil {
+
+		if err := jsonv2.UnmarshalDecode(d, &s.CollectionResource); err != nil {
 			return err
 		}
 	case SingleResourceResource:
-		if err := s.SingleResource.Decode(d); err != nil {
+
+		if err := jsonv2.UnmarshalDecode(d, &s.SingleResource); err != nil {
 			return err
 		}
 	default:
@@ -217,36 +255,40 @@ func (s *Resource) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s Resource) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *Resource) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *SingleResource) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *SingleResource) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *SingleResource) encodeFields(e *jx.Encoder) {
+func (s *SingleResource) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("name")
-		e.Str(s.Name)
+
+		if err := e.WriteToken(jsontext.String("name")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Name); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("items")
-		s.Items.Encode(e)
+
+		if err := e.WriteToken(jsontext.String("items")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Items); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfSingleResource = [2]string{
@@ -254,43 +296,46 @@ var jsonFieldsNameOfSingleResource = [2]string{
 	1: "items",
 }
 
-// Decode decodes SingleResource from json.
-func (s *SingleResource) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *SingleResource) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode SingleResource to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "name":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Name = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Name); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"name\"")
+				return err
 			}
 		case "items":
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				if err := s.Items.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.Items); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"items\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode SingleResource")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -328,36 +373,40 @@ func (s *SingleResource) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *SingleResource) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *SingleResource) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *SingleResourceItems) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *SingleResourceItems) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *SingleResourceItems) encodeFields(e *jx.Encoder) {
+func (s *SingleResourceItems) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("id")
-		e.Str(s.ID)
+
+		if err := e.WriteToken(jsontext.String("id")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.ID); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("count")
-		e.Int(s.Count)
+
+		if err := e.WriteToken(jsontext.String("count")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Count); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfSingleResourceItems = [2]string{
@@ -365,45 +414,46 @@ var jsonFieldsNameOfSingleResourceItems = [2]string{
 	1: "count",
 }
 
-// Decode decodes SingleResourceItems from json.
-func (s *SingleResourceItems) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *SingleResourceItems) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode SingleResourceItems to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "id":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.ID); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"id\"")
+				return err
 			}
 		case "count":
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				v, err := d.Int()
-				s.Count = int(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Count); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"count\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode SingleResourceItems")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -439,17 +489,4 @@ func (s *SingleResourceItems) Decode(d *jx.Decoder) error {
 	}
 
 	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *SingleResourceItems) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *SingleResourceItems) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
 }

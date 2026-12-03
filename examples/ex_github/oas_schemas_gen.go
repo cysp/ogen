@@ -3,12 +3,12 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"io"
 	"net/url"
 	"time"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 )
 
 // Api Overview.
@@ -4837,12 +4837,12 @@ func (s *AppsCreateFromManifestCreated) SetAdditionalProps(val AppsCreateFromMan
 
 func (*AppsCreateFromManifestCreated) appsCreateFromManifestRes() {}
 
-type AppsCreateFromManifestCreatedAdditional map[string]jx.Raw
+type AppsCreateFromManifestCreatedAdditional map[string]jsontext.Value
 
 func (s *AppsCreateFromManifestCreatedAdditional) init() AppsCreateFromManifestCreatedAdditional {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -5792,32 +5792,32 @@ type AuditLogEvent struct {
 	Data          OptAuditLogEventData          `json:"data"`
 	OrgID         OptInt                        `json:"org_id"`
 	// The username of the account being blocked.
-	BlockedUser OptString `json:"blocked_user"`
-	Business    OptString `json:"business"`
-	Config      []jx.Raw  `json:"config"`
-	ConfigWas   []jx.Raw  `json:"config_was"`
-	ContentType OptString `json:"content_type"`
+	BlockedUser OptString        `json:"blocked_user"`
+	Business    OptString        `json:"business"`
+	Config      []jsontext.Value `json:"config"`
+	ConfigWas   []jsontext.Value `json:"config_was"`
+	ContentType OptString        `json:"content_type"`
 	// The time the audit log event was recorded, given as a [Unix timestamp].
 	//
 	// [Unix timestamp]: http://en.wikipedia.org/wiki/Unix_time
 	CreatedAt            OptInt    `json:"created_at"`
 	DeployKeyFingerprint OptString `json:"deploy_key_fingerprint"`
 	// A unique identifier for an audit event.
-	DocumentID          OptString `json:"_document_id"`
-	Emoji               OptString `json:"emoji"`
-	Events              []jx.Raw  `json:"events"`
-	EventsWere          []jx.Raw  `json:"events_were"`
-	Explanation         OptString `json:"explanation"`
-	Fingerprint         OptString `json:"fingerprint"`
-	HookID              OptInt    `json:"hook_id"`
-	LimitedAvailability OptBool   `json:"limited_availability"`
-	Message             OptString `json:"message"`
-	Name                OptString `json:"name"`
-	OldUser             OptString `json:"old_user"`
-	OpensshPublicKey    OptString `json:"openssh_public_key"`
-	Org                 OptString `json:"org"`
-	PreviousVisibility  OptString `json:"previous_visibility"`
-	ReadOnly            OptBool   `json:"read_only"`
+	DocumentID          OptString        `json:"_document_id"`
+	Emoji               OptString        `json:"emoji"`
+	Events              []jsontext.Value `json:"events"`
+	EventsWere          []jsontext.Value `json:"events_were"`
+	Explanation         OptString        `json:"explanation"`
+	Fingerprint         OptString        `json:"fingerprint"`
+	HookID              OptInt           `json:"hook_id"`
+	LimitedAvailability OptBool          `json:"limited_availability"`
+	Message             OptString        `json:"message"`
+	Name                OptString        `json:"name"`
+	OldUser             OptString        `json:"old_user"`
+	OpensshPublicKey    OptString        `json:"openssh_public_key"`
+	Org                 OptString        `json:"org"`
+	PreviousVisibility  OptString        `json:"previous_visibility"`
+	ReadOnly            OptBool          `json:"read_only"`
 	// The name of the repository.
 	Repo OptString `json:"repo"`
 	// The name of the repository.
@@ -5891,12 +5891,12 @@ func (s *AuditLogEvent) GetBusiness() OptString {
 }
 
 // GetConfig returns the value of Config.
-func (s *AuditLogEvent) GetConfig() []jx.Raw {
+func (s *AuditLogEvent) GetConfig() []jsontext.Value {
 	return s.Config
 }
 
 // GetConfigWas returns the value of ConfigWas.
-func (s *AuditLogEvent) GetConfigWas() []jx.Raw {
+func (s *AuditLogEvent) GetConfigWas() []jsontext.Value {
 	return s.ConfigWas
 }
 
@@ -5926,12 +5926,12 @@ func (s *AuditLogEvent) GetEmoji() OptString {
 }
 
 // GetEvents returns the value of Events.
-func (s *AuditLogEvent) GetEvents() []jx.Raw {
+func (s *AuditLogEvent) GetEvents() []jsontext.Value {
 	return s.Events
 }
 
 // GetEventsWere returns the value of EventsWere.
-func (s *AuditLogEvent) GetEventsWere() []jx.Raw {
+func (s *AuditLogEvent) GetEventsWere() []jsontext.Value {
 	return s.EventsWere
 }
 
@@ -6091,12 +6091,12 @@ func (s *AuditLogEvent) SetBusiness(val OptString) {
 }
 
 // SetConfig sets the value of Config.
-func (s *AuditLogEvent) SetConfig(val []jx.Raw) {
+func (s *AuditLogEvent) SetConfig(val []jsontext.Value) {
 	s.Config = val
 }
 
 // SetConfigWas sets the value of ConfigWas.
-func (s *AuditLogEvent) SetConfigWas(val []jx.Raw) {
+func (s *AuditLogEvent) SetConfigWas(val []jsontext.Value) {
 	s.ConfigWas = val
 }
 
@@ -6126,12 +6126,12 @@ func (s *AuditLogEvent) SetEmoji(val OptString) {
 }
 
 // SetEvents sets the value of Events.
-func (s *AuditLogEvent) SetEvents(val []jx.Raw) {
+func (s *AuditLogEvent) SetEvents(val []jsontext.Value) {
 	s.Events = val
 }
 
 // SetEventsWere sets the value of EventsWere.
-func (s *AuditLogEvent) SetEventsWere(val []jx.Raw) {
+func (s *AuditLogEvent) SetEventsWere(val []jsontext.Value) {
 	s.EventsWere = val
 }
 
@@ -6249,12 +6249,12 @@ func (s *AuditLogEventActorLocation) SetCountryName(val OptString) {
 	s.CountryName = val
 }
 
-type AuditLogEventData map[string]jx.Raw
+type AuditLogEventData map[string]jsontext.Value
 
 func (s *AuditLogEventData) init() AuditLogEventData {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -6986,8 +6986,8 @@ type BaseGist struct {
 	CommentsURL url.URL               `json:"comments_url"`
 	Owner       OptSimpleUser         `json:"owner"`
 	Truncated   OptBool               `json:"truncated"`
-	Forks       []jx.Raw              `json:"forks"`
-	History     []jx.Raw              `json:"history"`
+	Forks       []jsontext.Value      `json:"forks"`
+	History     []jsontext.Value      `json:"history"`
 }
 
 // GetURL returns the value of URL.
@@ -7081,12 +7081,12 @@ func (s *BaseGist) GetTruncated() OptBool {
 }
 
 // GetForks returns the value of Forks.
-func (s *BaseGist) GetForks() []jx.Raw {
+func (s *BaseGist) GetForks() []jsontext.Value {
 	return s.Forks
 }
 
 // GetHistory returns the value of History.
-func (s *BaseGist) GetHistory() []jx.Raw {
+func (s *BaseGist) GetHistory() []jsontext.Value {
 	return s.History
 }
 
@@ -7181,12 +7181,12 @@ func (s *BaseGist) SetTruncated(val OptBool) {
 }
 
 // SetForks sets the value of Forks.
-func (s *BaseGist) SetForks(val []jx.Raw) {
+func (s *BaseGist) SetForks(val []jsontext.Value) {
 	s.Forks = val
 }
 
 // SetHistory sets the value of History.
-func (s *BaseGist) SetHistory(val []jx.Raw) {
+func (s *BaseGist) SetHistory(val []jsontext.Value) {
 	s.History = val
 }
 
@@ -10532,12 +10532,12 @@ func (s *ChecksCreateReqSum0) SetAdditionalProps(val ChecksCreateReqSum0Addition
 	s.AdditionalProps = val
 }
 
-type ChecksCreateReqSum0Additional map[string]jx.Raw
+type ChecksCreateReqSum0Additional map[string]jsontext.Value
 
 func (s *ChecksCreateReqSum0Additional) init() ChecksCreateReqSum0Additional {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -10602,12 +10602,12 @@ func (s *ChecksCreateReqSum1) SetAdditionalProps(val ChecksCreateReqSum1Addition
 	s.AdditionalProps = val
 }
 
-type ChecksCreateReqSum1Additional map[string]jx.Raw
+type ChecksCreateReqSum1Additional map[string]jsontext.Value
 
 func (s *ChecksCreateReqSum1Additional) init() ChecksCreateReqSum1Additional {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -11146,7 +11146,7 @@ type CodeScanningAlert struct {
 	URL       AlertURL       `json:"url"`
 	HTMLURL   AlertHTMLURL   `json:"html_url"`
 	// Deprecated: schema marks this property as deprecated.
-	Instances          jx.Raw                              `json:"instances"`
+	Instances          jsontext.Value                      `json:"instances"`
 	InstancesURL       AlertInstancesURL                   `json:"instances_url"`
 	State              CodeScanningAlertState              `json:"state"`
 	DismissedBy        NilNullableSimpleUser               `json:"dismissed_by"`
@@ -11178,7 +11178,7 @@ func (s *CodeScanningAlert) GetHTMLURL() AlertHTMLURL {
 }
 
 // GetInstances returns the value of Instances.
-func (s *CodeScanningAlert) GetInstances() jx.Raw {
+func (s *CodeScanningAlert) GetInstances() jsontext.Value {
 	return s.Instances
 }
 
@@ -11243,7 +11243,7 @@ func (s *CodeScanningAlert) SetHTMLURL(val AlertHTMLURL) {
 }
 
 // SetInstances sets the value of Instances.
-func (s *CodeScanningAlert) SetInstances(val jx.Raw) {
+func (s *CodeScanningAlert) SetInstances(val jsontext.Value) {
 	s.Instances = val
 }
 
@@ -15797,12 +15797,12 @@ func NewStringDeploymentPayload(v string) DeploymentPayload {
 	return s
 }
 
-type DeploymentPayload0 map[string]jx.Raw
+type DeploymentPayload0 map[string]jsontext.Value
 
 func (s *DeploymentPayload0) init() DeploymentPayload0 {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -17590,7 +17590,7 @@ type EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue stru
 	Type                                                                    EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValueType
 	String                                                                  string
 	EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue1 EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue1
-	AnyArray                                                                []jx.Raw
+	AnyArray                                                                []jsontext.Value
 }
 
 // EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValueType is oneOf type of EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue.
@@ -17600,7 +17600,7 @@ type EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValueType 
 const (
 	StringEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue                                                                  EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValueType = "string"
 	EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue1EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValueType = "EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue1"
-	AnyArrayEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue                                                                EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValueType = "[]jx.Raw"
+	AnyArrayEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue                                                                EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValueType = "[]jsontext.Value"
 )
 
 // IsString reports whether EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue is string.
@@ -17613,7 +17613,7 @@ func (s EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue) 
 	return s.Type == EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue1EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue
 }
 
-// IsAnyArray reports whether EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue is []jx.Raw.
+// IsAnyArray reports whether EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue is []jsontext.Value.
 func (s EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue) IsAnyArray() bool {
 	return s.Type == AnyArrayEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue
 }
@@ -17660,22 +17660,22 @@ func NewEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue1E
 	return s
 }
 
-// SetAnyArray sets EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue to []jx.Raw.
-func (s *EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue) SetAnyArray(v []jx.Raw) {
+// SetAnyArray sets EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue to []jsontext.Value.
+func (s *EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue) SetAnyArray(v []jsontext.Value) {
 	s.Type = AnyArrayEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue
 	s.AnyArray = v
 }
 
-// GetAnyArray returns []jx.Raw and true boolean if EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue is []jx.Raw.
-func (s EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue) GetAnyArray() (v []jx.Raw, ok bool) {
+// GetAnyArray returns []jsontext.Value and true boolean if EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue is []jsontext.Value.
+func (s EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue) GetAnyArray() (v []jsontext.Value, ok bool) {
 	if !s.IsAnyArray() {
 		return v, false
 	}
 	return s.AnyArray, true
 }
 
-// NewAnyArrayEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue returns new EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue from []jx.Raw.
-func NewAnyArrayEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue(v []jx.Raw) EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue {
+// NewAnyArrayEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue returns new EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue from []jsontext.Value.
+func NewAnyArrayEnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue(v []jsontext.Value) EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue {
 	var s EnterpriseAdminUpdateAttributeForEnterpriseGroupReqOperationsItemValue
 	s.SetAnyArray(v)
 	return s
@@ -20863,8 +20863,8 @@ type GistSimpleForkOf struct {
 	CommentsURL url.URL                  `json:"comments_url"`
 	Owner       OptNilNullableSimpleUser `json:"owner"`
 	Truncated   OptBool                  `json:"truncated"`
-	Forks       []jx.Raw                 `json:"forks"`
-	History     []jx.Raw                 `json:"history"`
+	Forks       []jsontext.Value         `json:"forks"`
+	History     []jsontext.Value         `json:"history"`
 }
 
 // GetURL returns the value of URL.
@@ -20958,12 +20958,12 @@ func (s *GistSimpleForkOf) GetTruncated() OptBool {
 }
 
 // GetForks returns the value of Forks.
-func (s *GistSimpleForkOf) GetForks() []jx.Raw {
+func (s *GistSimpleForkOf) GetForks() []jsontext.Value {
 	return s.Forks
 }
 
 // GetHistory returns the value of History.
-func (s *GistSimpleForkOf) GetHistory() []jx.Raw {
+func (s *GistSimpleForkOf) GetHistory() []jsontext.Value {
 	return s.History
 }
 
@@ -21058,12 +21058,12 @@ func (s *GistSimpleForkOf) SetTruncated(val OptBool) {
 }
 
 // SetForks sets the value of Forks.
-func (s *GistSimpleForkOf) SetForks(val []jx.Raw) {
+func (s *GistSimpleForkOf) SetForks(val []jsontext.Value) {
 	s.Forks = val
 }
 
 // SetHistory sets the value of History.
-func (s *GistSimpleForkOf) SetHistory(val []jx.Raw) {
+func (s *GistSimpleForkOf) SetHistory(val []jsontext.Value) {
 	s.History = val
 }
 
@@ -23464,19 +23464,19 @@ func (s *GpgKeyEmailsItem) SetVerified(val OptBool) {
 }
 
 type GpgKeySubkeysItem struct {
-	ID                OptInt       `json:"id"`
-	PrimaryKeyID      OptInt       `json:"primary_key_id"`
-	KeyID             OptString    `json:"key_id"`
-	PublicKey         OptString    `json:"public_key"`
-	Emails            []jx.Raw     `json:"emails"`
-	Subkeys           []jx.Raw     `json:"subkeys"`
-	CanSign           OptBool      `json:"can_sign"`
-	CanEncryptComms   OptBool      `json:"can_encrypt_comms"`
-	CanEncryptStorage OptBool      `json:"can_encrypt_storage"`
-	CanCertify        OptBool      `json:"can_certify"`
-	CreatedAt         OptString    `json:"created_at"`
-	ExpiresAt         OptNilString `json:"expires_at"`
-	RawKey            OptNilString `json:"raw_key"`
+	ID                OptInt           `json:"id"`
+	PrimaryKeyID      OptInt           `json:"primary_key_id"`
+	KeyID             OptString        `json:"key_id"`
+	PublicKey         OptString        `json:"public_key"`
+	Emails            []jsontext.Value `json:"emails"`
+	Subkeys           []jsontext.Value `json:"subkeys"`
+	CanSign           OptBool          `json:"can_sign"`
+	CanEncryptComms   OptBool          `json:"can_encrypt_comms"`
+	CanEncryptStorage OptBool          `json:"can_encrypt_storage"`
+	CanCertify        OptBool          `json:"can_certify"`
+	CreatedAt         OptString        `json:"created_at"`
+	ExpiresAt         OptNilString     `json:"expires_at"`
+	RawKey            OptNilString     `json:"raw_key"`
 }
 
 // GetID returns the value of ID.
@@ -23500,12 +23500,12 @@ func (s *GpgKeySubkeysItem) GetPublicKey() OptString {
 }
 
 // GetEmails returns the value of Emails.
-func (s *GpgKeySubkeysItem) GetEmails() []jx.Raw {
+func (s *GpgKeySubkeysItem) GetEmails() []jsontext.Value {
 	return s.Emails
 }
 
 // GetSubkeys returns the value of Subkeys.
-func (s *GpgKeySubkeysItem) GetSubkeys() []jx.Raw {
+func (s *GpgKeySubkeysItem) GetSubkeys() []jsontext.Value {
 	return s.Subkeys
 }
 
@@ -23565,12 +23565,12 @@ func (s *GpgKeySubkeysItem) SetPublicKey(val OptString) {
 }
 
 // SetEmails sets the value of Emails.
-func (s *GpgKeySubkeysItem) SetEmails(val []jx.Raw) {
+func (s *GpgKeySubkeysItem) SetEmails(val []jsontext.Value) {
 	s.Emails = val
 }
 
 // SetSubkeys sets the value of Subkeys.
-func (s *GpgKeySubkeysItem) SetSubkeys(val []jx.Raw) {
+func (s *GpgKeySubkeysItem) SetSubkeys(val []jsontext.Value) {
 	s.Subkeys = val
 }
 
@@ -24328,24 +24328,24 @@ func (s *HookDeliveryRequest) SetPayload(val NilHookDeliveryRequestPayload) {
 }
 
 // The request headers sent with the webhook delivery.
-type HookDeliveryRequestHeaders map[string]jx.Raw
+type HookDeliveryRequestHeaders map[string]jsontext.Value
 
 func (s *HookDeliveryRequestHeaders) init() HookDeliveryRequestHeaders {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
 }
 
 // The webhook payload.
-type HookDeliveryRequestPayload map[string]jx.Raw
+type HookDeliveryRequestPayload map[string]jsontext.Value
 
 func (s *HookDeliveryRequestPayload) init() HookDeliveryRequestPayload {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -24379,12 +24379,12 @@ func (s *HookDeliveryResponse) SetPayload(val NilString) {
 }
 
 // The response headers received when the delivery was made.
-type HookDeliveryResponseHeaders map[string]jx.Raw
+type HookDeliveryResponseHeaders map[string]jsontext.Value
 
 func (s *HookDeliveryResponseHeaders) init() HookDeliveryResponseHeaders {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -32404,7 +32404,7 @@ type Migration struct {
 	UpdatedAt            time.Time             `json:"updated_at"`
 	NodeID               string                `json:"node_id"`
 	ArchiveURL           OptURI                `json:"archive_url"`
-	Exclude              []jx.Raw              `json:"exclude"`
+	Exclude              []jsontext.Value      `json:"exclude"`
 }
 
 // GetID returns the value of ID.
@@ -32488,7 +32488,7 @@ func (s *Migration) GetArchiveURL() OptURI {
 }
 
 // GetExclude returns the value of Exclude.
-func (s *Migration) GetExclude() []jx.Raw {
+func (s *Migration) GetExclude() []jsontext.Value {
 	return s.Exclude
 }
 
@@ -32573,7 +32573,7 @@ func (s *Migration) SetArchiveURL(val OptURI) {
 }
 
 // SetExclude sets the value of Exclude.
-func (s *Migration) SetExclude(val []jx.Raw) {
+func (s *Migration) SetExclude(val []jsontext.Value) {
 	s.Exclude = val
 }
 
@@ -65078,30 +65078,30 @@ func (s *PackageVersionMetadata) SetDocker(val OptPackageVersionMetadataDocker) 
 }
 
 type PackageVersionMetadataContainer struct {
-	Tags []jx.Raw `json:"tags"`
+	Tags []jsontext.Value `json:"tags"`
 }
 
 // GetTags returns the value of Tags.
-func (s *PackageVersionMetadataContainer) GetTags() []jx.Raw {
+func (s *PackageVersionMetadataContainer) GetTags() []jsontext.Value {
 	return s.Tags
 }
 
 // SetTags sets the value of Tags.
-func (s *PackageVersionMetadataContainer) SetTags(val []jx.Raw) {
+func (s *PackageVersionMetadataContainer) SetTags(val []jsontext.Value) {
 	s.Tags = val
 }
 
 type PackageVersionMetadataDocker struct {
-	Tag []jx.Raw `json:"tag"`
+	Tag []jsontext.Value `json:"tag"`
 }
 
 // GetTag returns the value of Tag.
-func (s *PackageVersionMetadataDocker) GetTag() []jx.Raw {
+func (s *PackageVersionMetadataDocker) GetTag() []jsontext.Value {
 	return s.Tag
 }
 
 // SetTag sets the value of Tag.
-func (s *PackageVersionMetadataDocker) SetTag(val []jx.Raw) {
+func (s *PackageVersionMetadataDocker) SetTag(val []jsontext.Value) {
 	s.Tag = val
 }
 
@@ -66274,8 +66274,8 @@ type PagesHTTPSCertificate struct {
 	State       PagesHTTPSCertificateState `json:"state"`
 	Description string                     `json:"description"`
 	// Array of the domain set and its alternate name (if it is configured).
-	Domains   []jx.Raw `json:"domains"`
-	ExpiresAt OptDate  `json:"expires_at"`
+	Domains   []jsontext.Value `json:"domains"`
+	ExpiresAt OptDate          `json:"expires_at"`
 }
 
 // GetState returns the value of State.
@@ -66289,7 +66289,7 @@ func (s *PagesHTTPSCertificate) GetDescription() string {
 }
 
 // GetDomains returns the value of Domains.
-func (s *PagesHTTPSCertificate) GetDomains() []jx.Raw {
+func (s *PagesHTTPSCertificate) GetDomains() []jsontext.Value {
 	return s.Domains
 }
 
@@ -66309,7 +66309,7 @@ func (s *PagesHTTPSCertificate) SetDescription(val string) {
 }
 
 // SetDomains sets the value of Domains.
-func (s *PagesHTTPSCertificate) SetDomains(val []jx.Raw) {
+func (s *PagesHTTPSCertificate) SetDomains(val []jsontext.Value) {
 	s.Domains = val
 }
 
@@ -82415,12 +82415,12 @@ func NewStringReposCreateDeploymentReqPayload(v string) ReposCreateDeploymentReq
 	return s
 }
 
-type ReposCreateDeploymentReqPayload0 map[string]jx.Raw
+type ReposCreateDeploymentReqPayload0 map[string]jsontext.Value
 
 func (s *ReposCreateDeploymentReqPayload0) init() ReposCreateDeploymentReqPayload0 {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -82714,12 +82714,12 @@ func (s *ReposCreateDispatchEventReq) SetClientPayload(val OptReposCreateDispatc
 }
 
 // JSON payload with extra information about the webhook event that your action or worklow may use.
-type ReposCreateDispatchEventReqClientPayload map[string]jx.Raw
+type ReposCreateDispatchEventReqClientPayload map[string]jsontext.Value
 
 func (s *ReposCreateDispatchEventReqClientPayload) init() ReposCreateDispatchEventReqClientPayload {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -93202,7 +93202,7 @@ type ScimUserOperationsItemValue struct {
 	Type                         ScimUserOperationsItemValueType
 	String                       string
 	ScimUserOperationsItemValue1 ScimUserOperationsItemValue1
-	AnyArray                     []jx.Raw
+	AnyArray                     []jsontext.Value
 }
 
 // ScimUserOperationsItemValueType is oneOf type of ScimUserOperationsItemValue.
@@ -93212,7 +93212,7 @@ type ScimUserOperationsItemValueType string
 const (
 	StringScimUserOperationsItemValue                       ScimUserOperationsItemValueType = "string"
 	ScimUserOperationsItemValue1ScimUserOperationsItemValue ScimUserOperationsItemValueType = "ScimUserOperationsItemValue1"
-	AnyArrayScimUserOperationsItemValue                     ScimUserOperationsItemValueType = "[]jx.Raw"
+	AnyArrayScimUserOperationsItemValue                     ScimUserOperationsItemValueType = "[]jsontext.Value"
 )
 
 // IsString reports whether ScimUserOperationsItemValue is string.
@@ -93225,7 +93225,7 @@ func (s ScimUserOperationsItemValue) IsScimUserOperationsItemValue1() bool {
 	return s.Type == ScimUserOperationsItemValue1ScimUserOperationsItemValue
 }
 
-// IsAnyArray reports whether ScimUserOperationsItemValue is []jx.Raw.
+// IsAnyArray reports whether ScimUserOperationsItemValue is []jsontext.Value.
 func (s ScimUserOperationsItemValue) IsAnyArray() bool {
 	return s.Type == AnyArrayScimUserOperationsItemValue
 }
@@ -93272,22 +93272,22 @@ func NewScimUserOperationsItemValue1ScimUserOperationsItemValue(v ScimUserOperat
 	return s
 }
 
-// SetAnyArray sets ScimUserOperationsItemValue to []jx.Raw.
-func (s *ScimUserOperationsItemValue) SetAnyArray(v []jx.Raw) {
+// SetAnyArray sets ScimUserOperationsItemValue to []jsontext.Value.
+func (s *ScimUserOperationsItemValue) SetAnyArray(v []jsontext.Value) {
 	s.Type = AnyArrayScimUserOperationsItemValue
 	s.AnyArray = v
 }
 
-// GetAnyArray returns []jx.Raw and true boolean if ScimUserOperationsItemValue is []jx.Raw.
-func (s ScimUserOperationsItemValue) GetAnyArray() (v []jx.Raw, ok bool) {
+// GetAnyArray returns []jsontext.Value and true boolean if ScimUserOperationsItemValue is []jsontext.Value.
+func (s ScimUserOperationsItemValue) GetAnyArray() (v []jsontext.Value, ok bool) {
 	if !s.IsAnyArray() {
 		return v, false
 	}
 	return s.AnyArray, true
 }
 
-// NewAnyArrayScimUserOperationsItemValue returns new ScimUserOperationsItemValue from []jx.Raw.
-func NewAnyArrayScimUserOperationsItemValue(v []jx.Raw) ScimUserOperationsItemValue {
+// NewAnyArrayScimUserOperationsItemValue returns new ScimUserOperationsItemValue from []jsontext.Value.
+func NewAnyArrayScimUserOperationsItemValue(v []jsontext.Value) ScimUserOperationsItemValue {
 	var s ScimUserOperationsItemValue
 	s.SetAnyArray(v)
 	return s

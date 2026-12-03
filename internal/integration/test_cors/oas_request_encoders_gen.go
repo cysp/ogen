@@ -4,11 +4,12 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodeFooPatchRequest(
@@ -27,15 +28,20 @@ func encodeFooPostRequest(
 ) error {
 	switch req := req.(type) {
 	case *FooPostReqApplicationJSON:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *FooPostReqTextPlain:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "text/plain"
 		body := req
 		ht.SetBody(r, body, contentType)

@@ -3,10 +3,10 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"io"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 )
 
 type AnyContentTypeBinaryStringSchemaDefaultDef struct {
@@ -436,12 +436,12 @@ func (s *HeadersDefaultDef) SetStatusCode(val int) {
 
 // HeadersJSONOK is response for HeadersJSON operation.
 type HeadersJSONOK struct {
-	XJSONCustomHeader jx.Raw
+	XJSONCustomHeader jsontext.Value
 	XJSONHeader       User
 }
 
 // GetXJSONCustomHeader returns the value of XJSONCustomHeader.
-func (s *HeadersJSONOK) GetXJSONCustomHeader() jx.Raw {
+func (s *HeadersJSONOK) GetXJSONCustomHeader() jsontext.Value {
 	return s.XJSONCustomHeader
 }
 
@@ -451,7 +451,7 @@ func (s *HeadersJSONOK) GetXJSONHeader() User {
 }
 
 // SetXJSONCustomHeader sets the value of XJSONCustomHeader.
-func (s *HeadersJSONOK) SetXJSONCustomHeader(val jx.Raw) {
+func (s *HeadersJSONOK) SetXJSONCustomHeader(val jsontext.Value) {
 	s.XJSONCustomHeader = val
 }
 

@@ -3,45 +3,76 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"math/bits"
 	"strconv"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/validate"
 )
 
-// Encode implements json.Marshaler.
-func (s *Enums) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *Enums) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *Enums) encodeFields(e *jx.Encoder) {
+func (s *Enums) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("uuid")
-		s.UUID.Encode(e)
+
+		if err := e.WriteToken(jsontext.String("uuid")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.UUID); err != nil {
+			return err
+		}
 	}
 	{
 		if s.IP.Set {
-			e.FieldStart("ip")
-			s.IP.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("ip")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.IP); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.URI.Set {
-			e.FieldStart("uri")
-			s.URI.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("uri")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.URI); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Byte.Set {
-			e.FieldStart("byte")
-			s.Byte.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("byte")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.Byte); err != nil {
+				return err
+			}
 		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfEnums = [4]string{
@@ -51,61 +82,83 @@ var jsonFieldsNameOfEnums = [4]string{
 	3: "byte",
 }
 
-// Decode decodes Enums from json.
-func (s *Enums) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *Enums) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode Enums to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "uuid":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				if err := s.UUID.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.UUID); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"uuid\"")
+				return err
 			}
 		case "ip":
+
 			if err := func() error {
 				s.IP.Reset()
-				if err := s.IP.Decode(d); err != nil {
+				if d.PeekKind() == 'n' {
+					// In an object, the name establishes presence even if the value is null.
+					if err := s.IP.unmarshalPresent(d); err != nil {
+						return err
+					}
+				} else if err := jsonv2.UnmarshalDecode(d, &s.IP); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"ip\"")
+				return err
 			}
 		case "uri":
+
 			if err := func() error {
 				s.URI.Reset()
-				if err := s.URI.Decode(d); err != nil {
+				if d.PeekKind() == 'n' {
+					// In an object, the name establishes presence even if the value is null.
+					if err := s.URI.unmarshalPresent(d); err != nil {
+						return err
+					}
+				} else if err := jsonv2.UnmarshalDecode(d, &s.URI); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"uri\"")
+				return err
 			}
 		case "byte":
+
 			if err := func() error {
 				s.Byte.Reset()
-				if err := s.Byte.Decode(d); err != nil {
+				if d.PeekKind() == 'n' {
+					// In an object, the name establishes presence even if the value is null.
+					if err := s.Byte.unmarshalPresent(d); err != nil {
+						return err
+					}
+				} else if err := jsonv2.UnmarshalDecode(d, &s.Byte); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"byte\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode Enums")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -143,291 +196,164 @@ func (s *Enums) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *Enums) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s EnumsByte) MarshalJSONTo(e *jsontext.Encoder) error {
+	return jsonv2.MarshalEncode(e, string(s))
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *Enums) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes EnumsByte as json.
-func (s EnumsByte) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes EnumsByte from json.
-func (s *EnumsByte) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode EnumsByte to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *EnumsByte) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	var value string
+	if err := jsoncodec.ReadNonNull(d, &value); err != nil {
 		return err
 	}
-	// Try to use constant string.
-	switch EnumsByte(v) {
-	case EnumsByteAGVsbG8:
-		*s = EnumsByteAGVsbG8
-	default:
-		*s = EnumsByte(v)
-	}
-
+	*s = EnumsByte(value)
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s EnumsByte) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s EnumsIP) MarshalJSONTo(e *jsontext.Encoder) error {
+	return jsonv2.MarshalEncode(e, string(s))
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *EnumsByte) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes EnumsIP as json.
-func (s EnumsIP) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes EnumsIP from json.
-func (s *EnumsIP) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode EnumsIP to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *EnumsIP) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	var value string
+	if err := jsoncodec.ReadNonNull(d, &value); err != nil {
 		return err
 	}
-	// Try to use constant string.
-	switch EnumsIP(v) {
-	case EnumsIP127001:
-		*s = EnumsIP127001
-	case EnumsIP1:
-		*s = EnumsIP1
-	default:
-		*s = EnumsIP(v)
-	}
-
+	*s = EnumsIP(value)
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s EnumsIP) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s EnumsURI) MarshalJSONTo(e *jsontext.Encoder) error {
+	return jsonv2.MarshalEncode(e, string(s))
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *EnumsIP) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes EnumsURI as json.
-func (s EnumsURI) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes EnumsURI from json.
-func (s *EnumsURI) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode EnumsURI to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *EnumsURI) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	var value string
+	if err := jsoncodec.ReadNonNull(d, &value); err != nil {
 		return err
 	}
-	// Try to use constant string.
-	switch EnumsURI(v) {
-	case EnumsURIHTTPSExampleCom:
-		*s = EnumsURIHTTPSExampleCom
-	default:
-		*s = EnumsURI(v)
-	}
-
+	*s = EnumsURI(value)
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s EnumsURI) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *EnumsURI) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes EnumsByte as json.
-func (o OptEnumsByte) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptEnumsByte) MarshalJSONTo(e *jsontext.Encoder) error {
 	if !o.Set {
-		return
+		return e.WriteToken(jsontext.Null)
 	}
-	e.Str(string(o.Value))
-}
 
-// Decode decodes EnumsByte from json.
-func (o *OptEnumsByte) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptEnumsByte to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
+	if err := jsonv2.MarshalEncode(e, o.Value); err != nil {
 		return err
 	}
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptEnumsByte) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptEnumsByte) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptEnumsByte{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptEnumsByte) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
+	return o.unmarshalPresent(d)
 }
 
-// Encode encodes EnumsIP as json.
-func (o OptEnumsIP) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes EnumsIP from json.
-func (o *OptEnumsIP) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptEnumsIP to nil")
-	}
+// unmarshalPresent decodes a present property according to its underlying schema.
+func (o *OptEnumsByte) unmarshalPresent(d *jsontext.Decoder) error {
 	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
+
+	if err := jsonv2.UnmarshalDecode(d, &o.Value); err != nil {
 		return err
 	}
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptEnumsIP) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptEnumsIP) MarshalJSONTo(e *jsontext.Encoder) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+
+	if err := jsonv2.MarshalEncode(e, o.Value); err != nil {
+		return err
+	}
+	return nil
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptEnumsIP) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptEnumsIP{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptEnumsIP) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
+	return o.unmarshalPresent(d)
 }
 
-// Encode encodes EnumsURI as json.
-func (o OptEnumsURI) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes EnumsURI from json.
-func (o *OptEnumsURI) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptEnumsURI to nil")
-	}
+// unmarshalPresent decodes a present property according to its underlying schema.
+func (o *OptEnumsIP) unmarshalPresent(d *jsontext.Decoder) error {
 	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
+
+	if err := jsonv2.UnmarshalDecode(d, &o.Value); err != nil {
 		return err
 	}
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptEnumsURI) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptEnumsURI) MarshalJSONTo(e *jsontext.Encoder) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+
+	if err := jsonv2.MarshalEncode(e, o.Value); err != nil {
+		return err
+	}
+	return nil
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptEnumsURI) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptEnumsURI{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptEnumsURI) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
+	return o.unmarshalPresent(d)
 }
 
-// Encode encodes UUIDEnum as json.
-func (s UUIDEnum) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
+// unmarshalPresent decodes a present property according to its underlying schema.
+func (o *OptEnumsURI) unmarshalPresent(d *jsontext.Decoder) error {
+	o.Set = true
 
-// Decode decodes UUIDEnum from json.
-func (s *UUIDEnum) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode UUIDEnum to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
+	if err := jsonv2.UnmarshalDecode(d, &o.Value); err != nil {
 		return err
 	}
-	// Try to use constant string.
-	switch UUIDEnum(v) {
-	case UUIDEnum0b8e3c4e7f0a4a8e9a2b3c1d2e4f5a6b:
-		*s = UUIDEnum0b8e3c4e7f0a4a8e9a2b3c1d2e4f5a6b
-	case UUIDEnum6ba7b8109dad11d180b400c04fd430c8:
-		*s = UUIDEnum6ba7b8109dad11d180b400c04fd430c8
-	default:
-		*s = UUIDEnum(v)
-	}
-
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s UUIDEnum) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s UUIDEnum) MarshalJSONTo(e *jsontext.Encoder) error {
+	return jsonv2.MarshalEncode(e, string(s))
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *UUIDEnum) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *UUIDEnum) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	var value string
+	if err := jsoncodec.ReadNonNull(d, &value); err != nil {
+		return err
+	}
+	*s = UUIDEnum(value)
+	return nil
 }

@@ -3,19 +3,25 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 )
 
 func encodeAnyContentTypeBinaryStringSchemaResponse(response *AnyContentTypeBinaryStringSchemaOKHeaders, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	// Encoding response headers.
 	{
 		h := uri.NewHeaderEncoder(w.Header())
@@ -46,6 +52,9 @@ func encodeAnyContentTypeBinaryStringSchemaResponse(response *AnyContentTypeBina
 }
 
 func encodeAnyContentTypeBinaryStringSchemaDefaultResponse(response *AnyContentTypeBinaryStringSchemaDefaultDefStatusCodeWithHeaders, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	// Encoding response headers.
 	{
 		h := uri.NewHeaderEncoder(w.Header())
@@ -89,18 +98,30 @@ func encodeAnyContentTypeBinaryStringSchemaDefaultResponse(response *AnyContentT
 func encodeCombinedResponse(response CombinedRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *CombinedOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *Combined2XXStatusCode:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response.Response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		code := response.StatusCode
 		if code == 0 {
@@ -112,10 +133,8 @@ func encodeCombinedResponse(response CombinedRes, w http.ResponseWriter, span tr
 			span.SetStatus(codes.Error, http.StatusText(code))
 		}
 
-		e := new(jx.Encoder)
-		e.Int(response.Response)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		if code >= http.StatusInternalServerError {
@@ -124,6 +143,13 @@ func encodeCombinedResponse(response CombinedRes, w http.ResponseWriter, span tr
 		return nil
 
 	case *Combined5XXStatusCode:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response.Response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		code := response.StatusCode
 		if code == 0 {
@@ -135,10 +161,8 @@ func encodeCombinedResponse(response CombinedRes, w http.ResponseWriter, span tr
 			span.SetStatus(codes.Error, http.StatusText(code))
 		}
 
-		e := new(jx.Encoder)
-		e.Bool(response.Response)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		if code >= http.StatusInternalServerError {
@@ -147,6 +171,28 @@ func encodeCombinedResponse(response CombinedRes, w http.ResponseWriter, span tr
 		return nil
 
 	case *CombinedDefStatusCode:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range response.Response {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+			return nil
+		}))
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		code := response.StatusCode
 		if code == 0 {
@@ -158,14 +204,8 @@ func encodeCombinedResponse(response CombinedRes, w http.ResponseWriter, span tr
 			span.SetStatus(codes.Error, http.StatusText(code))
 		}
 
-		e := new(jx.Encoder)
-		e.ArrStart()
-		for _, elem := range response.Response {
-			e.Str(elem)
-		}
-		e.ArrEnd()
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		if code >= http.StatusInternalServerError {
@@ -179,6 +219,9 @@ func encodeCombinedResponse(response CombinedRes, w http.ResponseWriter, span tr
 }
 
 func encodeHeaders200Response(response *Headers200OK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Access-Control-Expose-Headers", "X-Test-Header")
 	// Encoding response headers.
 	{
@@ -204,6 +247,9 @@ func encodeHeaders200Response(response *Headers200OK, w http.ResponseWriter, spa
 func encodeHeadersCombinedResponse(response HeadersCombinedRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *HeadersCombinedOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Access-Control-Expose-Headers", "X-Test-Header")
 		// Encoding response headers.
 		{
@@ -226,6 +272,9 @@ func encodeHeadersCombinedResponse(response HeadersCombinedRes, w http.ResponseW
 		return nil
 
 	case *HeadersCombined4XX:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Access-Control-Expose-Headers", "X-Test-Header")
 		// Encoding response headers.
 		{
@@ -259,6 +308,9 @@ func encodeHeadersCombinedResponse(response HeadersCombinedRes, w http.ResponseW
 		return nil
 
 	case *HeadersCombinedDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Access-Control-Expose-Headers", "X-Test-Header")
 		// Encoding response headers.
 		{
@@ -297,6 +349,9 @@ func encodeHeadersCombinedResponse(response HeadersCombinedRes, w http.ResponseW
 }
 
 func encodeHeadersDefaultResponse(response *HeadersDefaultDef, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Access-Control-Expose-Headers", "X-Test-Header")
 	// Encoding response headers.
 	{
@@ -331,6 +386,9 @@ func encodeHeadersDefaultResponse(response *HeadersDefaultDef, w http.ResponseWr
 }
 
 func encodeHeadersJSONResponse(response *HeadersJSONOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Access-Control-Expose-Headers", "X-Json-Custom-Header,X-Json-Header")
 	// Encoding response headers.
 	{
@@ -342,14 +400,11 @@ func encodeHeadersJSONResponse(response *HeadersJSONOK, w http.ResponseWriter, s
 				Explode: false,
 			}
 			if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-				var enc jx.Encoder
-				func(e *jx.Encoder) {
-
-					if len(response.XJSONCustomHeader) != 0 {
-						e.Raw(response.XJSONCustomHeader)
-					}
-				}(&enc)
-				return e.EncodeValue(string(enc.Bytes()))
+				encoded, err := jsonv2.Marshal(response.XJSONCustomHeader)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(string(encoded))
 			}); err != nil {
 				return errors.Wrap(err, "encode X-Json-Custom-Header header")
 			}
@@ -361,12 +416,11 @@ func encodeHeadersJSONResponse(response *HeadersJSONOK, w http.ResponseWriter, s
 				Explode: false,
 			}
 			if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-				var enc jx.Encoder
-				func(e *jx.Encoder) {
-
-					response.XJSONHeader.Encode(e)
-				}(&enc)
-				return e.EncodeValue(string(enc.Bytes()))
+				encoded, err := jsonv2.Marshal(response.XJSONHeader)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(string(encoded))
 			}); err != nil {
 				return errors.Wrap(err, "encode X-Json-Header header")
 			}
@@ -378,6 +432,9 @@ func encodeHeadersJSONResponse(response *HeadersJSONOK, w http.ResponseWriter, s
 }
 
 func encodeHeadersPatternResponse(response *HeadersPattern4XX, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Access-Control-Expose-Headers", "X-Test-Header")
 	// Encoding response headers.
 	{
@@ -414,18 +471,30 @@ func encodeHeadersPatternResponse(response *HeadersPattern4XX, w http.ResponseWr
 func encodeIntersectPatternCodeResponse(response IntersectPatternCodeRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *IntersectPatternCodeOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *IntersectPatternCode2XXStatusCode:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response.Response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		code := response.StatusCode
 		if code == 0 {
@@ -437,10 +506,8 @@ func encodeIntersectPatternCodeResponse(response IntersectPatternCodeRes, w http
 			span.SetStatus(codes.Error, http.StatusText(code))
 		}
 
-		e := new(jx.Encoder)
-		e.Int(response.Response)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		if code >= http.StatusInternalServerError {
@@ -456,25 +523,35 @@ func encodeIntersectPatternCodeResponse(response IntersectPatternCodeRes, w http
 func encodeMultipleGenericResponsesResponse(response MultipleGenericResponsesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *NilInt:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *NilString:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
@@ -515,6 +592,9 @@ func encodeOctetStreamEmptySchemaResponse(response OctetStreamEmptySchemaOK, w h
 }
 
 func encodeOptionalHeadersResponse(response *OptionalHeadersOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Access-Control-Expose-Headers", "X-Optional,X-Required")
 	// Encoding response headers.
 	{
@@ -555,25 +635,31 @@ func encodeOptionalHeadersResponse(response *OptionalHeadersOK, w http.ResponseW
 func encodeStreamJSONResponse(response StreamJSONRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *QueryData:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := jx.NewStreamingEncoder(w, -1)
-		response.Encode(e)
-		if err := e.Close(); err != nil {
-			return errors.Wrap(err, "flush streaming")
+		if err := jsonv2.MarshalWrite(w, response); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *Error:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(400)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil

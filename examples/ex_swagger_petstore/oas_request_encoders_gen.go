@@ -4,26 +4,31 @@ package api
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 	"strings"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodeAddPetRequest(
 	req *Pet,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -37,15 +42,20 @@ func encodeCreateUserRequest(
 		// Empty body case.
 		return nil
 	case *CreateUserApplicationJSON:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *CreateUserApplicationXWwwFormUrlencoded:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "application/x-www-form-urlencoded"
 		request := req
 
@@ -191,17 +201,25 @@ func encodeCreateUsersWithListInputRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -215,15 +233,20 @@ func encodePlaceOrderRequest(
 		// Empty body case.
 		return nil
 	case *PlaceOrderApplicationJSON:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PlaceOrderApplicationXWwwFormUrlencoded:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "application/x-www-form-urlencoded"
 		request := req
 
@@ -336,12 +359,14 @@ func encodeUpdatePetRequest(
 	req *Pet,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -355,15 +380,20 @@ func encodeUpdateUserRequest(
 		// Empty body case.
 		return nil
 	case *UpdateUserApplicationJSON:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *UpdateUserApplicationXWwwFormUrlencoded:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "application/x-www-form-urlencoded"
 		request := req
 

@@ -4,13 +4,13 @@ package api
 
 import (
 	"context"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"net/url"
 	"strings"
 	"time"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/otelogen"
@@ -340,11 +340,11 @@ func (c *Client) sendContentParameters(ctx context.Context, params ContentParame
 			Explode: false,
 		})
 		if err := func() error {
-			var enc jx.Encoder
-			func(e *jx.Encoder) {
-				params.Path.Encode(e)
-			}(&enc)
-			return e.EncodeValue(string(enc.Bytes()))
+			encoded, err := jsonv2.Marshal(params.Path)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(string(encoded))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -367,11 +367,11 @@ func (c *Client) sendContentParameters(ctx context.Context, params ContentParame
 		}
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			var enc jx.Encoder
-			func(e *jx.Encoder) {
-				params.Query.Encode(e)
-			}(&enc)
-			return e.EncodeValue(string(enc.Bytes()))
+			encoded, err := jsonv2.Marshal(params.Query)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(string(encoded))
 		}); err != nil {
 			return res, errors.Wrap(err, "encode query")
 		}
@@ -392,11 +392,11 @@ func (c *Client) sendContentParameters(ctx context.Context, params ContentParame
 			Explode: false,
 		}
 		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
-			var enc jx.Encoder
-			func(e *jx.Encoder) {
-				params.XHeader.Encode(e)
-			}(&enc)
-			return e.EncodeValue(string(enc.Bytes()))
+			encoded, err := jsonv2.Marshal(params.XHeader)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(string(encoded))
 		}); err != nil {
 			return res, errors.Wrap(err, "encode header")
 		}
@@ -412,11 +412,11 @@ func (c *Client) sendContentParameters(ctx context.Context, params ContentParame
 		}
 
 		if err := cookie.EncodeParam(cfg, func(e uri.Encoder) error {
-			var enc jx.Encoder
-			func(e *jx.Encoder) {
-				params.Cookie.Encode(e)
-			}(&enc)
-			return e.EncodeValue(string(enc.Bytes()))
+			encoded, err := jsonv2.Marshal(params.Cookie)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(string(encoded))
 		}); err != nil {
 			return res, errors.Wrap(err, "encode cookie")
 		}
@@ -1042,13 +1042,11 @@ func (c *Client) sendOptionalContentParameters(ctx context.Context, params Optio
 			if !params.Query.Set {
 				return nil
 			}
-			var enc jx.Encoder
-			func(e *jx.Encoder) {
-				if params.Query.Set {
-					params.Query.Encode(e)
-				}
-			}(&enc)
-			return e.EncodeValue(string(enc.Bytes()))
+			encoded, err := jsonv2.Marshal(params.Query)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(string(encoded))
 		}); err != nil {
 			return res, errors.Wrap(err, "encode query")
 		}
@@ -1072,13 +1070,11 @@ func (c *Client) sendOptionalContentParameters(ctx context.Context, params Optio
 			if !params.XHeader.Set {
 				return nil
 			}
-			var enc jx.Encoder
-			func(e *jx.Encoder) {
-				if params.XHeader.Set {
-					params.XHeader.Encode(e)
-				}
-			}(&enc)
-			return e.EncodeValue(string(enc.Bytes()))
+			encoded, err := jsonv2.Marshal(params.XHeader)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(string(encoded))
 		}); err != nil {
 			return res, errors.Wrap(err, "encode header")
 		}
@@ -1097,13 +1093,11 @@ func (c *Client) sendOptionalContentParameters(ctx context.Context, params Optio
 			if !params.Cookie.Set {
 				return nil
 			}
-			var enc jx.Encoder
-			func(e *jx.Encoder) {
-				if params.Cookie.Set {
-					params.Cookie.Encode(e)
-				}
-			}(&enc)
-			return e.EncodeValue(string(enc.Bytes()))
+			encoded, err := jsonv2.Marshal(params.Cookie)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(string(encoded))
 		}); err != nil {
 			return res, errors.Wrap(err, "encode cookie")
 		}

@@ -4,15 +4,15 @@ package api
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
 	"fmt"
 	"hash/fnv"
 
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/validate"
 )
 
 // equalAny reports whether a and b are equal.
-func equalAny(a, b jx.Raw, depth int) bool {
+func equalAny(a, b jsontext.Value, depth int) bool {
 	if depth > 10 {
 		panic(&validate.DepthLimitError{
 			MaxDepth: 10,
@@ -26,14 +26,14 @@ func equalAny(a, b jx.Raw, depth int) bool {
 }
 
 // hashAny computes hash of a. Equal values have equal hashes.
-func hashAny(a jx.Raw) uint64 {
+func hashAny(a jsontext.Value) uint64 {
 	h := fnv.New64a()
 	h.Write(a)
 	return h.Sum64()
 }
 
 // validateUniqueAny checks for duplicate items using hash-based detection.
-func validateUniqueAny(items []jx.Raw) (err error) {
+func validateUniqueAny(items []jsontext.Value) (err error) {
 	if len(items) <= 1 {
 		return nil
 	}
@@ -49,7 +49,7 @@ func validateUniqueAny(items []jx.Raw) (err error) {
 	}()
 
 	type entry struct {
-		item  jx.Raw
+		item  jsontext.Value
 		index int
 	}
 	buckets := make(map[uint64][]entry, len(items))

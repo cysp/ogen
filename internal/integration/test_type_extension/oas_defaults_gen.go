@@ -3,63 +3,65 @@
 package api
 
 import (
-	"github.com/go-faster/jx"
+	"encoding/json/jsontext"
+	"strings"
+
 	"github.com/ogen-go/ogen/_testdata/testtypes"
-	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 )
 
 // setDefaults set default value of fields.
 func (s *OptionalOK) setDefaults() {
 	{
-		val, _ := json.DecodeNative[testtypes.StringOgen](jx.DecodeStr("\"10\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.StringOgen](jsontext.NewDecoder(strings.NewReader("\"10\"")))
 		s.OgenString.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeNative[testtypes.NumberOgen](jx.DecodeStr("20"))
+		val, _ := jsoncodec.DecodeExternal[testtypes.NumberOgen](jsontext.NewDecoder(strings.NewReader("20")))
 		s.OgenNumber.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeJSON[testtypes.StringJSON](jx.DecodeStr("\"30\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.StringJSON](jsontext.NewDecoder(strings.NewReader("\"30\"")))
 		s.JsonString.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeJSON[testtypes.NumberJSON](jx.DecodeStr("40"))
+		val, _ := jsoncodec.DecodeExternal[testtypes.NumberJSON](jsontext.NewDecoder(strings.NewReader("40")))
 		s.JsonNumber.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeStringText[testtypes.Text](jx.DecodeStr("\"50\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.Text](jsontext.NewDecoder(strings.NewReader("\"50\"")))
 		s.TextString.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeText[testtypes.Text](jx.DecodeStr("60"))
+		val, _ := jsoncodec.DecodeText[testtypes.Text](jsontext.NewDecoder(strings.NewReader("60")))
 		s.TextNumber.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeBinary[testtypes.Binary](jx.DecodeStr("\"NzA=\""))
+		val, _ := jsoncodec.DecodeBinary[testtypes.Binary](jsontext.NewDecoder(strings.NewReader("\"NzA=\"")))
 		s.BinaryByte.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeBinary[testtypes.Binary](jx.DecodeStr("\"ODA=\""))
+		val, _ := jsoncodec.DecodeBinary[testtypes.Binary](jsontext.NewDecoder(strings.NewReader("\"ODA=\"")))
 		s.BinaryBase64.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeExternal[testtypes.String](jx.DecodeStr("\"90\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.String](jsontext.NewDecoder(strings.NewReader("\"90\"")))
 		s.String.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeExternal[testtypes.Number](jx.DecodeStr("100"))
+		val, _ := jsoncodec.DecodeExternal[testtypes.Number](jsontext.NewDecoder(strings.NewReader("100")))
 		s.Number.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeNative[testtypes.StringOgen](jx.DecodeStr("\"110\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.StringOgen](jsontext.NewDecoder(strings.NewReader("\"110\"")))
 		s.Alias.SetTo(Alias(val))
 	}
 	{
-		val, _ := json.DecodeNative[testtypes.NumberOgen](jx.DecodeStr("120"))
+		val, _ := jsoncodec.DecodeExternal[testtypes.NumberOgen](jsontext.NewDecoder(strings.NewReader("120")))
 		s.Pointer.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeNative[testtypes.StringOgen](jx.DecodeStr("\"130\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.StringOgen](jsontext.NewDecoder(strings.NewReader("\"130\"")))
 		s.AliasPointer.SetTo(AliasPointer(val))
 	}
 }

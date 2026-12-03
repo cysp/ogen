@@ -3,189 +3,168 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"math/bits"
 	"strconv"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/_testdata/testtypes"
-	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/validate"
 )
 
-// Encode encodes Alias as json.
-func (s Alias) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s Alias) MarshalJSONTo(e *jsontext.Encoder) error {
 	unwrapped := testtypes.StringOgen(s)
 
-	json.EncodeNative(e, unwrapped)
+	if err := jsoncodec.EncodeExternal(e, unwrapped); err != nil {
+		return err
+	}
+	return nil
 }
 
-// Decode decodes Alias from json.
-func (s *Alias) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *Alias) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode Alias to nil")
 	}
 	var unwrapped testtypes.StringOgen
 	if err := func() error {
-		v, err := json.DecodeNative[testtypes.StringOgen](d)
-		unwrapped = v
+		v, err := jsoncodec.DecodeExternal[testtypes.StringOgen](d)
 		if err != nil {
 			return err
 		}
+		unwrapped = v
 		return nil
 	}(); err != nil {
-		return errors.Wrap(err, "alias")
+		return err
 	}
 	*s = Alias(unwrapped)
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s Alias) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *Alias) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes AliasPointer as json.
-func (s AliasPointer) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s AliasPointer) MarshalJSONTo(e *jsontext.Encoder) error {
 	unwrapped := testtypes.StringOgen(s)
 
-	json.EncodeNative(e, unwrapped)
+	if err := jsoncodec.EncodeExternal(e, unwrapped); err != nil {
+		return err
+	}
+	return nil
 }
 
-// Decode decodes AliasPointer from json.
-func (s *AliasPointer) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *AliasPointer) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode AliasPointer to nil")
 	}
 	var unwrapped testtypes.StringOgen
 	if err := func() error {
-		v, err := json.DecodeNative[testtypes.StringOgen](d)
-		unwrapped = v
+		v, err := jsoncodec.DecodeExternal[testtypes.StringOgen](d)
 		if err != nil {
 			return err
 		}
+		unwrapped = v
 		return nil
 	}(); err != nil {
-		return errors.Wrap(err, "alias")
+		return err
 	}
 	*s = AliasPointer(unwrapped)
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s AliasPointer) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AliasPointer) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes Alias as json.
-func (o OptAlias) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptAlias) MarshalJSONTo(e *jsontext.Encoder) error {
 	if !o.Set {
-		return
+		return e.WriteToken(jsontext.Null)
 	}
-	o.Value.Encode(e)
-}
 
-// Decode decodes Alias from json.
-func (o *OptAlias) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAlias to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
+	if err := jsonv2.MarshalEncode(e, o.Value); err != nil {
 		return err
 	}
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAlias) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAlias) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAlias{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptAlias) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
+	return o.unmarshalPresent(d)
 }
 
-// Encode encodes AliasPointer as json.
-func (o OptAliasPointer) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	o.Value.Encode(e)
-}
-
-// Decode decodes AliasPointer from json.
-func (o *OptAliasPointer) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAliasPointer to nil")
-	}
+// unmarshalPresent decodes a present property according to its underlying schema.
+func (o *OptAlias) unmarshalPresent(d *jsontext.Decoder) error {
 	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
+
+	if err := jsonv2.UnmarshalDecode(d, &o.Value); err != nil {
 		return err
 	}
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAliasPointer) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptAliasPointer) MarshalJSONTo(e *jsontext.Encoder) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+
+	if err := jsonv2.MarshalEncode(e, o.Value); err != nil {
+		return err
+	}
+	return nil
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAliasPointer) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAliasPointer{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptAliasPointer) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
+	return o.unmarshalPresent(d)
 }
 
-// Encode encodes any as json.
-func (o OptAny) Encode(e *jx.Encoder, format func(*jx.Encoder, any)) {
+// unmarshalPresent decodes a present property according to its underlying schema.
+func (o *OptAliasPointer) unmarshalPresent(d *jsontext.Decoder) error {
+	o.Set = true
+
+	if err := jsonv2.UnmarshalDecode(d, &o.Value); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptAny) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeExternal)
+}
+func (o OptAny) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, any) error) error {
 	if !o.Set {
-		return
+		return e.WriteToken(jsontext.Null)
 	}
-	format(e, o.Value)
+	return format(e, o.Value)
 }
 
-// Decode decodes any from json.
-func (o *OptAny) Decode(d *jx.Decoder, format func(*jx.Decoder) (any, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptAny to nil")
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptAny) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
+		return nil
 	}
+	return o.unmarshalFormatted(d, jsoncodec.DecodeExternal[any])
+}
+func (o *OptAny) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (any, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -195,39 +174,29 @@ func (o *OptAny) Decode(d *jx.Decoder, format func(*jx.Decoder) (any, error)) er
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptAny) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptBinary) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeBinary)
+}
+func (o OptBinary) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, testtypes.Binary) error) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeExternal)
-	return e.Bytes(), nil
+	return format(e, o.Value)
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptAny) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptAny{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptBinary) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeExternal[any])
+	return o.unmarshalFormatted(d, jsoncodec.DecodeBinary[testtypes.Binary])
 }
-
-// Encode encodes testtypes.Binary as json.
-func (o OptBinary) Encode(e *jx.Encoder, format func(*jx.Encoder, testtypes.Binary)) {
-	if !o.Set {
-		return
-	}
-	format(e, o.Value)
-}
-
-// Decode decodes testtypes.Binary from json.
-func (o *OptBinary) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.Binary, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptBinary to nil")
-	}
+func (o *OptBinary) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (testtypes.Binary, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -237,39 +206,29 @@ func (o *OptBinary) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.Bi
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptBinary) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptNumber) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeExternal)
+}
+func (o OptNumber) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, testtypes.Number) error) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeBinary)
-	return e.Bytes(), nil
+	return format(e, o.Value)
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptBinary) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptBinary{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptNumber) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeBinary[testtypes.Binary])
+	return o.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.Number])
 }
-
-// Encode encodes testtypes.Number as json.
-func (o OptNumber) Encode(e *jx.Encoder, format func(*jx.Encoder, testtypes.Number)) {
-	if !o.Set {
-		return
-	}
-	format(e, o.Value)
-}
-
-// Decode decodes testtypes.Number from json.
-func (o *OptNumber) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.Number, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptNumber to nil")
-	}
+func (o *OptNumber) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (testtypes.Number, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -279,39 +238,29 @@ func (o *OptNumber) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.Nu
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptNumber) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptNumberJSON) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeExternal)
+}
+func (o OptNumberJSON) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, testtypes.NumberJSON) error) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeExternal)
-	return e.Bytes(), nil
+	return format(e, o.Value)
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptNumber) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptNumber{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptNumberJSON) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeExternal[testtypes.Number])
+	return o.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.NumberJSON])
 }
-
-// Encode encodes testtypes.NumberJSON as json.
-func (o OptNumberJSON) Encode(e *jx.Encoder, format func(*jx.Encoder, testtypes.NumberJSON)) {
-	if !o.Set {
-		return
-	}
-	format(e, o.Value)
-}
-
-// Decode decodes testtypes.NumberJSON from json.
-func (o *OptNumberJSON) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.NumberJSON, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptNumberJSON to nil")
-	}
+func (o *OptNumberJSON) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (testtypes.NumberJSON, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -321,39 +270,29 @@ func (o *OptNumberJSON) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtype
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptNumberJSON) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptNumberOgen) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeExternal)
+}
+func (o OptNumberOgen) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, testtypes.NumberOgen) error) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeJSON)
-	return e.Bytes(), nil
+	return format(e, o.Value)
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptNumberJSON) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptNumberJSON{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptNumberOgen) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeJSON[testtypes.NumberJSON])
+	return o.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.NumberOgen])
 }
-
-// Encode encodes testtypes.NumberOgen as json.
-func (o OptNumberOgen) Encode(e *jx.Encoder, format func(*jx.Encoder, testtypes.NumberOgen)) {
-	if !o.Set {
-		return
-	}
-	format(e, o.Value)
-}
-
-// Decode decodes testtypes.NumberOgen from json.
-func (o *OptNumberOgen) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.NumberOgen, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptNumberOgen to nil")
-	}
+func (o *OptNumberOgen) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (testtypes.NumberOgen, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -363,80 +302,63 @@ func (o *OptNumberOgen) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtype
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptNumberOgen) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeNative)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptNumberOgen) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptNumberOgen{}
-		return nil
-	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeNative[testtypes.NumberOgen])
-}
-
-// Encode encodes OptionalOKMap as json.
-func (o OptOptionalOKMap) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptOptionalOKMap) MarshalJSONTo(e *jsontext.Encoder) error {
 	if !o.Set {
-		return
+		return e.WriteToken(jsontext.Null)
 	}
-	o.Value.Encode(e)
-}
 
-// Decode decodes OptionalOKMap from json.
-func (o *OptOptionalOKMap) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptOptionalOKMap to nil")
-	}
-	o.Set = true
-	o.Value = make(OptionalOKMap)
-	if err := o.Value.Decode(d); err != nil {
+	if err := jsonv2.MarshalEncode(e, o.Value); err != nil {
 		return err
 	}
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptOptionalOKMap) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptOptionalOKMap) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptOptionalOKMap{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptOptionalOKMap) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
+	return o.unmarshalPresent(d)
 }
 
-// Encode encodes testtypes.NumberOgen as json.
-func (o OptPointer) Encode(e *jx.Encoder, format func(*jx.Encoder, testtypes.NumberOgen)) {
+// unmarshalPresent decodes a present property according to its underlying schema.
+func (o *OptOptionalOKMap) unmarshalPresent(d *jsontext.Decoder) error {
+	o.Set = true
+
+	if err := jsonv2.UnmarshalDecode(d, &o.Value); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptPointer) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeExternal)
+}
+func (o OptPointer) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, testtypes.NumberOgen) error) error {
 	if !o.Set {
-		return
+		return e.WriteToken(jsontext.Null)
 	}
-	format(e, o.Value)
+	return format(e, o.Value)
 }
 
-// Decode decodes testtypes.NumberOgen from json.
-func (o *OptPointer) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.NumberOgen, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptPointer to nil")
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptPointer) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
+		return nil
 	}
+	return o.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.NumberOgen])
+}
+func (o *OptPointer) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (testtypes.NumberOgen, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -446,39 +368,29 @@ func (o *OptPointer) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.N
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptPointer) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptString) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeExternal)
+}
+func (o OptString) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, testtypes.String) error) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeNative)
-	return e.Bytes(), nil
+	return format(e, o.Value)
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptPointer) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptPointer{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptString) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeNative[testtypes.NumberOgen])
+	return o.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.String])
 }
-
-// Encode encodes testtypes.String as json.
-func (o OptString) Encode(e *jx.Encoder, format func(*jx.Encoder, testtypes.String)) {
-	if !o.Set {
-		return
-	}
-	format(e, o.Value)
-}
-
-// Decode decodes testtypes.String from json.
-func (o *OptString) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.String, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptString to nil")
-	}
+func (o *OptString) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (testtypes.String, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -488,39 +400,29 @@ func (o *OptString) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.St
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptString) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptStringJSON) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeExternal)
+}
+func (o OptStringJSON) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, testtypes.StringJSON) error) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeExternal)
-	return e.Bytes(), nil
+	return format(e, o.Value)
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptString) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptString{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptStringJSON) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeExternal[testtypes.String])
+	return o.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.StringJSON])
 }
-
-// Encode encodes testtypes.StringJSON as json.
-func (o OptStringJSON) Encode(e *jx.Encoder, format func(*jx.Encoder, testtypes.StringJSON)) {
-	if !o.Set {
-		return
-	}
-	format(e, o.Value)
-}
-
-// Decode decodes testtypes.StringJSON from json.
-func (o *OptStringJSON) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.StringJSON, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptStringJSON to nil")
-	}
+func (o *OptStringJSON) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (testtypes.StringJSON, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -530,39 +432,29 @@ func (o *OptStringJSON) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtype
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptStringJSON) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptStringOgen) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeExternal)
+}
+func (o OptStringOgen) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, testtypes.StringOgen) error) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeJSON)
-	return e.Bytes(), nil
+	return format(e, o.Value)
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptStringJSON) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptStringJSON{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptStringOgen) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeJSON[testtypes.StringJSON])
+	return o.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.StringOgen])
 }
-
-// Encode encodes testtypes.StringOgen as json.
-func (o OptStringOgen) Encode(e *jx.Encoder, format func(*jx.Encoder, testtypes.StringOgen)) {
-	if !o.Set {
-		return
-	}
-	format(e, o.Value)
-}
-
-// Decode decodes testtypes.StringOgen from json.
-func (o *OptStringOgen) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.StringOgen, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptStringOgen to nil")
-	}
+func (o *OptStringOgen) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (testtypes.StringOgen, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -572,39 +464,29 @@ func (o *OptStringOgen) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtype
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptStringOgen) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptText) MarshalJSONTo(e *jsontext.Encoder) error {
+	return o.marshalFormatted(e, jsoncodec.EncodeText)
+}
+func (o OptText) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, testtypes.Text) error) error {
+	if !o.Set {
+		return e.WriteToken(jsontext.Null)
 	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeNative)
-	return e.Bytes(), nil
+	return format(e, o.Value)
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptStringOgen) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptStringOgen{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptText) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeNative[testtypes.StringOgen])
+	return o.unmarshalFormatted(d, jsoncodec.DecodeText[testtypes.Text])
 }
-
-// Encode encodes testtypes.Text as json.
-func (o OptText) Encode(e *jx.Encoder, format func(*jx.Encoder, testtypes.Text)) {
-	if !o.Set {
-		return
-	}
-	format(e, o.Value)
-}
-
-// Decode decodes testtypes.Text from json.
-func (o *OptText) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.Text, error)) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptText to nil")
-	}
+func (o *OptText) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) (testtypes.Text, error)) error {
 	o.Set = true
 	v, err := format(d)
 	if err != nil {
@@ -614,135 +496,221 @@ func (o *OptText) Decode(d *jx.Decoder, format func(*jx.Decoder) (testtypes.Text
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptText) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *OptionalOK) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
 	}
-	e := jx.Encoder{}
-	s.Encode(&e, json.EncodeText)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptText) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptText{}
-		return nil
+	if err := s.encodeFields(e); err != nil {
+		return err
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d, json.DecodeText[testtypes.Text])
-}
-
-// Encode implements json.Marshaler.
-func (s *OptionalOK) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *OptionalOK) encodeFields(e *jx.Encoder) {
+func (s *OptionalOK) encodeFields(e *jsontext.Encoder) error {
 	{
 		if s.OgenString.Set {
-			e.FieldStart("ogenString")
-			s.OgenString.Encode(e, json.EncodeNative)
+
+			if err := e.WriteToken(jsontext.String("ogenString")); err != nil {
+				return err
+			}
+
+			if err := s.OgenString.marshalFormatted(e, jsoncodec.EncodeExternal); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.OgenNumber.Set {
-			e.FieldStart("ogenNumber")
-			s.OgenNumber.Encode(e, json.EncodeNative)
+
+			if err := e.WriteToken(jsontext.String("ogenNumber")); err != nil {
+				return err
+			}
+
+			if err := s.OgenNumber.marshalFormatted(e, jsoncodec.EncodeExternal); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.JsonString.Set {
-			e.FieldStart("jsonString")
-			s.JsonString.Encode(e, json.EncodeJSON)
+
+			if err := e.WriteToken(jsontext.String("jsonString")); err != nil {
+				return err
+			}
+
+			if err := s.JsonString.marshalFormatted(e, jsoncodec.EncodeExternal); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.JsonNumber.Set {
-			e.FieldStart("jsonNumber")
-			s.JsonNumber.Encode(e, json.EncodeJSON)
+
+			if err := e.WriteToken(jsontext.String("jsonNumber")); err != nil {
+				return err
+			}
+
+			if err := s.JsonNumber.marshalFormatted(e, jsoncodec.EncodeExternal); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.TextString.Set {
-			e.FieldStart("textString")
-			s.TextString.Encode(e, json.EncodeStringText)
+
+			if err := e.WriteToken(jsontext.String("textString")); err != nil {
+				return err
+			}
+
+			if err := s.TextString.marshalFormatted(e, jsoncodec.EncodeExternal); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.TextNumber.Set {
-			e.FieldStart("textNumber")
-			s.TextNumber.Encode(e, json.EncodeText)
+
+			if err := e.WriteToken(jsontext.String("textNumber")); err != nil {
+				return err
+			}
+
+			if err := s.TextNumber.marshalFormatted(e, jsoncodec.EncodeText); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.BinaryByte.Set {
-			e.FieldStart("binaryByte")
-			s.BinaryByte.Encode(e, json.EncodeBinary)
+
+			if err := e.WriteToken(jsontext.String("binaryByte")); err != nil {
+				return err
+			}
+
+			if err := s.BinaryByte.marshalFormatted(e, jsoncodec.EncodeBinary); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.BinaryBase64.Set {
-			e.FieldStart("binaryBase64")
-			s.BinaryBase64.Encode(e, json.EncodeBinary)
+
+			if err := e.WriteToken(jsontext.String("binaryBase64")); err != nil {
+				return err
+			}
+
+			if err := s.BinaryBase64.marshalFormatted(e, jsoncodec.EncodeBinary); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.String.Set {
-			e.FieldStart("string")
-			s.String.Encode(e, json.EncodeExternal)
+
+			if err := e.WriteToken(jsontext.String("string")); err != nil {
+				return err
+			}
+
+			if err := s.String.marshalFormatted(e, jsoncodec.EncodeExternal); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Number.Set {
-			e.FieldStart("number")
-			s.Number.Encode(e, json.EncodeExternal)
+
+			if err := e.WriteToken(jsontext.String("number")); err != nil {
+				return err
+			}
+
+			if err := s.Number.marshalFormatted(e, jsoncodec.EncodeExternal); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Alias.Set {
-			e.FieldStart("alias")
-			s.Alias.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("alias")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.Alias); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Pointer.Set {
-			e.FieldStart("pointer")
-			s.Pointer.Encode(e, json.EncodeNative)
+
+			if err := e.WriteToken(jsontext.String("pointer")); err != nil {
+				return err
+			}
+
+			if err := s.Pointer.marshalFormatted(e, jsoncodec.EncodeExternal); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.AliasPointer.Set {
-			e.FieldStart("aliasPointer")
-			s.AliasPointer.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("aliasPointer")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.AliasPointer); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Builtin.Set {
-			e.FieldStart("builtin")
-			s.Builtin.Encode(e, json.EncodeExternal)
+
+			if err := e.WriteToken(jsontext.String("builtin")); err != nil {
+				return err
+			}
+
+			if err := s.Builtin.marshalFormatted(e, jsoncodec.EncodeExternal); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Array != nil {
-			e.FieldStart("array")
-			e.ArrStart()
-			for _, elem := range s.Array {
-				json.EncodeJSON(e, elem)
+
+			if err := e.WriteToken(jsontext.String("array")); err != nil {
+				return err
 			}
-			e.ArrEnd()
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range s.Array {
+
+				if err := jsoncodec.EncodeExternal(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if s.Map.Set {
-			e.FieldStart("map")
-			s.Map.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("map")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.Map); err != nil {
+				return err
+			}
 		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfOptionalOK = [16]string{
@@ -764,165 +732,192 @@ var jsonFieldsNameOfOptionalOK = [16]string{
 	15: "map",
 }
 
-// Decode decodes OptionalOK from json.
-func (s *OptionalOK) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *OptionalOK) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode OptionalOK to nil")
 	}
 	s.setDefaults()
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "ogenString":
+
 			if err := func() error {
 				s.OgenString.Reset()
-				if err := s.OgenString.Decode(d, json.DecodeNative[testtypes.StringOgen]); err != nil {
+				if err := s.OgenString.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.StringOgen]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"ogenString\"")
+				return err
 			}
 		case "ogenNumber":
+
 			if err := func() error {
 				s.OgenNumber.Reset()
-				if err := s.OgenNumber.Decode(d, json.DecodeNative[testtypes.NumberOgen]); err != nil {
+				if err := s.OgenNumber.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.NumberOgen]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"ogenNumber\"")
+				return err
 			}
 		case "jsonString":
+
 			if err := func() error {
 				s.JsonString.Reset()
-				if err := s.JsonString.Decode(d, json.DecodeJSON[testtypes.StringJSON]); err != nil {
+				if err := s.JsonString.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.StringJSON]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"jsonString\"")
+				return err
 			}
 		case "jsonNumber":
+
 			if err := func() error {
 				s.JsonNumber.Reset()
-				if err := s.JsonNumber.Decode(d, json.DecodeJSON[testtypes.NumberJSON]); err != nil {
+				if err := s.JsonNumber.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.NumberJSON]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"jsonNumber\"")
+				return err
 			}
 		case "textString":
+
 			if err := func() error {
 				s.TextString.Reset()
-				if err := s.TextString.Decode(d, json.DecodeStringText[testtypes.Text]); err != nil {
+				if err := s.TextString.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.Text]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"textString\"")
+				return err
 			}
 		case "textNumber":
+
 			if err := func() error {
 				s.TextNumber.Reset()
-				if err := s.TextNumber.Decode(d, json.DecodeText[testtypes.Text]); err != nil {
+				if err := s.TextNumber.unmarshalFormatted(d, jsoncodec.DecodeText[testtypes.Text]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"textNumber\"")
+				return err
 			}
 		case "binaryByte":
+
 			if err := func() error {
 				s.BinaryByte.Reset()
-				if err := s.BinaryByte.Decode(d, json.DecodeBinary[testtypes.Binary]); err != nil {
+				if err := s.BinaryByte.unmarshalFormatted(d, jsoncodec.DecodeBinary[testtypes.Binary]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"binaryByte\"")
+				return err
 			}
 		case "binaryBase64":
+
 			if err := func() error {
 				s.BinaryBase64.Reset()
-				if err := s.BinaryBase64.Decode(d, json.DecodeBinary[testtypes.Binary]); err != nil {
+				if err := s.BinaryBase64.unmarshalFormatted(d, jsoncodec.DecodeBinary[testtypes.Binary]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"binaryBase64\"")
+				return err
 			}
 		case "string":
+
 			if err := func() error {
 				s.String.Reset()
-				if err := s.String.Decode(d, json.DecodeExternal[testtypes.String]); err != nil {
+				if err := s.String.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.String]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"string\"")
+				return err
 			}
 		case "number":
+
 			if err := func() error {
 				s.Number.Reset()
-				if err := s.Number.Decode(d, json.DecodeExternal[testtypes.Number]); err != nil {
+				if err := s.Number.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.Number]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"number\"")
+				return err
 			}
 		case "alias":
+
 			if err := func() error {
 				s.Alias.Reset()
-				if err := s.Alias.Decode(d); err != nil {
+				if d.PeekKind() == 'n' {
+					// In an object, the name establishes presence even if the value is null.
+					if err := s.Alias.unmarshalPresent(d); err != nil {
+						return err
+					}
+				} else if err := jsonv2.UnmarshalDecode(d, &s.Alias); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"alias\"")
+				return err
 			}
 		case "pointer":
+
 			if err := func() error {
 				s.Pointer.Reset()
-				if err := s.Pointer.Decode(d, json.DecodeNative[testtypes.NumberOgen]); err != nil {
+				if err := s.Pointer.unmarshalFormatted(d, jsoncodec.DecodeExternal[testtypes.NumberOgen]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"pointer\"")
+				return err
 			}
 		case "aliasPointer":
+
 			if err := func() error {
 				s.AliasPointer.Reset()
-				if err := s.AliasPointer.Decode(d); err != nil {
+				if d.PeekKind() == 'n' {
+					// In an object, the name establishes presence even if the value is null.
+					if err := s.AliasPointer.unmarshalPresent(d); err != nil {
+						return err
+					}
+				} else if err := jsonv2.UnmarshalDecode(d, &s.AliasPointer); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"aliasPointer\"")
+				return err
 			}
 		case "builtin":
+
 			if err := func() error {
 				s.Builtin.Reset()
-				if err := s.Builtin.Decode(d, json.DecodeExternal[any]); err != nil {
+				if err := s.Builtin.unmarshalFormatted(d, jsoncodec.DecodeExternal[any]); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"builtin\"")
+				return err
 			}
 		case "array":
+
 			if err := func() error {
+
 				s.Array = make([]testtypes.StringJSON, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem testtypes.StringJSON
-					v, err := json.DecodeJSON[testtypes.StringJSON](d)
-					elem = v
+
+					v, err := jsoncodec.DecodeExternal[testtypes.StringJSON](d)
 					if err != nil {
 						return err
 					}
+					elem = v
 					s.Array = append(s.Array, elem)
 					return nil
 				}); err != nil {
@@ -930,175 +925,273 @@ func (s *OptionalOK) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"array\"")
+				return err
 			}
 		case "map":
+
 			if err := func() error {
 				s.Map.Reset()
-				if err := s.Map.Decode(d); err != nil {
+				if d.PeekKind() == 'n' {
+					// In an object, the name establishes presence even if the value is null.
+					if err := s.Map.unmarshalPresent(d); err != nil {
+						return err
+					}
+				} else if err := jsonv2.UnmarshalDecode(d, &s.Map); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"map\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode OptionalOK")
+		return err
 	}
 
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *OptionalOK) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptionalOK) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s OptionalOKMap) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields implements json.Marshaler.
-func (s OptionalOKMap) encodeFields(e *jx.Encoder) {
-	for k, elem := range s {
-		e.FieldStart(k)
-
-		json.EncodeJSON(e, elem)
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s OptionalOKMap) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
 	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
-// Decode decodes OptionalOKMap from json.
-func (s *OptionalOKMap) Decode(d *jx.Decoder) error {
+// encodeFields writes the members of the object.
+func (s OptionalOKMap) encodeFields(e *jsontext.Encoder) error {
+	for k, elem := range jsoncodec.Members(e, s) {
+		if err := e.WriteToken(jsontext.String(k)); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, elem); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *OptionalOKMap) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode OptionalOKMap to nil")
 	}
 	m := s.init()
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+	if err := jsoncodec.Object(d, func(k string) error {
 		var elem testtypes.StringJSON
 		if err := func() error {
-			v, err := json.DecodeJSON[testtypes.StringJSON](d)
-			elem = v
+			v, err := jsoncodec.DecodeExternal[testtypes.StringJSON](d)
 			if err != nil {
 				return err
 			}
+			elem = v
 			return nil
 		}(); err != nil {
-			return errors.Wrapf(err, "decode field %q", k)
+			return err
 		}
-		m[string(k)] = elem
+		m[k] = elem
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode OptionalOKMap")
+		return err
 	}
 
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptionalOKMap) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptionalOKMap) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *RequiredOK) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *RequiredOK) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *RequiredOK) encodeFields(e *jx.Encoder) {
+func (s *RequiredOK) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("ogenString")
-		json.EncodeNative(e, s.OgenString)
-	}
-	{
-		e.FieldStart("ogenNumber")
-		json.EncodeNative(e, s.OgenNumber)
-	}
-	{
-		e.FieldStart("jsonString")
-		json.EncodeJSON(e, s.JsonString)
-	}
-	{
-		e.FieldStart("jsonNumber")
-		json.EncodeJSON(e, s.JsonNumber)
-	}
-	{
-		e.FieldStart("textString")
-		json.EncodeStringText(e, s.TextString)
-	}
-	{
-		e.FieldStart("textNumber")
-		json.EncodeText(e, s.TextNumber)
-	}
-	{
-		e.FieldStart("binaryByte")
-		json.EncodeBinary(e, s.BinaryByte)
-	}
-	{
-		e.FieldStart("binaryBase64")
-		json.EncodeBinary(e, s.BinaryBase64)
-	}
-	{
-		e.FieldStart("string")
-		json.EncodeExternal(e, s.String)
-	}
-	{
-		e.FieldStart("number")
-		json.EncodeExternal(e, s.Number)
-	}
-	{
-		e.FieldStart("alias")
-		s.Alias.Encode(e)
-	}
-	{
-		e.FieldStart("pointer")
-		json.EncodeNative(e, s.Pointer)
-	}
-	{
-		e.FieldStart("aliasPointer")
-		s.AliasPointer.Encode(e)
-	}
-	{
-		e.FieldStart("builtin")
-		json.EncodeExternal(e, s.Builtin)
-	}
-	{
-		e.FieldStart("array")
-		e.ArrStart()
-		for _, elem := range s.Array {
-			json.EncodeJSON(e, elem)
+
+		if err := e.WriteToken(jsontext.String("ogenString")); err != nil {
+			return err
 		}
-		e.ArrEnd()
+
+		if err := jsoncodec.EncodeExternal(e, s.OgenString); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("map")
-		s.Map.Encode(e)
+
+		if err := e.WriteToken(jsontext.String("ogenNumber")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, s.OgenNumber); err != nil {
+			return err
+		}
 	}
+	{
+
+		if err := e.WriteToken(jsontext.String("jsonString")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, s.JsonString); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("jsonNumber")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, s.JsonNumber); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("textString")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, s.TextString); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("textNumber")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeText(e, s.TextNumber); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("binaryByte")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeBinary(e, s.BinaryByte); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("binaryBase64")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeBinary(e, s.BinaryBase64); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("string")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, s.String); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("number")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, s.Number); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("alias")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Alias); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("pointer")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, s.Pointer); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("aliasPointer")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.AliasPointer); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("builtin")); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, s.Builtin); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("array")); err != nil {
+			return err
+		}
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range s.Array {
+
+			if err := jsoncodec.EncodeExternal(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+	}
+	{
+
+		if err := e.WriteToken(jsontext.String("map")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Map); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 var jsonFieldsNameOfRequiredOK = [16]string{
@@ -1120,190 +1213,207 @@ var jsonFieldsNameOfRequiredOK = [16]string{
 	15: "map",
 }
 
-// Decode decodes RequiredOK from json.
-func (s *RequiredOK) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *RequiredOK) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode RequiredOK to nil")
 	}
 	var requiredBitSet [2]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "ogenString":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := json.DecodeNative[testtypes.StringOgen](d)
-				s.OgenString = v
+				v, err := jsoncodec.DecodeExternal[testtypes.StringOgen](d)
 				if err != nil {
 					return err
 				}
+				s.OgenString = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"ogenString\"")
+				return err
 			}
 		case "ogenNumber":
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				v, err := json.DecodeNative[testtypes.NumberOgen](d)
-				s.OgenNumber = v
+				v, err := jsoncodec.DecodeExternal[testtypes.NumberOgen](d)
 				if err != nil {
 					return err
 				}
+				s.OgenNumber = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"ogenNumber\"")
+				return err
 			}
 		case "jsonString":
 			requiredBitSet[0] |= 1 << 2
+
 			if err := func() error {
-				v, err := json.DecodeJSON[testtypes.StringJSON](d)
-				s.JsonString = v
+				v, err := jsoncodec.DecodeExternal[testtypes.StringJSON](d)
 				if err != nil {
 					return err
 				}
+				s.JsonString = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"jsonString\"")
+				return err
 			}
 		case "jsonNumber":
 			requiredBitSet[0] |= 1 << 3
+
 			if err := func() error {
-				v, err := json.DecodeJSON[testtypes.NumberJSON](d)
-				s.JsonNumber = v
+				v, err := jsoncodec.DecodeExternal[testtypes.NumberJSON](d)
 				if err != nil {
 					return err
 				}
+				s.JsonNumber = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"jsonNumber\"")
+				return err
 			}
 		case "textString":
 			requiredBitSet[0] |= 1 << 4
+
 			if err := func() error {
-				v, err := json.DecodeStringText[testtypes.Text](d)
-				s.TextString = v
+				v, err := jsoncodec.DecodeExternal[testtypes.Text](d)
 				if err != nil {
 					return err
 				}
+				s.TextString = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"textString\"")
+				return err
 			}
 		case "textNumber":
 			requiredBitSet[0] |= 1 << 5
+
 			if err := func() error {
-				v, err := json.DecodeText[testtypes.Text](d)
-				s.TextNumber = v
+				v, err := jsoncodec.DecodeText[testtypes.Text](d)
 				if err != nil {
 					return err
 				}
+				s.TextNumber = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"textNumber\"")
+				return err
 			}
 		case "binaryByte":
 			requiredBitSet[0] |= 1 << 6
+
 			if err := func() error {
-				v, err := json.DecodeBinary[testtypes.Binary](d)
-				s.BinaryByte = v
+				v, err := jsoncodec.DecodeBinary[testtypes.Binary](d)
 				if err != nil {
 					return err
 				}
+				s.BinaryByte = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"binaryByte\"")
+				return err
 			}
 		case "binaryBase64":
 			requiredBitSet[0] |= 1 << 7
+
 			if err := func() error {
-				v, err := json.DecodeBinary[testtypes.Binary](d)
-				s.BinaryBase64 = v
+				v, err := jsoncodec.DecodeBinary[testtypes.Binary](d)
 				if err != nil {
 					return err
 				}
+				s.BinaryBase64 = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"binaryBase64\"")
+				return err
 			}
 		case "string":
 			requiredBitSet[1] |= 1 << 0
+
 			if err := func() error {
-				v, err := json.DecodeExternal[testtypes.String](d)
-				s.String = v
+				v, err := jsoncodec.DecodeExternal[testtypes.String](d)
 				if err != nil {
 					return err
 				}
+				s.String = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"string\"")
+				return err
 			}
 		case "number":
 			requiredBitSet[1] |= 1 << 1
+
 			if err := func() error {
-				v, err := json.DecodeExternal[testtypes.Number](d)
-				s.Number = v
+				v, err := jsoncodec.DecodeExternal[testtypes.Number](d)
 				if err != nil {
 					return err
 				}
+				s.Number = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"number\"")
+				return err
 			}
 		case "alias":
 			requiredBitSet[1] |= 1 << 2
+
 			if err := func() error {
-				if err := s.Alias.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.Alias); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"alias\"")
+				return err
 			}
 		case "pointer":
 			requiredBitSet[1] |= 1 << 3
+
 			if err := func() error {
-				v, err := json.DecodeNative[testtypes.NumberOgen](d)
-				s.Pointer = v
+				v, err := jsoncodec.DecodeExternal[testtypes.NumberOgen](d)
 				if err != nil {
 					return err
 				}
+				s.Pointer = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"pointer\"")
+				return err
 			}
 		case "aliasPointer":
 			requiredBitSet[1] |= 1 << 4
+
 			if err := func() error {
-				if err := s.AliasPointer.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.AliasPointer); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"aliasPointer\"")
+				return err
 			}
 		case "builtin":
 			requiredBitSet[1] |= 1 << 5
+
 			if err := func() error {
-				v, err := json.DecodeExternal[any](d)
-				s.Builtin = v
+				v, err := jsoncodec.DecodeExternal[any](d)
 				if err != nil {
 					return err
 				}
+				s.Builtin = v
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"builtin\"")
+				return err
 			}
 		case "array":
 			requiredBitSet[1] |= 1 << 6
+
 			if err := func() error {
+
 				s.Array = make([]testtypes.StringJSON, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
+				if err := jsoncodec.Array(d, func() error {
 					var elem testtypes.StringJSON
-					v, err := json.DecodeJSON[testtypes.StringJSON](d)
-					elem = v
+
+					v, err := jsoncodec.DecodeExternal[testtypes.StringJSON](d)
 					if err != nil {
 						return err
 					}
+					elem = v
 					s.Array = append(s.Array, elem)
 					return nil
 				}); err != nil {
@@ -1311,24 +1421,28 @@ func (s *RequiredOK) Decode(d *jx.Decoder) error {
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"array\"")
+				return err
 			}
 		case "map":
 			requiredBitSet[1] |= 1 << 7
+
 			if err := func() error {
-				if err := s.Map.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.Map); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"map\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode RequiredOK")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -1367,71 +1481,54 @@ func (s *RequiredOK) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *RequiredOK) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *RequiredOK) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s RequiredOKMap) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields implements json.Marshaler.
-func (s RequiredOKMap) encodeFields(e *jx.Encoder) {
-	for k, elem := range s {
-		e.FieldStart(k)
-
-		json.EncodeJSON(e, elem)
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s RequiredOKMap) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
 	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
-// Decode decodes RequiredOKMap from json.
-func (s *RequiredOKMap) Decode(d *jx.Decoder) error {
+// encodeFields writes the members of the object.
+func (s RequiredOKMap) encodeFields(e *jsontext.Encoder) error {
+	for k, elem := range jsoncodec.Members(e, s) {
+		if err := e.WriteToken(jsontext.String(k)); err != nil {
+			return err
+		}
+
+		if err := jsoncodec.EncodeExternal(e, elem); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *RequiredOKMap) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode RequiredOKMap to nil")
 	}
 	m := s.init()
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+	if err := jsoncodec.Object(d, func(k string) error {
 		var elem testtypes.StringJSON
 		if err := func() error {
-			v, err := json.DecodeJSON[testtypes.StringJSON](d)
-			elem = v
+			v, err := jsoncodec.DecodeExternal[testtypes.StringJSON](d)
 			if err != nil {
 				return err
 			}
+			elem = v
 			return nil
 		}(); err != nil {
-			return errors.Wrapf(err, "decode field %q", k)
+			return err
 		}
-		m[string(k)] = elem
+		m[k] = elem
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode RequiredOKMap")
+		return err
 	}
 
 	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s RequiredOKMap) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *RequiredOKMap) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
 }

@@ -171,7 +171,7 @@ func (s *Server) handleWrappersRequest(args [0]string, argsEscaped bool, w http.
 
 	if err := encodeWrappersResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return

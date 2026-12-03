@@ -3,11 +3,12 @@
 package api
 
 import (
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 )
@@ -20,6 +21,13 @@ func encodeTesttestResponse(response TesttestRes, w http.ResponseWriter, span tr
 }
 
 func encodeErrorResponse(response *ErrorStatusCode, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response.Response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	code := response.StatusCode
 	if code == 0 {
@@ -31,10 +39,8 @@ func encodeErrorResponse(response *ErrorStatusCode, w http.ResponseWriter, span 
 		span.SetStatus(codes.Error, http.StatusText(code))
 	}
 
-	e := new(jx.Encoder)
-	response.Response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	if code >= http.StatusInternalServerError {

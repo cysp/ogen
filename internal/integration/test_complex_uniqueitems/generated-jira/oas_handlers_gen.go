@@ -189,7 +189,7 @@ func (s *Server) handleUpdateWorkflowMappingRequest(args [1]string, argsEscaped 
 
 	if err := encodeUpdateWorkflowMappingResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -337,7 +337,7 @@ func (s *Server) handleUpdateWorkflowTransitionRulesRequest(args [0]string, args
 
 	if err := encodeUpdateWorkflowTransitionRulesResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return

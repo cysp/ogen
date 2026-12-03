@@ -3,60 +3,75 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"math/bits"
 	"strconv"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/validate"
 )
 
-// Encode implements json.Marshaler.
-func (s *Error) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *Error) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *Error) encodeFields(e *jx.Encoder) {
+func (s *Error) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("message")
-		e.Str(s.Message)
+
+		if err := e.WriteToken(jsontext.String("message")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Message); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfError = [1]string{
 	0: "message",
 }
 
-// Decode decodes Error from json.
-func (s *Error) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *Error) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode Error to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "message":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Message = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Message); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"message\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode Error")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -94,46 +109,62 @@ func (s *Error) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *Error) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *Error) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *EventA) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *EventA) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *EventA) encodeFields(e *jx.Encoder) {
+func (s *EventA) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("event")
-		s.Event.Encode(e)
+
+		if err := e.WriteToken(jsontext.String("event")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Event); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("data")
-		s.Data.Encode(e)
+
+		if err := e.WriteToken(jsontext.String("data")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Data); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("id")
-		e.Str(s.ID)
+
+		if err := e.WriteToken(jsontext.String("id")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.ID); err != nil {
+			return err
+		}
 	}
 	{
 		if s.Retry.Set {
-			e.FieldStart("retry")
-			s.Retry.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("retry")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.Retry); err != nil {
+				return err
+			}
 		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfEventA = [4]string{
@@ -143,63 +174,78 @@ var jsonFieldsNameOfEventA = [4]string{
 	3: "retry",
 }
 
-// Decode decodes EventA from json.
-func (s *EventA) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *EventA) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	return s.unmarshalObject(d, nil)
+}
+
+func (s *EventA) unmarshalObject(d *jsontext.Decoder, names jsoncodec.Names) (err error) {
 	if s == nil {
 		return errors.New("invalid: unable to decode EventA to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "event":
+			names.Add(k)
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				if err := s.Event.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.Event); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"event\"")
+				return err
 			}
 		case "data":
+			names.Add(k)
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				if err := s.Data.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.Data); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"data\"")
+				return err
 			}
 		case "id":
+			names.Add(k)
 			requiredBitSet[0] |= 1 << 2
+
 			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.ID); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"id\"")
+				return err
 			}
 		case "retry":
+			names.Add(k)
+
 			if err := func() error {
 				s.Retry.Reset()
-				if err := s.Retry.Decode(d); err != nil {
+				if d.PeekKind() == 'n' {
+					// In an object, the name establishes presence even if the value is null.
+					if err := s.Retry.unmarshalPresent(d); err != nil {
+						return err
+					}
+				} else if err := jsonv2.UnmarshalDecode(d, &s.Retry); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"retry\"")
+				return err
 			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode EventA")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -237,84 +283,77 @@ func (s *EventA) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *EventA) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s EventAEvent) MarshalJSONTo(e *jsontext.Encoder) error {
+	return jsonv2.MarshalEncode(e, string(s))
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *EventA) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes EventAEvent as json.
-func (s EventAEvent) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes EventAEvent from json.
-func (s *EventAEvent) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode EventAEvent to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *EventAEvent) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	var value string
+	if err := jsoncodec.ReadNonNull(d, &value); err != nil {
 		return err
 	}
-	// Try to use constant string.
-	switch EventAEvent(v) {
-	case EventAEventEventA:
-		*s = EventAEventEventA
-	default:
-		*s = EventAEvent(v)
-	}
-
+	*s = EventAEvent(value)
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s EventAEvent) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *EventAEvent) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *EventB) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *EventB) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *EventB) encodeFields(e *jx.Encoder) {
+func (s *EventB) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("event")
-		s.Event.Encode(e)
+
+		if err := e.WriteToken(jsontext.String("event")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Event); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("id")
-		e.Str(s.ID)
+
+		if err := e.WriteToken(jsontext.String("id")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.ID); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("data")
-		e.Str(s.Data)
+
+		if err := e.WriteToken(jsontext.String("data")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Data); err != nil {
+			return err
+		}
 	}
 	{
 		if s.Retry.Set {
-			e.FieldStart("retry")
-			s.Retry.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("retry")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.Retry); err != nil {
+				return err
+			}
 		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfEventB = [4]string{
@@ -324,65 +363,78 @@ var jsonFieldsNameOfEventB = [4]string{
 	3: "retry",
 }
 
-// Decode decodes EventB from json.
-func (s *EventB) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *EventB) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	return s.unmarshalObject(d, nil)
+}
+
+func (s *EventB) unmarshalObject(d *jsontext.Decoder, names jsoncodec.Names) (err error) {
 	if s == nil {
 		return errors.New("invalid: unable to decode EventB to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "event":
+			names.Add(k)
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				if err := s.Event.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.Event); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"event\"")
+				return err
 			}
 		case "id":
+			names.Add(k)
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				v, err := d.Str()
-				s.ID = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.ID); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"id\"")
+				return err
 			}
 		case "data":
+			names.Add(k)
 			requiredBitSet[0] |= 1 << 2
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Data = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Data); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"data\"")
+				return err
 			}
 		case "retry":
+			names.Add(k)
+
 			if err := func() error {
 				s.Retry.Reset()
-				if err := s.Retry.Decode(d); err != nil {
+				if d.PeekKind() == 'n' {
+					// In an object, the name establishes presence even if the value is null.
+					if err := s.Retry.unmarshalPresent(d); err != nil {
+						return err
+					}
+				} else if err := jsonv2.UnmarshalDecode(d, &s.Retry); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"retry\"")
+				return err
 			}
 		default:
 			return errors.Errorf("unexpected field %q", k)
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode EventB")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -420,198 +472,254 @@ func (s *EventB) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *EventB) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s EventBEvent) MarshalJSONTo(e *jsontext.Encoder) error {
+	return jsonv2.MarshalEncode(e, string(s))
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *EventB) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes EventBEvent as json.
-func (s EventBEvent) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes EventBEvent from json.
-func (s *EventBEvent) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode EventBEvent to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *EventBEvent) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	var value string
+	if err := jsoncodec.ReadNonNull(d, &value); err != nil {
 		return err
 	}
-	// Try to use constant string.
-	switch EventBEvent(v) {
-	case EventBEventEventB:
-		*s = EventBEventEventB
-	default:
-		*s = EventBEvent(v)
-	}
-
+	*s = EventBEvent(value)
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s EventBEvent) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s FullEventsOKEvent) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *EventBEvent) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes FullEventsOKEvent as json.
-func (s FullEventsOKEvent) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-func (s FullEventsOKEvent) encodeFields(e *jx.Encoder) {
+func (s FullEventsOKEvent) encodeFields(e *jsontext.Encoder) error {
 	switch s.Type {
 	case EventAFullEventsOKEvent:
-		e.FieldStart("event")
-		e.Str("event_a")
+		if err := e.WriteToken(jsontext.String("event")); err != nil {
+			return err
+		}
+		if err := e.WriteToken(jsontext.String("event_a")); err != nil {
+			return err
+		}
 		{
 			s := s.EventA
 			{
-				e.FieldStart("data")
-				s.Data.Encode(e)
+
+				if err := e.WriteToken(jsontext.String("data")); err != nil {
+					return err
+				}
+
+				if err := jsonv2.MarshalEncode(e, s.Data); err != nil {
+					return err
+				}
 			}
 			{
-				e.FieldStart("id")
-				e.Str(s.ID)
+
+				if err := e.WriteToken(jsontext.String("id")); err != nil {
+					return err
+				}
+
+				if err := jsonv2.MarshalEncode(e, s.ID); err != nil {
+					return err
+				}
 			}
 			{
 				if s.Retry.Set {
-					e.FieldStart("retry")
-					s.Retry.Encode(e)
+
+					if err := e.WriteToken(jsontext.String("retry")); err != nil {
+						return err
+					}
+
+					if err := jsonv2.MarshalEncode(e, s.Retry); err != nil {
+						return err
+					}
 				}
 			}
 		}
 	case EventBFullEventsOKEvent:
-		e.FieldStart("event")
-		e.Str("event_b")
+		if err := e.WriteToken(jsontext.String("event")); err != nil {
+			return err
+		}
+		if err := e.WriteToken(jsontext.String("event_b")); err != nil {
+			return err
+		}
 		{
 			s := s.EventB
 			{
-				e.FieldStart("id")
-				e.Str(s.ID)
+
+				if err := e.WriteToken(jsontext.String("id")); err != nil {
+					return err
+				}
+
+				if err := jsonv2.MarshalEncode(e, s.ID); err != nil {
+					return err
+				}
 			}
 			{
-				e.FieldStart("data")
-				e.Str(s.Data)
+
+				if err := e.WriteToken(jsontext.String("data")); err != nil {
+					return err
+				}
+
+				if err := jsonv2.MarshalEncode(e, s.Data); err != nil {
+					return err
+				}
 			}
 			{
 				if s.Retry.Set {
-					e.FieldStart("retry")
-					s.Retry.Encode(e)
+
+					if err := e.WriteToken(jsontext.String("retry")); err != nil {
+						return err
+					}
+
+					if err := jsonv2.MarshalEncode(e, s.Retry); err != nil {
+						return err
+					}
 				}
 			}
 		}
+	default:
+		return errors.Errorf("unknown sum variant %q", s.Type)
 	}
+	return nil
 }
 
-// Decode decodes FullEventsOKEvent from json.
-func (s *FullEventsOKEvent) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *FullEventsOKEvent) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	return s.unmarshalObject(d, nil)
+}
+
+func (s *FullEventsOKEvent) unmarshalObject(d *jsontext.Decoder, names jsoncodec.Names) (err error) {
 	if s == nil {
 		return errors.New("invalid: unable to decode FullEventsOKEvent to nil")
 	}
 	// Sum type discriminator.
-	if typ := d.Next(); typ != jx.Object {
+	if typ := jsoncodec.DiscriminatorKind(d); typ != jsontext.KindBeginObject {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
 	var found bool
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-			if found {
-				return d.Skip()
+	raw, err := d.ReadValue()
+	if err != nil {
+		return err
+	}
+	defer jsoncodec.Rebase(d.StackPointer(), d.InputOffset()-int64(len(raw)), &err)
+	names, check := jsoncodec.ProjectNames(d, names)
+	scan := jsoncodec.Replay(raw, d)
+	if err := jsoncodec.Object(scan, func(key string) error {
+		d := scan
+
+		if found {
+			return d.SkipValue()
+		}
+		switch key {
+		case "event":
+			names.Add(key)
+			token, err := d.ReadToken()
+			if err != nil {
+				return err
 			}
-			switch string(key) {
-			case "event":
-				typ, err := d.Str()
-				if err != nil {
-					return err
+			typ := token.String()
+			switch typ {
+			case "event_a":
+				if token.Kind() != jsontext.KindString {
+					return errors.Errorf("unexpected discriminator kind %s", token.Kind())
 				}
-				switch typ {
-				case "event_a":
-					s.Type = EventAFullEventsOKEvent
-					found = true
-				case "event_b":
-					s.Type = EventBFullEventsOKEvent
-					found = true
-				default:
-					return errors.Errorf("unknown type %s", typ)
+				s.Type = EventAFullEventsOKEvent
+				found = true
+			case "event_b":
+				if token.Kind() != jsontext.KindString {
+					return errors.Errorf("unexpected discriminator kind %s", token.Kind())
 				}
-				return nil
+				s.Type = EventBFullEventsOKEvent
+				found = true
+			default:
+				return errors.Errorf("unknown type %s", typ)
 			}
-			return d.Skip()
-		})
+			return nil
+		}
+		return d.SkipValue()
 	}); err != nil {
-		return errors.Wrap(err, "capture")
+		return err
 	}
 	if !found {
 		return errors.New("unable to detect sum type variant")
 	}
+	d = jsoncodec.Replay(raw, d)
 	switch s.Type {
 	case EventAFullEventsOKEvent:
-		if err := s.EventA.Decode(d); err != nil {
-			return err
+		if names != nil {
+			if err := s.EventA.unmarshalObject(d, names); err != nil {
+				return err
+			}
+		} else {
+
+			if err := jsonv2.UnmarshalDecode(d, &s.EventA); err != nil {
+				return err
+			}
 		}
 	case EventBFullEventsOKEvent:
-		if err := s.EventB.Decode(d); err != nil {
-			return err
+		if names != nil {
+			if err := s.EventB.unmarshalObject(d, names); err != nil {
+				return err
+			}
+		} else {
+
+			if err := jsonv2.UnmarshalDecode(d, &s.EventB); err != nil {
+				return err
+			}
 		}
 	default:
 		return errors.Errorf("inferred invalid type: %s", s.Type)
 	}
+	if check {
+		return names.Check(raw, d)
+	}
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s FullEventsOKEvent) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *FullEventsOKEvent) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *Message) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *Message) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *Message) encodeFields(e *jx.Encoder) {
+func (s *Message) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("text")
-		e.Str(s.Text)
+
+		if err := e.WriteToken(jsontext.String("text")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Text); err != nil {
+			return err
+		}
 	}
 	{
 		if s.Count.Set {
-			e.FieldStart("count")
-			s.Count.Encode(e)
+
+			if err := e.WriteToken(jsontext.String("count")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.Count); err != nil {
+				return err
+			}
 		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfMessage = [2]string{
@@ -619,43 +727,51 @@ var jsonFieldsNameOfMessage = [2]string{
 	1: "count",
 }
 
-// Decode decodes Message from json.
-func (s *Message) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *Message) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode Message to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "text":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Text = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Text); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"text\"")
+				return err
 			}
 		case "count":
+
 			if err := func() error {
 				s.Count.Reset()
-				if err := s.Count.Decode(d); err != nil {
+				if d.PeekKind() == 'n' {
+					// In an object, the name establishes presence even if the value is null.
+					if err := s.Count.unmarshalPresent(d); err != nil {
+						return err
+					}
+				} else if err := jsonv2.UnmarshalDecode(d, &s.Count); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"count\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode Message")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -693,57 +809,36 @@ func (s *Message) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *Message) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *Message) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes int as json.
-func (o OptInt) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o OptInt) MarshalJSONTo(e *jsontext.Encoder) error {
 	if !o.Set {
-		return
+		return e.WriteToken(jsontext.Null)
 	}
-	e.Int(int(o.Value))
-}
 
-// Decode decodes int from json.
-func (o *OptInt) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptInt to nil")
-	}
-	o.Set = true
-	v, err := d.Int()
-	if err != nil {
+	if err := jsonv2.MarshalEncode(e, o.Value); err != nil {
 		return err
 	}
-	o.Value = int(v)
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptInt) MarshalJSON() ([]byte, error) {
-	if !s.Set {
-		return []byte("null"), nil
-	}
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptInt) UnmarshalJSON(data []byte) error {
-	if string(data) == "null" {
-		*s = OptInt{}
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *OptInt) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil {
+			return err
+		}
+		o.Reset()
 		return nil
 	}
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
+	return o.unmarshalPresent(d)
+}
+
+// unmarshalPresent decodes a present property according to its underlying schema.
+func (o *OptInt) unmarshalPresent(d *jsontext.Decoder) error {
+	o.Set = true
+
+	if err := jsoncodec.ReadNonNull(d, &o.Value); err != nil {
+		return err
+	}
+	return nil
 }

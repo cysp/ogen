@@ -4,14 +4,16 @@ package api
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
 	"net/http"
 	"net/url"
+	"strings"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/ogenerrors"
@@ -373,7 +375,7 @@ func (s *Server) decodeTestFormURLEncodedRequest(r *http.Request) (
 							return err
 						}
 
-						c, err := conv.ToUUID(val)
+						c, err := conv.ToUUIDOf[uuid.UUID](val)
 						if err != nil {
 							return err
 						}
@@ -593,7 +595,7 @@ func (s *Server) decodeTestMultipartRequest(r *http.Request) (
 							return err
 						}
 
-						c, err := conv.ToUUID(val)
+						c, err := conv.ToUUIDOf[uuid.UUID](val)
 						if err != nil {
 							return err
 						}
@@ -684,16 +686,22 @@ func (s *Server) decodeTestMultipartRequest(r *http.Request) (
 					if err != nil {
 						return err
 					}
-					if err := func(d *jx.Decoder) error {
+					{
+						d := jsontext.NewDecoder(strings.NewReader(val))
 						request.Object.Reset()
-						if err := request.Object.Decode(d); err != nil {
+						if d.PeekKind() == 'n' {
+							// In an object, the name establishes presence even if the value is null.
+							if err := request.Object.unmarshalPresent(d); err != nil {
+								return err
+							}
+						} else if err := jsonv2.UnmarshalDecode(d, &request.Object); err != nil {
 							return err
 						}
+						if err := d.SkipValue(); err != io.EOF {
+							return errors.New("unexpected trailing data")
+						}
 						return nil
-					}(jx.DecodeStr(val)); err != nil {
-						return err
 					}
-					return nil
 				}); err != nil {
 					return req, rawBody, close, errors.Wrap(err, "decode \"object\"")
 				}
@@ -1214,9 +1222,7 @@ func (s *Server) decodeTestShareFormSchemaRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -1229,14 +1235,14 @@ func (s *Server) decodeTestShareFormSchemaRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request SharedRequest
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil

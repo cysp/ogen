@@ -3,13 +3,13 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"net"
 	"net/netip"
 	"net/url"
 	"time"
+	"uuid"
 
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
 )
 
@@ -1006,7 +1006,7 @@ func (s *TestRequestFormatTestReq) SetFake() {
 		{
 			s.RequiredArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -1755,11 +1755,11 @@ func (s *TestRequestFormatTestReq) SetFake() {
 		{
 			s.RequiredDoubleArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem []jx.Raw
+				var elem []jsontext.Value
 				{
 					elem = nil
 					for i := 0; i < 0; i++ {
-						var elemElem jx.Raw
+						var elemElem jsontext.Value
 						{
 							elemElem = []byte("null")
 						}
@@ -3238,7 +3238,7 @@ func (s *TestRequestFormatTestReq) SetFake() {
 		{
 			s.OptionalArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -3987,11 +3987,11 @@ func (s *TestRequestFormatTestReq) SetFake() {
 		{
 			s.OptionalDoubleArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem []jx.Raw
+				var elem []jsontext.Value
 				{
 					elem = nil
 					for i := 0; i < 0; i++ {
-						var elemElem jx.Raw
+						var elemElem jsontext.Value
 						{
 							elemElem = []byte("null")
 						}
@@ -5478,7 +5478,7 @@ func (s *TestRequestRequiredFormatTestReq) SetFake() {
 		{
 			s.RequiredArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -6227,11 +6227,11 @@ func (s *TestRequestRequiredFormatTestReq) SetFake() {
 		{
 			s.RequiredDoubleArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem []jx.Raw
+				var elem []jsontext.Value
 				{
 					elem = nil
 					for i := 0; i < 0; i++ {
-						var elemElem jx.Raw
+						var elemElem jsontext.Value
 						{
 							elemElem = []byte("null")
 						}
@@ -7710,7 +7710,7 @@ func (s *TestRequestRequiredFormatTestReq) SetFake() {
 		{
 			s.OptionalArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -8459,11 +8459,11 @@ func (s *TestRequestRequiredFormatTestReq) SetFake() {
 		{
 			s.OptionalDoubleArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem []jx.Raw
+				var elem []jsontext.Value
 				{
 					elem = nil
 					for i := 0; i < 0; i++ {
-						var elemElem jx.Raw
+						var elemElem jsontext.Value
 						{
 							elemElem = []byte("null")
 						}
@@ -9950,7 +9950,7 @@ func (s *TestResponseFormatTestOK) SetFake() {
 		{
 			s.RequiredArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -10699,11 +10699,11 @@ func (s *TestResponseFormatTestOK) SetFake() {
 		{
 			s.RequiredDoubleArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem []jx.Raw
+				var elem []jsontext.Value
 				{
 					elem = nil
 					for i := 0; i < 0; i++ {
-						var elemElem jx.Raw
+						var elemElem jsontext.Value
 						{
 							elemElem = []byte("null")
 						}
@@ -12182,7 +12182,7 @@ func (s *TestResponseFormatTestOK) SetFake() {
 		{
 			s.OptionalArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -12931,11 +12931,11 @@ func (s *TestResponseFormatTestOK) SetFake() {
 		{
 			s.OptionalDoubleArrayAny = nil
 			for i := 0; i < 0; i++ {
-				var elem []jx.Raw
+				var elem []jsontext.Value
 				{
 					elem = nil
 					for i := 0; i < 0; i++ {
-						var elemElem jx.Raw
+						var elemElem jsontext.Value
 						{
 							elemElem = []byte("null")
 						}

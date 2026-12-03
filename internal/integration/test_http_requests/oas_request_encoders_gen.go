@@ -5,6 +5,8 @@ package api
 import (
 	"bytes"
 	"encoding/base64"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
 	"mime/multipart"
@@ -12,10 +14,11 @@ import (
 	"strings"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodeAllRequestBodiesRequest(
@@ -24,20 +27,28 @@ func encodeAllRequestBodiesRequest(
 ) error {
 	switch req := req.(type) {
 	case *AllRequestBodiesApplicationJSON:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *AllRequestBodiesReqApplicationOctetStream:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "application/octet-stream"
 		body := req
 		ht.SetBody(r, body, contentType)
 		return nil
 	case *AllRequestBodiesApplicationXWwwFormUrlencoded:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "application/x-www-form-urlencoded"
 		request := req
 
@@ -75,6 +86,9 @@ func encodeAllRequestBodiesRequest(
 		ht.SetBody(r, strings.NewReader(encoded), contentType)
 		return nil
 	case *SimpleObjectMultipart:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "multipart/form-data"
 		request := req
 
@@ -117,6 +131,9 @@ func encodeAllRequestBodiesRequest(
 		ht.SetCloserBody(r, body, mime.FormatMediaType(contentType, map[string]string{"boundary": boundary}))
 		return nil
 	case *AllRequestBodiesReqTextPlain:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "text/plain"
 		body := req
 		ht.SetBody(r, body, contentType)
@@ -135,20 +152,28 @@ func encodeAllRequestBodiesOptionalRequest(
 		// Empty body case.
 		return nil
 	case *AllRequestBodiesOptionalApplicationJSON:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *AllRequestBodiesOptionalReqApplicationOctetStream:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "application/octet-stream"
 		body := req
 		ht.SetBody(r, body, contentType)
 		return nil
 	case *AllRequestBodiesOptionalApplicationXWwwFormUrlencoded:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "application/x-www-form-urlencoded"
 		request := req
 
@@ -186,6 +211,9 @@ func encodeAllRequestBodiesOptionalRequest(
 		ht.SetBody(r, strings.NewReader(encoded), contentType)
 		return nil
 	case *SimpleObjectMultipart:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "multipart/form-data"
 		request := req
 
@@ -228,6 +256,9 @@ func encodeAllRequestBodiesOptionalRequest(
 		ht.SetCloserBody(r, body, mime.FormatMediaType(contentType, map[string]string{"boundary": boundary}))
 		return nil
 	case *AllRequestBodiesOptionalReqTextPlain:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "text/plain"
 		body := req
 		ht.SetBody(r, body, contentType)
@@ -261,6 +292,9 @@ func encodeMaskContentTypeRequest(
 	req *MaskContentTypeReqWithContentType,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	contentType := req.ContentType
 	if contentType != "" && !ht.MatchContentType("application/*", contentType) {
 		return errors.Errorf("%q does not match mask %q", contentType, "application/*")
@@ -277,6 +311,9 @@ func encodeMaskContentTypeOptionalRequest(
 	req *MaskContentTypeOptionalReqWithContentType,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	contentType := req.ContentType
 	if contentType != "" && !ht.MatchContentType("application/*", contentType) {
 		return errors.Errorf("%q does not match mask %q", contentType, "application/*")
@@ -294,21 +331,23 @@ func encodeStreamJSONRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	body := ht.CreateBodyWriter(func(w io.Writer) (rerr error) {
-		e := jx.NewStreamingEncoder(w, -1)
-		defer func() {
-			if rerr == nil {
-				rerr = e.Close()
+	body := ht.CreateBodyWriter(func(w io.Writer) error {
+		return jsonv2.MarshalWrite(w, jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
 			}
-		}()
-		{
-			e.ArrStart()
 			for _, elem := range req {
-				e.Float64(elem)
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
 			}
-			e.ArrEnd()
-		}
-		return nil
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+			return nil
+		}))
 	})
 	ht.SetCloserBody(r, body, contentType)
 	return nil

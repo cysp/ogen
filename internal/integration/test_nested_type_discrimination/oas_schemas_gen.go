@@ -3,7 +3,7 @@
 package api
 
 import (
-	"github.com/go-faster/jx"
+	"encoding/json/jsontext"
 )
 
 // Ref: #/components/schemas/BinaryData
@@ -367,12 +367,12 @@ func (s *StructuredData) SetSchema(val OptString) {
 	s.Schema = val
 }
 
-type StructuredDataData map[string]jx.Raw
+type StructuredDataData map[string]jsontext.Value
 
 func (s *StructuredDataData) init() StructuredDataData {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m

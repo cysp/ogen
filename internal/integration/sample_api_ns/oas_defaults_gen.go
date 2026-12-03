@@ -3,8 +3,13 @@
 package api
 
 import (
-	"github.com/go-faster/jx"
-	"github.com/ogen-go/ogen/json"
+	"encoding/base64"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
+	"strings"
+	"uuid"
+
+	"github.com/ogen-go/ogen/json/jsoncodec"
 )
 
 // setDefaults set default value of fields.
@@ -25,31 +30,31 @@ func (s *DefaultTest) setDefaults() {
 		s.Enum.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeUUID(jx.DecodeStr("\"123e4567-e89b-12d3-a456-426614174000\""))
+		val, _ := jsoncodec.DecodeUUIDOf[uuid.UUID](jsontext.NewDecoder(strings.NewReader("\"123e4567-e89b-12d3-a456-426614174000\"")))
 		s.UUID.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeIP(jx.DecodeStr("\"1.1.1.1\""))
+		val, _ := jsoncodec.DecodeIP(jsontext.NewDecoder(strings.NewReader("\"1.1.1.1\"")))
 		s.IP.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeIPv4(jx.DecodeStr("\"1.1.1.1\""))
+		val, _ := jsoncodec.DecodeIPv4(jsontext.NewDecoder(strings.NewReader("\"1.1.1.1\"")))
 		s.IPV4.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeIPv6(jx.DecodeStr("\"2001:db8:85a3::8a2e:370:7334\""))
+		val, _ := jsoncodec.DecodeIPv6(jsontext.NewDecoder(strings.NewReader("\"2001:db8:85a3::8a2e:370:7334\"")))
 		s.IPV6.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeURI(jx.DecodeStr("\"s3://foo/baz\""))
+		val, _ := jsoncodec.DecodeURI(jsontext.NewDecoder(strings.NewReader("\"s3://foo/baz\"")))
 		s.URI.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeDate(jx.DecodeStr("\"2011-10-10\""))
+		val, _ := jsoncodec.DecodeDate(jsontext.NewDecoder(strings.NewReader("\"2011-10-10\"")))
 		s.Birthday.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeDuration(jx.DecodeStr("\"5s\""))
+		val, _ := jsoncodec.DecodeDuration(jsontext.NewDecoder(strings.NewReader("\"5s\"")))
 		s.Rate.SetTo(val)
 	}
 	{
@@ -65,7 +70,7 @@ func (s *DefaultTest) setDefaults() {
 		s.Format.SetTo(val)
 	}
 	{
-		val, _ := jx.DecodeStr("\"aGVsbG8sIHdvcmxkIQ==\"").Base64()
+		val, _ := base64.StdEncoding.DecodeString("aGVsbG8sIHdvcmxkIQ==")
 		s.Base64 = val
 	}
 	{
@@ -160,7 +165,7 @@ func (s *DefaultTest) setDefaults() {
 			var defaultVal0Elem DefaultShape
 			// The default is well-formed JSON from the spec; a value that does not match a
 			// variant decodes to the zero value (defaults are not variant-checked at gen time).
-			_ = defaultVal0Elem.Decode(jx.DecodeStr("{\"kind\":\"circle\",\"radius\":5}"))
+			_ = jsonv2.Unmarshal([]byte("{\"kind\":\"circle\",\"radius\":5}"), &defaultVal0Elem)
 			defaultVal0 = append(defaultVal0, defaultVal0Elem)
 		}
 		s.Shapes = defaultVal0

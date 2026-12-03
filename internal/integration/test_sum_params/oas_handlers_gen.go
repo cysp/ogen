@@ -183,7 +183,7 @@ func (s *Server) handleGetItemByIdRequest(args [1]string, argsEscaped bool, w ht
 
 	if err := encodeGetItemByIdResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -340,7 +340,7 @@ func (s *Server) handleSearchItemsRequest(args [0]string, argsEscaped bool, w ht
 
 	if err := encodeSearchItemsResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
