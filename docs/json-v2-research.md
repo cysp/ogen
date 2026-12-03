@@ -25,6 +25,8 @@ An isolated `GO111MODULE=off go list encoding/json/jsontext encoding/json/v2` ga
 
 ## Wire behavior
 
+Three of ogen's generated models declare the same Go field, `Banana []string`. A nil value encodes as `{"banana":null}` in the required nullable model, `{}` in the optional model and `{"banana":[]}` in the required non-null model. Choosing a global v2 nil-slice policy cannot express all three. Any wider rollout needs to derive field behavior from the schema when generating code. [Nullable model][nullable-slice] · [Optional model][optional-slice] · [Required model][required-slice]
+
 A small Go 1.27.4 program exercised both packages directly with the inputs below. The observations apply to these operations. A surrounding `encoding/json` or HTTP entry point can add validation or formatting of its own. [jx object decoder][jxobj] · [jx string reader][jxstr] · [jx raw writer][jxraw] · [Go syntax options][options] · [Go encoder][goenc]
 
 | Input or operation | Observed jx result | Observed Go result |
@@ -42,6 +44,9 @@ Ogen already supports reader/writer streaming through `x-ogen-json-streaming`. I
 Compare the two backends at the same boundary. Ogen's `BenchmarkJSON` already measures reused jx encoders and decoders for HelloWorld, WorldObject and Pet. Benchmark direct codec reuse separately from byte-returning marshal and reader/writer entry points. Match the destination, lifetime of returned bytes, duplicate checking, and EOF policy, or report their differences. Include an additional-properties/raw case, a late discriminator, small reader chunks and a failing writer before choosing a default. A bridge that calls jx then `WriteValue`, or `ReadValue` then jx, pays for a complete subtree and another traversal. It can establish interoperability, while native token-path performance requires a direct implementation. [Ogen benchmarks][bench] · [Go encoder][goenc] · [Go decoder][godec] · [Go performance discussion][goblog]
 
 [module]: https://github.com/ogen-go/ogen/blob/cd24cc5e1acb68035f90e64b58309dc1b08febea/go.mod
+[nullable-slice]: https://github.com/ogen-go/ogen/blob/cd24cc5e1acb68035f90e64b58309dc1b08febea/internal/integration/sample_api/oas_json_gen.go#L3698-L3711
+[optional-slice]: https://github.com/ogen-go/ogen/blob/cd24cc5e1acb68035f90e64b58309dc1b08febea/internal/integration/sample_api/oas_json_gen.go#L3818-L3829
+[required-slice]: https://github.com/ogen-go/ogen/blob/cd24cc5e1acb68035f90e64b58309dc1b08febea/internal/integration/sample_api/oas_json_gen.go#L3894-L3904
 [ci]: https://github.com/ogen-go/ogen/blob/cd24cc5e1acb68035f90e64b58309dc1b08febea/.github/workflows/ci.yml#L13-L38
 [stdmethods]: https://github.com/ogen-go/ogen/blob/cd24cc5e1acb68035f90e64b58309dc1b08febea/gen/_template/json/stdmarshaler.tmpl
 [ogenjson]: https://github.com/ogen-go/ogen/blob/cd24cc5e1acb68035f90e64b58309dc1b08febea/json/json.go
