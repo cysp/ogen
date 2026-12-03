@@ -55,6 +55,24 @@ func TestJSONV2HookSelection(t *testing.T) {
 	world.Required[0] = "id"
 	require.NotContains(t, generate(t, spec, SchemaJSONV2Hooks), "func (s *WorldObject)")
 
+	// A generated parent must not conceal an unsupported descendant.
+	petData, err := os.ReadFile("../_testdata/examples/petstore.yml")
+	require.NoError(t, err)
+	for _, field := range []*ogen.Schema{
+		(&ogen.Schema{Type: "string", Nullable: true}).AsArray(),
+		(&ogen.Schema{Type: "string", Format: "date-time"}).AsArray(),
+		{Type: "string", Format: "byte"},
+		{Type: "object", Properties: ogen.Properties{{Name: "weight", Schema: &ogen.Schema{Type: "number", Format: "double"}}}},
+	} {
+		petSpec, err := ogen.Parse(petData)
+		require.NoError(t, err)
+		pet := petSpec.Components.Schemas["Pet"]
+		pet.Properties = append(pet.Properties, ogen.Property{Name: "extra", Schema: field})
+		source := generate(t, petSpec, SchemaJSONV2Hooks)
+		require.NotContains(t, source, "func (s *Pet) MarshalJSONTo")
+		require.NotContains(t, source, "func (s Pets) MarshalJSONTo")
+	}
+
 	data, err = os.ReadFile("../_testdata/positive/embed_struct_aliases.yml")
 	require.NoError(t, err)
 	spec, err = ogen.Parse(data)

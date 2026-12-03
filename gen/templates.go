@@ -212,6 +212,7 @@ func templateFunctions() template.FuncMap {
 				Var:  "elem",
 			}
 		},
+		"json_v2_field": jsonV2FieldOf,
 		// Field of structure.
 		"field_elem": func(f *ir.Field) Elem {
 			return Elem{

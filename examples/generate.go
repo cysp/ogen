@@ -13,7 +13,7 @@ import _ "github.com/ogen-go/ogen"
 // Fully supported:
 //
 //go:generate go run github.com/ogen-go/ogen/cmd/ogen -v --clean --config config/with_tests.yml --target ex_test_format       ../_testdata/positive/format_gen.json
-//go:generate go run github.com/ogen-go/ogen/cmd/ogen -v --clean --config config/with_tests.yml --target ex_petstore          ../_testdata/examples/petstore.yml
+//go:generate go run github.com/ogen-go/ogen/cmd/ogen -v --clean --config config/petstore.yml --target ex_petstore          ../_testdata/examples/petstore.yml
 //go:generate go run github.com/ogen-go/ogen/cmd/ogen -v --clean --config config/with_tests.yml --target ex_firecracker       ../_testdata/examples/firecracker.json
 //go:generate go run github.com/ogen-go/ogen/cmd/ogen -v --clean --config config/with_tests.yml --target ex_gotd              ../_testdata/examples/gotd_bot_api.json
 //go:generate go run github.com/ogen-go/ogen/cmd/ogen -v --clean --config config/with_tests.yml --target ex_ent               ../_testdata/examples/ent.json
