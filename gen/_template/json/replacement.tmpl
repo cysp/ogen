@@ -1,0 +1,38 @@
+{{- define "json/replacement" }}
+{{- /*gotype: github.com/ogen-go/ogen/gen/ir.Type*/ -}}
+// MarshalJSONTo retains required fields even when the caller omits zero struct fields.
+func (s {{ $.Name }}) MarshalJSONTo(e *jsontext.Encoder) error {
+	type wire {{ $.Name }}
+	return jsonv2.MarshalEncode(e, wire(s), jsonv2.OmitZeroStructFields(false))
+}
+
+// UnmarshalJSONFrom verifies that all required non-null members are present.
+func (s *{{ $.Name }}) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	if s == nil {
+		return validate.ErrNilPointer
+	}
+	var wire struct {
+		{{- range $f := $.Fields }}
+		{{ $f.Name }} *{{ $f.Type.Go }} {{ backquote $f.Tag.GetTags }}
+		{{- end }}
+	}
+	if err := jsonv2.UnmarshalDecode(d, &wire{{ if $.DenyAdditionalProps }}, jsonv2.RejectUnknownMembers(true){{ end }}); err != nil {
+		return err
+	}
+	var missing []validate.FieldError
+	{{- range $f := $.Fields }}
+	if wire.{{ $f.Name }} == nil {
+		missing = append(missing, validate.FieldError{Name: {{ quote $f.Tag.JSON }}, Error: validate.ErrFieldRequired})
+	}
+	{{- end }}
+	if len(missing) != 0 {
+		return &validate.Error{Fields: missing}
+	}
+	*s = {{ $.Name }}{
+		{{- range $f := $.Fields }}
+		{{ $f.Name }}: *wire.{{ $f.Name }},
+		{{- end }}
+	}
+	return nil
+}
+{{ end }}

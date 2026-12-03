@@ -186,6 +186,12 @@ func NewGenerator(spec *ogen.Spec, opts Options) (*Generator, error) {
 		return nil, &ErrBuildRouter{err: err}
 	}
 
+	if g.features.Has(JSONV2Replacement) {
+		if err := g.checkJSONV2Replacement(); err != nil {
+			return nil, errors.Wrap(err, JSONV2Replacement.Name)
+		}
+	}
+
 	return g, nil
 }
 

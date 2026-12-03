@@ -167,6 +167,7 @@ type ResponseElem struct {
 // templateFunctions returns functions which used in templates.
 func templateFunctions() template.FuncMap {
 	return template.FuncMap{
+		"jsonV2Replacement": func() bool { return false },
 		"errorf": func(format string, args ...any) (any, error) {
 			return nil, errors.Errorf(format, args...)
 		},

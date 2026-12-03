@@ -201,6 +201,10 @@ var (
 			`(type Foo struct{ Bar }) instead of defined types (type Foo Bar), ` +
 			`so methods of the original type are promoted. Opt-in, since it changes generated API.`,
 	}
+	JSONV2Replacement = Feature{
+		"experimental/json_v2_replacement",
+		"Prototype a v2-only JSON model and buffered HTTP transport for one simple POST operation.",
+	}
 	FormatStdlibUUID = Feature{
 		"format/stdlib_uuid",
 		`Uses the standard library uuid.UUID (Go 1.27+) for "format: uuid" instead of ` +
@@ -246,6 +250,7 @@ var AllFeatures = []Feature{
 	OgenUnimplemented,
 	DebugExampleTests,
 	SchemaEmbedStructAliases,
+	JSONV2Replacement,
 	FormatStdlibUUID,
 	NamingCamelInitialisms,
 	SchemaOptionalPointers,

@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info: {title: Echo, version: '1'}
+paths:
+  /echo:
+    post:
+      operationId: echo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Message'}
+      responses:
+        '200':
+          description: Echo
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Message'}
+components:
+  schemas:
+    Message:
+      type: object
+      required: [text, count, enabled]
+      properties:
+        text: {type: string}
+        count: {type: integer, format: int64}
+        enabled: {type: boolean}

@@ -1,0 +1,5 @@
+generator:
+  go_version: '1.27'
+  features:
+    enable: [experimental/json_v2_replacement]
+    disable: [ogen/otel]
