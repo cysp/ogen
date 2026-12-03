@@ -112,7 +112,8 @@
                   "schema/embed_struct_aliases",
                   "format/stdlib_uuid",
                   "naming/camel_initialisms",
-                  "schema/optional_pointers"
+                  "schema/optional_pointers",
+                  "schema/json_v2_hooks"
                 ],
                 "enumDescriptions": [
                   "Generate client code for API paths.",
@@ -132,7 +133,8 @@
                   "Generate aliases of object schemas as structs embedding the original type, so its methods are promoted.",
                   "Use the standard library uuid.UUID (Go 1.27+) for format: uuid. Enabled automatically if the target Go version is 1.27 or newer.",
                   "Apply initialism rules (ID, URL, HTTP, ...) to camelCase identifiers, e.g. userId -> UserID.",
-                  "Generate New<Type>FromPtr constructors and Ptr methods for Opt*, Nil* and OptNil* wrappers."
+                  "Generate New<Type>FromPtr constructors and Ptr methods for Opt*, Nil* and OptNil* wrappers.",
+                  "Generate Go 1.27 JSON v2 streaming methods for supported fixed objects."
                 ]
               },
               "default": [
@@ -167,7 +169,8 @@
                   "schema/embed_struct_aliases",
                   "format/stdlib_uuid",
                   "naming/camel_initialisms",
-                  "schema/optional_pointers"
+                  "schema/optional_pointers",
+                  "schema/json_v2_hooks"
                 ],
                 "enumDescriptions": [
                   "Disable client code generation for API paths.",
@@ -187,7 +190,8 @@
                   "Disable generating aliases of object schemas as embedding structs.",
                   "Keep github.com/google/uuid for format: uuid even if the target Go version is 1.27 or newer.",
                   "Disable applying initialism rules to camelCase identifiers.",
-                  "Disable New<Type>FromPtr constructors and Ptr methods for optional wrappers."
+                  "Disable New<Type>FromPtr constructors and Ptr methods for optional wrappers.",
+                  "Disable Go 1.27 JSON v2 streaming methods for supported fixed objects."
                 ]
               },
               "default": []
