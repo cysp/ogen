@@ -177,7 +177,7 @@ func (s *Server) handleDataGetRequest(args [2]string, argsEscaped bool, w http.R
 
 	if err := encodeDataGetResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -305,7 +305,7 @@ func (s *Server) handleDataGetAnyRequest(args [0]string, argsEscaped bool, w htt
 
 	if err := encodeDataGetAnyResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -452,7 +452,7 @@ func (s *Server) handleDataGetIDRequest(args [1]string, argsEscaped bool, w http
 
 	if err := encodeDataGetIDResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return

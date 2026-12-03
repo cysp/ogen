@@ -151,7 +151,7 @@ func (s *Server) handleIntegerNumberRequest(args [0]string, argsEscaped bool, w 
 
 	if err := encodeIntegerNumberResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -277,7 +277,7 @@ func (s *Server) handleJaegerAnyOfRequest(args [0]string, argsEscaped bool, w ht
 
 	if err := encodeJaegerAnyOfResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return
@@ -403,7 +403,7 @@ func (s *Server) handleOneUUIDRequest(args [0]string, argsEscaped bool, w http.R
 
 	if err := encodeOneUUIDResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return

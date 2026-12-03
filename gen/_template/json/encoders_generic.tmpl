@@ -2,135 +2,67 @@
 {{- define "json/encoders_generic" }}
 {{ $g := $.GenericOf }}
 {{ $v := $.GenericVariant }}
-// Encode encodes {{ $g.Go }} as json.
-func (o {{ $.ReadOnlyReceiver }}) Encode(e *jx.Encoder{{ if $g.Format }}, format func(*jx.Encoder, {{ $g.Go }}){{ end }}) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (o {{ $.ReadOnlyReceiver }}) MarshalJSONTo(e *jsontext.Encoder) error {
+{{- if $g.Format }}
+	return o.marshalFormatted(e, {{ template "json/format_encoder" $g }})
+}
+func (o {{ $.ReadOnlyReceiver }}) marshalFormatted(e *jsontext.Encoder, format func(*jsontext.Encoder, {{ $g.Go }}) error) error {
+{{- end }}
 {{- if $v.Optional }}
-	if !o.Set {
-		return
-	}
+	if !o.Set { return e.WriteToken(jsontext.Null) }
 {{- end }}
 {{- if $v.Nullable }}
-	if o.Null {
-		e.Null()
-		return
+	if o.Null { return e.WriteToken(jsontext.Null) }
+{{- end }}
+{{- if $g.Format }}
+	return format(e, o.Value)
+{{- else }}
+	{{ template "json/enc_item" elem $g "o.Value" }}
+	return nil
+{{- end }}
+}
+
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (o *{{ $.Name }}) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+{{- if $v.OnlyOptional }}
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil { return err }
+		o.Reset()
+		return nil
 	}
 {{- end }}
 {{- if $g.Format }}
-	format(e, o.Value)
-{{- else if $g.JSON.TimeFormat }}
-	json.EncodeTimeFormat(e, o.Value, {{ $g.JSON.TimeFormat }})
-{{- else if $g.JSON.Encoder }}
-	json.Encode{{ $g.JSON.Encoder }}(e, o.Value)
-{{- else if $g.JSON.Fn }}
-	{{- if $g.IsAny }}
-		{{ errorf "unexpected optional any" }}
-	{{- end }}
-	e.{{ $g.JSON.Fn }}({{ $g.Primitive }}(o.Value))
-{{- else if $g.IsNull }}
-	e.Null()
-{{- else if $g.IsArray }}
-	{{- template "json/enc_array_elems" elem $g "o.Value" -}}
-{{- else if $g.IsPointer }}
-	{{- if $g.NilSemantic.Null }}
-	if o.Value == nil {
-		e.Null()
-		return
-	}
-	{{- end }}
-	o.Value.Encode(e)
-{{- else if or ($g.IsStruct) ($g.IsMap) ($g.IsEnum) ($g.IsSum) ($g.IsAlias) }}
-	o.Value.Encode(e)
-{{- else }}
-	{{ errorf "unexpected kind %s" $g.Kind }}
-{{- end }}
+	return o.unmarshalFormatted(d, {{ template "json/format_decoder" $g }})
+}
+func (o *{{ $.Name }}) unmarshalFormatted(d *jsontext.Decoder, format func(*jsontext.Decoder) ({{ $g.Go }}, error)) error {
+{{- else if $v.OnlyOptional }}
+	return o.unmarshalPresent(d)
 }
 
-// Decode decodes {{ $g.Go }} from json.
-func (o *{{ $.Name }}) Decode(d *jx.Decoder{{ if $g.Format }}, format func(*jx.Decoder) ({{ $g.Go }}, error){{ end }}) error {
-	if o == nil {
-		return errors.New({{ printf "invalid: unable to decode %s to nil" $.Name | quote }})
-	}
-	{{- if $v.Nullable }}
-	if d.Next() == jx.Null {
-		if err := d.Null(); err != nil {
-			return err
-		}
-
-		var v {{ $g.Go }}
-		o.Value = v
-		{{- if $v.Optional }}
-			o.Set = true
-		{{- end }}
-		o.Null = true
+// unmarshalPresent decodes a present property according to its underlying schema.
+func (o *{{ $.Name }}) unmarshalPresent(d *jsontext.Decoder) error {
+{{- end }}
+{{- if $v.Nullable }}
+	if d.PeekKind() == 'n' {
+		if err := d.SkipValue(); err != nil { return err }
+		o.SetToNull()
 		return nil
 	}
-	{{- end }}
-
-	{{- if $v.Optional }}
-		o.Set = true
-	{{- end }}
-	{{- if $v.Nullable }}
-		o.Null = false
-	{{- end }}
-	{{- if $g.Format }}
-		v, err := format(d)
-		if err != nil {
-			return err
-		}
-		o.Value = v
-	{{- else if $g.JSON.TimeFormat }}
-		v, err := json.DecodeTimeFormat(d, {{ $g.JSON.TimeFormat }})
-		if err != nil {
-			return err
-		}
-		o.Value = v
-	{{- else if $g.JSON.Decoder }}
-		v, err := json.Decode{{ $g.JSON.Decoder }}(d)
-		if err != nil {
-			return err
-		}
-		o.Value = v
-	{{- else if $g.IsPointer }}
-		{{- if $g.NilSemantic.Null }}
-		if d.Next() == jx.Null {
-			if err := d.Null(); err != nil {
-				return err
-			}
-			o.Value = nil
-			return nil
-		}
-		{{- end }}
-		o.Value = new({{ $g.PointerTo.Go }})
-		if err := o.Value.Decode(d); err != nil {
-			return err
-		}
-	{{- else if or ($g.IsStruct) ($g.IsEnum) ($g.IsSum) ($g.IsAlias)  }}
-		if err := o.Value.Decode(d); err != nil {
-			return err
-		}
-	{{- else if $g.IsMap }}
-		{{- if not $g.Fields }}
-		o.Value = make({{ $g.Go }})
-		{{- end }}
-		if err := o.Value.Decode(d); err != nil {
-			return err
-		}
-	{{- else if $g.IsArray }}
-		{{ template "json/dec_array_elems" elem $g "o.Value" }}
-	{{- else if $g.JSON.Fn }}
-		v, err := d.{{ $g.JSON.Decode }}
-		if err != nil {
-			return err
-		}
-		o.Value = {{ $g.Go }}(v)
-	{{- else if $g.IsNull }}
-		if err := d.Null(); err != nil {
-			return err
-		}
-	{{- else }}
-		{{ errorf "unexpected kind %s" $g.Kind }}
-	{{- end }}
+{{- end }}
+{{- if $v.Optional }}
+	o.Set = true
+{{- end }}
+{{- if $v.Nullable }}
+	o.Null = false
+{{- end }}
+{{- if $g.Format }}
+	v, err := format(d)
+	if err != nil { return err }
+	o.Value = v
+{{- else }}
+	{{ template "json/dec" elem $g "o.Value" }}
+{{- end }}
 	return nil
 }
-
-{{ end }}
+{{- end }}

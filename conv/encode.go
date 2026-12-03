@@ -4,6 +4,8 @@ import (
 	"encoding"
 	"encoding/base64"
 	stdjson "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"net"
 	"net/netip"
 	"net/url"
@@ -11,11 +13,8 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/go-faster/jx"
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
-
-	"github.com/ogen-go/ogen/json"
 )
 
 func IntToString(v int) string     { return strconv.Itoa(v) }
@@ -84,7 +83,7 @@ func StringDecimalToString(v decimal.Decimal) string { return v.String() }
 
 type (
 	marshaler[T any] interface {
-		json.Marshaler
+		jsonv2.MarshalerTo
 		*T
 	}
 	textMarshaler[T any] interface {
@@ -101,15 +100,18 @@ type (
 	}
 )
 
-func NativeToString[T any, P marshaler[T]](v T) string {
-	e := &jx.Encoder{}
-	P(&v).Encode(e)
-	return BytesToString(e.Bytes())
+func NativeToString[T any, P marshaler[T]](v T) (string, error) {
+	data, err := jsonv2.Marshal(P(&v))
+	return string(data), err
 }
 
-func StringNativeToString[T any, P marshaler[T]](v T) string {
-	s, _ := strconv.Unquote(NativeToString[T, P](v))
-	return s
+func StringNativeToString[T any, P marshaler[T]](v T) (string, error) {
+	data, err := jsonv2.Marshal(P(&v))
+	if err != nil {
+		return "", err
+	}
+	s, err := jsontext.AppendUnquote(nil, data)
+	return string(s), err
 }
 
 func TextToString[T any, P textMarshaler[T]](v T) string {

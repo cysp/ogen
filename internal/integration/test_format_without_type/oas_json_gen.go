@@ -3,41 +3,66 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"math/bits"
 	"strconv"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/validate"
 )
 
-// Encode implements json.Marshaler.
-func (s *TimestampOK) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *TimestampOK) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *TimestampOK) encodeFields(e *jx.Encoder) {
+func (s *TimestampOK) encodeFields(e *jsontext.Encoder) error {
 	{
 		if len(s.Date) != 0 {
-			e.FieldStart("date")
-			e.Raw(s.Date)
+
+			if err := e.WriteToken(jsontext.String("date")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.Date); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if len(s.Time) != 0 {
-			e.FieldStart("time")
-			e.Raw(s.Time)
+
+			if err := e.WriteToken(jsontext.String("time")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.Time); err != nil {
+				return err
+			}
 		}
 	}
 	{
 		if len(s.UUID) != 0 {
-			e.FieldStart("uuid")
-			e.Raw(s.UUID)
+
+			if err := e.WriteToken(jsontext.String("uuid")); err != nil {
+				return err
+			}
+
+			if err := jsonv2.MarshalEncode(e, s.UUID); err != nil {
+				return err
+			}
 		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfTimestampOK = [3]string{
@@ -46,57 +71,57 @@ var jsonFieldsNameOfTimestampOK = [3]string{
 	2: "uuid",
 }
 
-// Decode decodes TimestampOK from json.
-func (s *TimestampOK) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *TimestampOK) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode TimestampOK to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "date":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.RawAppend(nil)
-				s.Date = jx.Raw(v)
-				if err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.Date); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"date\"")
+				return err
 			}
 		case "time":
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				v, err := d.RawAppend(nil)
-				s.Time = jx.Raw(v)
-				if err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.Time); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"time\"")
+				return err
 			}
 		case "uuid":
 			requiredBitSet[0] |= 1 << 2
+
 			if err := func() error {
-				v, err := d.RawAppend(nil)
-				s.UUID = jx.Raw(v)
-				if err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &s.UUID); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"uuid\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode TimestampOK")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -132,17 +157,4 @@ func (s *TimestampOK) Decode(d *jx.Decoder) error {
 	}
 
 	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *TimestampOK) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *TimestampOK) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
 }

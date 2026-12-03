@@ -3,12 +3,15 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
+	"io"
 	"net/http"
 	"net/url"
+	"strings"
 	"time"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
@@ -307,15 +310,16 @@ func decodeContentParametersParams(args [1]string, argsEscaped bool, r *http.Req
 				if err != nil {
 					return err
 				}
-				if err := func(d *jx.Decoder) error {
-					if err := params.Query.Decode(d); err != nil {
+				{
+					d := jsontext.NewDecoder(strings.NewReader(val))
+					if err := jsonv2.UnmarshalDecode(d, &params.Query); err != nil {
 						return err
 					}
+					if err := d.SkipValue(); err != io.EOF {
+						return errors.New("unexpected trailing data")
+					}
 					return nil
-				}(jx.DecodeStr(val)); err != nil {
-					return err
 				}
-				return nil
 			}); err != nil {
 				return err
 			}
@@ -361,15 +365,16 @@ func decodeContentParametersParams(args [1]string, argsEscaped bool, r *http.Req
 				if err != nil {
 					return err
 				}
-				if err := func(d *jx.Decoder) error {
-					if err := params.Path.Decode(d); err != nil {
+				{
+					d := jsontext.NewDecoder(strings.NewReader(val))
+					if err := jsonv2.UnmarshalDecode(d, &params.Path); err != nil {
 						return err
 					}
+					if err := d.SkipValue(); err != io.EOF {
+						return errors.New("unexpected trailing data")
+					}
 					return nil
-				}(jx.DecodeStr(val)); err != nil {
-					return err
 				}
-				return nil
 			}(); err != nil {
 				return err
 			}
@@ -404,15 +409,16 @@ func decodeContentParametersParams(args [1]string, argsEscaped bool, r *http.Req
 				if err != nil {
 					return err
 				}
-				if err := func(d *jx.Decoder) error {
-					if err := params.XHeader.Decode(d); err != nil {
+				{
+					d := jsontext.NewDecoder(strings.NewReader(val))
+					if err := jsonv2.UnmarshalDecode(d, &params.XHeader); err != nil {
 						return err
 					}
+					if err := d.SkipValue(); err != io.EOF {
+						return errors.New("unexpected trailing data")
+					}
 					return nil
-				}(jx.DecodeStr(val)); err != nil {
-					return err
 				}
-				return nil
 			}); err != nil {
 				return err
 			}
@@ -447,15 +453,16 @@ func decodeContentParametersParams(args [1]string, argsEscaped bool, r *http.Req
 				if err != nil {
 					return err
 				}
-				if err := func(d *jx.Decoder) error {
-					if err := params.Cookie.Decode(d); err != nil {
+				{
+					d := jsontext.NewDecoder(strings.NewReader(val))
+					if err := jsonv2.UnmarshalDecode(d, &params.Cookie); err != nil {
 						return err
 					}
+					if err := d.SkipValue(); err != io.EOF {
+						return errors.New("unexpected trailing data")
+					}
 					return nil
-				}(jx.DecodeStr(val)); err != nil {
-					return err
 				}
-				return nil
 			}); err != nil {
 				return err
 			}
@@ -906,16 +913,22 @@ func decodeOptionalContentParametersParams(args [0]string, argsEscaped bool, r *
 				if err != nil {
 					return err
 				}
-				if err := func(d *jx.Decoder) error {
+				{
+					d := jsontext.NewDecoder(strings.NewReader(val))
 					params.Query.Reset()
-					if err := params.Query.Decode(d); err != nil {
+					if d.PeekKind() == 'n' {
+						// In an object, the name establishes presence even if the value is null.
+						if err := params.Query.unmarshalPresent(d); err != nil {
+							return err
+						}
+					} else if err := jsonv2.UnmarshalDecode(d, &params.Query); err != nil {
 						return err
 					}
+					if err := d.SkipValue(); err != io.EOF {
+						return errors.New("unexpected trailing data")
+					}
 					return nil
-				}(jx.DecodeStr(val)); err != nil {
-					return err
 				}
-				return nil
 			}); err != nil {
 				return err
 			}
@@ -955,16 +968,22 @@ func decodeOptionalContentParametersParams(args [0]string, argsEscaped bool, r *
 				if err != nil {
 					return err
 				}
-				if err := func(d *jx.Decoder) error {
+				{
+					d := jsontext.NewDecoder(strings.NewReader(val))
 					params.XHeader.Reset()
-					if err := params.XHeader.Decode(d); err != nil {
+					if d.PeekKind() == 'n' {
+						// In an object, the name establishes presence even if the value is null.
+						if err := params.XHeader.unmarshalPresent(d); err != nil {
+							return err
+						}
+					} else if err := jsonv2.UnmarshalDecode(d, &params.XHeader); err != nil {
 						return err
 					}
+					if err := d.SkipValue(); err != io.EOF {
+						return errors.New("unexpected trailing data")
+					}
 					return nil
-				}(jx.DecodeStr(val)); err != nil {
-					return err
 				}
-				return nil
 			}); err != nil {
 				return err
 			}
@@ -1004,16 +1023,22 @@ func decodeOptionalContentParametersParams(args [0]string, argsEscaped bool, r *
 				if err != nil {
 					return err
 				}
-				if err := func(d *jx.Decoder) error {
+				{
+					d := jsontext.NewDecoder(strings.NewReader(val))
 					params.Cookie.Reset()
-					if err := params.Cookie.Decode(d); err != nil {
+					if d.PeekKind() == 'n' {
+						// In an object, the name establishes presence even if the value is null.
+						if err := params.Cookie.unmarshalPresent(d); err != nil {
+							return err
+						}
+					} else if err := jsonv2.UnmarshalDecode(d, &params.Cookie); err != nil {
 						return err
 					}
+					if err := d.SkipValue(); err != io.EOF {
+						return errors.New("unexpected trailing data")
+					}
 					return nil
-				}(jx.DecodeStr(val)); err != nil {
-					return err
 				}
-				return nil
 			}); err != nil {
 				return err
 			}

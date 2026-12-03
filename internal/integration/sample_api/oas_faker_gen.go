@@ -3,13 +3,13 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"fmt"
 	"net/netip"
 	"net/url"
 	"time"
+	"uuid"
 
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
 )
 
@@ -29,7 +29,7 @@ func (s *AnyTest) SetFake() {
 		{
 			s.AnyArray = nil
 			for i := 0; i < 0; i++ {
-				var elem jx.Raw
+				var elem jsontext.Value
 				{
 					elem = []byte("null")
 				}
@@ -42,8 +42,8 @@ func (s *AnyTest) SetFake() {
 // SetFake set fake values.
 func (s *AnyTestAnyMap) SetFake() {
 	var (
-		elem jx.Raw
-		m    map[string]jx.Raw = s.init()
+		elem jsontext.Value
+		m    map[string]jsontext.Value = s.init()
 	)
 	for i := 0; i < 0; i++ {
 		m[fmt.Sprintf("fake%d", i)] = elem
@@ -715,10 +715,26 @@ func (s *Issue943Map) SetFake() {
 			s.Pattern0Props.SetFake()
 		}
 	}
+	{
+		{
+			s.Pattern1Props.SetFake()
+		}
+	}
 }
 
 // SetFake set fake values.
 func (s *Issue943MapPattern0) SetFake() {
+	var (
+		elem string
+		m    map[string]string = s.init()
+	)
+	for i := 0; i < 0; i++ {
+		m[fmt.Sprintf("fake%d", i)] = elem
+	}
+}
+
+// SetFake set fake values.
+func (s *Issue943MapPattern1) SetFake() {
 	var (
 		elem string
 		m    map[string]string = s.init()

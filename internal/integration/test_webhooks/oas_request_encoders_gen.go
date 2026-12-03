@@ -4,9 +4,9 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
 )
 
@@ -19,13 +19,10 @@ func encodePublishEventRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -39,13 +36,10 @@ func encodeUpdateWebhookRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }

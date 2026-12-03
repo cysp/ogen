@@ -1,126 +1,79 @@
 {{- /*gotype: github.com/ogen-go/ogen/gen.Elem*/ -}}
 
-{{/* Encode field */}}
-{{- define "json/enc_field" -}}
-{{- if $.Tag.JSON  }}
-e.FieldStart({{ $.Tag.EscapedJSON }})
+{{- define "json/enc_field" }}
+{{- if $.Tag.JSON }}
+{{- if $.TrackName }}
+seen[{{ $.Tag.EscapedJSON }}] = struct{}{}
 {{- end }}
-{{- end -}}
+if err := e.WriteToken(jsontext.String({{ $.Tag.EscapedJSON }})); err != nil {
+	return err
+}
+{{- end }}
+{{- end }}
 
-{{/* Encode generic with respect of nullable/optional and special format */}}
-{{- define "json/enc_generic" -}}
-{{- $g := $.Type.GenericOf -}}
-{{- $v := $.Type.GenericVariant -}}
-
-{{- if $v.Optional -}}
+{{- define "json/enc" }}
+{{- $t := $.Type }}
+{{- if and $t.IsGeneric $t.GenericVariant.Optional $.Tag.JSON }}
 if {{ $.Var }}.Set {
-	{{- template "json/enc_generic_field" $ }}
+	{{ template "json/enc_member" $ }}
+}
+{{- else if and $.Tag.JSON (or (and $t.IsArray $t.NilSemantic.Optional) (and (or $t.IsMap $t.IsPointer $t.IsAlias $t.IsStruct $t.IsSum $t.IsEnum) (or $t.NilSemantic.Optional $t.NilSemantic.Invalid))) }}
+if {{ $.Var }} != nil {
+	{{ template "json/enc_member" $ }}
+}
+{{- else if and $.Tag.JSON $t.IsAny }}
+if len({{ $.Var }}) != 0 {
+	{{ template "json/enc_member" $ }}
 }
 {{- else }}
-	{{- template "json/enc_generic_field" $ }}
-{{- end -}}
-
+	{{ template "json/enc_member" $ }}
+{{- end }}
 {{- end }}
 
-{{- define "json/enc_generic_field" -}}
-{{- $g := $.Type.GenericOf -}}
-{{- $v := $.Type.GenericVariant -}}
-
-{{- template "json/enc_field" $ }}
-{{- if $g.Format }}
-	{{ if $g.JSON.TimeFormat -}}
-		{{ $.Var }}.Encode(e, json.NewTimeEncoder({{ $g.JSON.TimeFormat }}))
-	{{- else -}}
-		{{ $.Var }}.Encode(e, json.Encode{{ $g.JSON.Encoder }})
-	{{- end }}
-{{- else }}
-	{{ $.Var }}.Encode(e)
+{{- define "json/enc_member" }}
+{{ template "json/enc_field" $ }}
+{{ template "json/enc_item" $ }}
 {{- end }}
 
-{{- end }}
-
-{{/* Encode array with all elements */}}
-{{- define "json/enc_array_elems" }}
-	e.ArrStart()
-	for _, elem := range {{ $.Var }} {
-		{{- template "json/enc" array_elem $.Type.Item }}
-	}
-	e.ArrEnd()
-{{- end }}
-
-{{/* Encode array with respect for nil semantic */}}
-{{- define "json/enc_array" -}}
+{{- define "json/enc_item" }}
 {{- $t := $.Type }}
-{{- if $t.NilSemantic.Invalid -}}
-	{{- template "json/enc_field" $ -}}
-	{{- template "json/enc_array_elems" $ -}}
-{{- else if $t.NilSemantic.Optional -}}
-	if {{ $.Var }} != nil {
-		{{- template "json/enc_field" $ -}}
-		{{- template "json/enc_array_elems" $ -}}
-	}
-{{- else if $t.NilSemantic.Null -}}
-	{{- template "json/enc_field" $ }}
+{{- $j := $t.JSON }}
+{{- if $t.IsArray }}
+	{{- if $t.NilSemantic.Null }}
 	if {{ $.Var }} == nil {
-		e.Null()
+		if err := e.WriteToken(jsontext.Null); err != nil { return err }
 	} else {
-		{{- template "json/enc_array_elems" $ -}}
+		{{ template "json/enc_array_elems" $ }}
 	}
-{{- else -}}
-	{{ errorf "unexpected nil semantic %s" $t.NilSemantic }}
-{{- end -}}
-{{- end }}
-
-{{/* Encode value that implements jx.Encoder with respect to nil semantic */}}
-{{- define "json/enc_value" -}}
-{{- $t := $.Type -}}
-{{- if or ($t.NilSemantic.Invalid) ($t.NilSemantic.Optional) }}
-	if {{ $.Var }} != nil {
-		{{- template "json/enc_field" $ }}
-		{{ $.Var }}.Encode(e)
-	}
-{{- else if $t.NilSemantic.Null -}}
-	{{- template "json/enc_field" $ }}
-	if {{ $.Var }} == nil {
-		e.Null()
-	} else {
-		{{ $.Var }}.Encode(e)
-	}
-{{- else -}}
-	{{- template "json/enc_field" $ }}
-	{{ $.Var }}.Encode(e)
-{{- end -}}
-{{- end }}
-
-{{/* Encode any Elem as json */}}
-{{- define "json/enc" -}}
-	{{- $t := $.Type }}
-	{{- $j := $t.JSON }}
-	{{- if or ($t.IsStruct) ($t.IsMap) ($t.IsEnum) ($t.IsPointer) ($t.IsSum) ($t.IsAlias) -}}
-		{{- template "json/enc_value" $ }}
-	{{- else if $t.IsGeneric -}}
-		{{- template "json/enc_generic" $ }}
-	{{- else if $t.IsArray -}}
-		{{- template "json/enc_array" $ }}
-	{{- else if $t.IsAny }}
-		if len({{ $.Var }}) != 0 {
-			{{- template "json/enc_field" $ }}
-			e.{{ $j.Fn }}({{ $.Var }})
-		}
-	{{- else if $t.IsNull }}
-		_ = {{ $.Var }}
-		{{- template "json/enc_field" $ }}
-		e.Null()
-	{{- else if $j.TimeFormat }}
-		{{- template "json/enc_field" $ }}
-		json.EncodeTimeFormat(e, {{ $.Var }}, {{ $j.TimeFormat }})
-	{{- else if $j.Encoder -}}
-		{{- template "json/enc_field" $ }}
-		json.Encode{{ $j.Encoder }}(e, {{ $.Var }})
-	{{- else if $j.Fn -}}
-		{{- template "json/enc_field" $ }}
-		e.{{ $j.Fn }}({{ $.Var }})
-	{{- else -}}
-		{{ errorf "unsupported: %s" $t }}
+	{{- else }}
+		{{ template "json/enc_array_elems" $ }}
 	{{- end }}
-{{- end -}}
+{{- else if and $t.IsGeneric $t.GenericOf.Format }}
+	if err := {{ $.Var }}.marshalFormatted(e, {{ template "json/format_encoder" $t.GenericOf }}); err != nil { return err }
+{{- else if $t.IsNull }}
+	_ = {{ $.Var }}
+	if err := e.WriteToken(jsontext.Null); err != nil { return err }
+{{- else if and $t.IsPrimitive $j.TimeFormat }}
+	if err := jsoncodec.EncodeTimeFormat(e, {{ $.Var }}, {{ $j.TimeFormat }}); err != nil { return err }
+{{- else if and (or $t.IsExternal $t.IsPrimitive) $j.Encoder }}
+	if err := jsoncodec.Encode{{ $j.Encoder }}(e, {{ $.Var }}); err != nil { return err }
+{{- else }}
+	if err := jsonv2.MarshalEncode(e, {{ $.Var }}); err != nil { return err }
+{{- end }}
+{{- end }}
+
+{{- define "json/enc_array_elems" }}
+	if err := e.WriteToken(jsontext.BeginArray); err != nil { return err }
+	for _, elem := range {{ $.Var }} {
+		{{ template "json/enc_item" array_elem $.Type.Item }}
+	}
+	if err := e.WriteToken(jsontext.EndArray); err != nil { return err }
+{{- end }}
+
+{{- define "json/format_encoder" -}}
+	{{- if $.JSON.TimeFormat -}}
+	func(e *jsontext.Encoder, v {{ $.Go }}) error { return jsoncodec.EncodeTimeFormat(e, v, {{ $.JSON.TimeFormat }}) }
+	{{- else -}}
+	jsoncodec.Encode{{ $.JSON.Encoder }}
+	{{- end -}}
+{{- end }}

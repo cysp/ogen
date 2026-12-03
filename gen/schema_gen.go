@@ -161,12 +161,12 @@ func (g *schemaGen) generate(name string, schema *jsonschema.Schema, optional bo
 func (g *schemaGen) generate2(name string, schema *jsonschema.Schema) (ret *ir.Type, err error) {
 	if schema == nil {
 		// Empty schema (no schema field in OpenAPI spec).
-		// For responses: Allow jx.Raw since client must handle unknown JSON from server.
+		// For responses: Allow jsontext.Value since client must handle unknown JSON from server.
 		// For requests: Reject to avoid clients sending arbitrary data without spec guidance.
 		if g.request {
 			return nil, &ErrNotImplemented{Name: "empty schema in request body"}
 		}
-		// For responses, treat as "any valid JSON value" (jx.Raw).
+		// For responses, treat as "any valid JSON value" (jsontext.Value).
 		// Consistent with array item handling (line 437).
 		return ir.Any(nil), nil
 	}
@@ -711,7 +711,7 @@ func (g *schemaGen) checkDefaultType(s *jsonschema.Schema, val any) error {
 	}
 
 	// Sum types (oneOf/anyOf) carry no single Go type. Their default is rendered
-	// by decoding the value at runtime (the template emits elem.Decode), and the
+	// by decoding the value at runtime, and the
 	// spec parser already guaranteed the value is well-formed, so accept it here.
 	if len(s.OneOf)+len(s.AnyOf) > 0 {
 		return nil
@@ -795,7 +795,7 @@ func (g *schemaGen) checkDefaultType(s *jsonschema.Schema, val any) error {
 // the array schema's default value cannot be rendered as Go code, or "" otherwise.
 //
 // Renderable element kinds: primitives, enums, objects, maps, nested arrays, and
-// sum types (oneOf/anyOf, rendered via the variant's own Decode). Unsupported:
+// sum types (oneOf/anyOf, decoded using the generated JSON codec). Unsupported:
 // tuple/prefixItems arrays (which generate a struct, not a slice) and free-form
 // (typeless) items.
 func arrayDefaultUnsupported(s *jsonschema.Schema) string {

@@ -3,60 +3,75 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"math/bits"
 	"strconv"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/validate"
 )
 
-// Encode implements json.Marshaler.
-func (s *AcceptQueryParameterOKApplicationJSON) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *AcceptQueryParameterOKApplicationJSON) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *AcceptQueryParameterOKApplicationJSON) encodeFields(e *jx.Encoder) {
+func (s *AcceptQueryParameterOKApplicationJSON) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("version")
-		e.Str(s.Version)
+
+		if err := e.WriteToken(jsontext.String("version")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Version); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfAcceptQueryParameterOKApplicationJSON = [1]string{
 	0: "version",
 }
 
-// Decode decodes AcceptQueryParameterOKApplicationJSON from json.
-func (s *AcceptQueryParameterOKApplicationJSON) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *AcceptQueryParameterOKApplicationJSON) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode AcceptQueryParameterOKApplicationJSON to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "version":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Version = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Version); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"version\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode AcceptQueryParameterOKApplicationJSON")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -94,65 +109,65 @@ func (s *AcceptQueryParameterOKApplicationJSON) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *AcceptQueryParameterOKApplicationJSON) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AcceptQueryParameterOKApplicationJSON) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *ExplicitAcceptHeaderOKApplicationJSON) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *ExplicitAcceptHeaderOKApplicationJSON) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *ExplicitAcceptHeaderOKApplicationJSON) encodeFields(e *jx.Encoder) {
+func (s *ExplicitAcceptHeaderOKApplicationJSON) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("version")
-		e.Str(s.Version)
+
+		if err := e.WriteToken(jsontext.String("version")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Version); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfExplicitAcceptHeaderOKApplicationJSON = [1]string{
 	0: "version",
 }
 
-// Decode decodes ExplicitAcceptHeaderOKApplicationJSON from json.
-func (s *ExplicitAcceptHeaderOKApplicationJSON) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *ExplicitAcceptHeaderOKApplicationJSON) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode ExplicitAcceptHeaderOKApplicationJSON to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "version":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Version = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Version); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"version\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode ExplicitAcceptHeaderOKApplicationJSON")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -190,65 +205,65 @@ func (s *ExplicitAcceptHeaderOKApplicationJSON) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *ExplicitAcceptHeaderOKApplicationJSON) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ExplicitAcceptHeaderOKApplicationJSON) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *MultipleContentTypesWithParametersOKApplicationJSON) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *MultipleContentTypesWithParametersOKApplicationJSON) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *MultipleContentTypesWithParametersOKApplicationJSON) encodeFields(e *jx.Encoder) {
+func (s *MultipleContentTypesWithParametersOKApplicationJSON) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("data")
-		e.Str(s.Data)
+
+		if err := e.WriteToken(jsontext.String("data")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Data); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfMultipleContentTypesWithParametersOKApplicationJSON = [1]string{
 	0: "data",
 }
 
-// Decode decodes MultipleContentTypesWithParametersOKApplicationJSON from json.
-func (s *MultipleContentTypesWithParametersOKApplicationJSON) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *MultipleContentTypesWithParametersOKApplicationJSON) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode MultipleContentTypesWithParametersOKApplicationJSON to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "data":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Data = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Data); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"data\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode MultipleContentTypesWithParametersOKApplicationJSON")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -286,65 +301,65 @@ func (s *MultipleContentTypesWithParametersOKApplicationJSON) Decode(d *jx.Decod
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *MultipleContentTypesWithParametersOKApplicationJSON) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *MultipleContentTypesWithParametersOKApplicationJSON) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *MultipleContentTypesWithoutParametersOKApplicationJSON) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *MultipleContentTypesWithoutParametersOKApplicationJSON) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *MultipleContentTypesWithoutParametersOKApplicationJSON) encodeFields(e *jx.Encoder) {
+func (s *MultipleContentTypesWithoutParametersOKApplicationJSON) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("data")
-		e.Str(s.Data)
+
+		if err := e.WriteToken(jsontext.String("data")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Data); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfMultipleContentTypesWithoutParametersOKApplicationJSON = [1]string{
 	0: "data",
 }
 
-// Decode decodes MultipleContentTypesWithoutParametersOKApplicationJSON from json.
-func (s *MultipleContentTypesWithoutParametersOKApplicationJSON) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *MultipleContentTypesWithoutParametersOKApplicationJSON) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode MultipleContentTypesWithoutParametersOKApplicationJSON to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "data":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Data = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Data); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"data\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode MultipleContentTypesWithoutParametersOKApplicationJSON")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -380,17 +395,4 @@ func (s *MultipleContentTypesWithoutParametersOKApplicationJSON) Decode(d *jx.De
 	}
 
 	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *MultipleContentTypesWithoutParametersOKApplicationJSON) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *MultipleContentTypesWithoutParametersOKApplicationJSON) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
 }

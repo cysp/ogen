@@ -3,41 +3,41 @@
 package api
 
 import (
-	"github.com/go-faster/jx"
+	"encoding/json/jsontext"
 )
 
 type TimestampOK struct {
-	Date jx.Raw `json:"date"`
-	Time jx.Raw `json:"time"`
-	UUID jx.Raw `json:"uuid"`
+	Date jsontext.Value `json:"date"`
+	Time jsontext.Value `json:"time"`
+	UUID jsontext.Value `json:"uuid"`
 }
 
 // GetDate returns the value of Date.
-func (s *TimestampOK) GetDate() jx.Raw {
+func (s *TimestampOK) GetDate() jsontext.Value {
 	return s.Date
 }
 
 // GetTime returns the value of Time.
-func (s *TimestampOK) GetTime() jx.Raw {
+func (s *TimestampOK) GetTime() jsontext.Value {
 	return s.Time
 }
 
 // GetUUID returns the value of UUID.
-func (s *TimestampOK) GetUUID() jx.Raw {
+func (s *TimestampOK) GetUUID() jsontext.Value {
 	return s.UUID
 }
 
 // SetDate sets the value of Date.
-func (s *TimestampOK) SetDate(val jx.Raw) {
+func (s *TimestampOK) SetDate(val jsontext.Value) {
 	s.Date = val
 }
 
 // SetTime sets the value of Time.
-func (s *TimestampOK) SetTime(val jx.Raw) {
+func (s *TimestampOK) SetTime(val jsontext.Value) {
 	s.Time = val
 }
 
 // SetUUID sets the value of UUID.
-func (s *TimestampOK) SetUUID(val jx.Raw) {
+func (s *TimestampOK) SetUUID(val jsontext.Value) {
 	s.UUID = val
 }

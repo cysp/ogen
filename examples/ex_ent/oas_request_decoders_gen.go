@@ -4,12 +4,13 @@ package api
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/validate"
 )
@@ -45,9 +46,7 @@ func (s *Server) decodeCreatePetRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -60,14 +59,14 @@ func (s *Server) decodeCreatePetRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request CreatePetReq
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -116,9 +115,7 @@ func (s *Server) decodeCreatePetCategoriesRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -131,14 +128,14 @@ func (s *Server) decodeCreatePetCategoriesRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request CreatePetCategoriesReq
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -187,9 +184,7 @@ func (s *Server) decodeCreatePetFriendsRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -202,14 +197,14 @@ func (s *Server) decodeCreatePetFriendsRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request CreatePetFriendsReq
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -258,9 +253,7 @@ func (s *Server) decodeCreatePetOwnerRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -273,14 +266,14 @@ func (s *Server) decodeCreatePetOwnerRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request CreatePetOwnerReq
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -329,9 +322,7 @@ func (s *Server) decodeUpdatePetRequest(r *http.Request) (
 			return req, rawBody, close, validate.ErrBodyRequired
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -344,14 +335,14 @@ func (s *Server) decodeUpdatePetRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request UpdatePetReq
 		if err := func() error {
-			if err := request.Decode(d); err != nil {
+			if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil

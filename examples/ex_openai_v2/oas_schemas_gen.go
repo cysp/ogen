@@ -3,7 +3,10 @@
 package api
 
 import (
+	"bytes"
 	"context"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"iter"
@@ -14,7 +17,6 @@ import (
 	"time"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/sse"
 )
 
@@ -5289,19 +5291,17 @@ func (s *CreateChatCompletionOKTextEventStream) All(ctx context.Context,
 func (s *CreateChatCompletionOKTextEventStream) decodeEvent(raw sse.Event,
 ) (CreateChatCompletionOKTextEventStreamEvent, error) {
 	var data CreateChatCompletionOKTextEventStreamEventData
-	buf := []byte(raw.Data)
-	if !jx.Valid(buf) {
-		e := jx.GetEncoder()
-		e.Str(raw.Data)
-		buf = append([]byte(nil), e.Bytes()...)
-		jx.PutEncoder(e)
+	buf, err := raw.JSONData(true)
+	if err != nil {
+		var event CreateChatCompletionOKTextEventStreamEvent
+		return event, err
 	}
-	d := jx.DecodeBytes(buf)
+	d := jsontext.NewDecoder(bytes.NewReader(buf))
 	if err := func() error {
-		if err := data.Decode(d); err != nil {
+		if err := jsonv2.UnmarshalDecode(d, &data); err != nil {
 			return err
 		}
-		if err := d.Skip(); err != io.EOF {
+		if err := d.SkipValue(); err != io.EOF {
 			return errors.New("unexpected trailing data")
 		}
 		return nil
@@ -7538,13 +7538,17 @@ func (s *CreateResponseOKTextEventStream) All(ctx context.Context,
 func (s *CreateResponseOKTextEventStream) decodeEvent(raw sse.Event,
 ) (CreateResponseOKTextEventStreamEvent, error) {
 	var data ResponseStreamEvent
-	buf := []byte(raw.Data)
-	d := jx.DecodeBytes(buf)
+	buf, err := raw.JSONData(false)
+	if err != nil {
+		var event CreateResponseOKTextEventStreamEvent
+		return event, err
+	}
+	d := jsontext.NewDecoder(bytes.NewReader(buf))
 	if err := func() error {
-		if err := data.Decode(d); err != nil {
+		if err := jsonv2.UnmarshalDecode(d, &data); err != nil {
 			return err
 		}
-		if err := d.Skip(); err != io.EOF {
+		if err := d.SkipValue(); err != io.EOF {
 			return errors.New("unexpected trailing data")
 		}
 		return nil
@@ -9000,12 +9004,12 @@ func (s *FunctionObject) SetStrict(val OptNilBool) {
 // [guide]: /docs/guides/function-calling
 // [JSON Schema reference]: https://json-schema.org/understanding-json-schema/
 // Ref: #/components/schemas/FunctionParameters
-type FunctionParameters map[string]jx.Raw
+type FunctionParameters map[string]jsontext.Value
 
 func (s *FunctionParameters) init() FunctionParameters {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -9245,12 +9249,12 @@ func (s *FunctionToolCallType) UnmarshalText(data []byte) error {
 }
 
 // A JSON schema object describing the parameters of the function.
-type FunctionToolParameters map[string]jx.Raw
+type FunctionToolParameters map[string]jsontext.Value
 
 func (s *FunctionToolParameters) init() FunctionToolParameters {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -18071,12 +18075,12 @@ func (s *ResponseFormatJsonSchemaJSONSchema) SetStrict(val OptNilBool) {
 //
 // [here]: https://json-schema.org/
 // Ref: #/components/schemas/ResponseFormatJsonSchemaSchema
-type ResponseFormatJsonSchemaSchema map[string]jx.Raw
+type ResponseFormatJsonSchemaSchema map[string]jsontext.Value
 
 func (s *ResponseFormatJsonSchemaSchema) init() ResponseFormatJsonSchemaSchema {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m

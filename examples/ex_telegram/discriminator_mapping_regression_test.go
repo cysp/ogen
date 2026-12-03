@@ -2,9 +2,9 @@ package api
 
 import (
 	"encoding/json"
+	jsonv2 "encoding/json/v2"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 )
 
@@ -107,7 +107,7 @@ func TestMixedDiscriminatorMapping(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			// Decode individual JSON
 			var result InlineQueryResult
-			require.NoError(t, result.Decode(jx.DecodeBytes([]byte(tt.inputJSON))), 
+			require.NoError(t, jsonv2.Unmarshal([]byte(tt.inputJSON), &result),
 				"Should decode %s mapping without error", 
 				map[bool]string{true: "explicit", false: "implicit"}[tt.isExplicitMapping])
 
@@ -205,9 +205,8 @@ func TestDiscriminatorMappingSettersPreserveExplicitMappings(t *testing.T) {
 			require.Equal(t, tt.expectedType, result.Type, "Discriminator should be set correctly")
 
 			// Encode to JSON and verify the type field
-			encoder := jx.Encoder{}
-			result.Encode(&encoder)
-			data := encoder.Bytes()
+			data, err := jsonv2.Marshal(result)
+			require.NoError(t, err)
 
 			// Parse just the type field to verify it matches expected
 			var typeCheck struct {
@@ -221,7 +220,7 @@ func TestDiscriminatorMappingSettersPreserveExplicitMappings(t *testing.T) {
 
 			// Verify round-trip preserves discriminator
 			var decoded InlineQueryResult
-			require.NoError(t, decoded.Decode(jx.DecodeBytes(data)), "Should decode without error")
+			require.NoError(t, jsonv2.Unmarshal(data, &decoded), "Should decode without error")
 			require.Equal(t, tt.expectedType, decoded.Type, "Discriminator should be preserved after round-trip")
 		})
 	}

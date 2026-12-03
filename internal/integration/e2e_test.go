@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	_ "embed"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"net/http"
@@ -12,9 +13,9 @@ import (
 	"net/url"
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	metricnoop "go.opentelemetry.io/otel/metric/noop"
@@ -23,7 +24,6 @@ import (
 	"github.com/ogen-go/ogen/conv"
 	api "github.com/ogen-go/ogen/internal/integration/sample_api"
 	"github.com/ogen-go/ogen/internal/integration/techempower"
-	"github.com/ogen-go/ogen/json"
 	"github.com/ogen-go/ogen/validate"
 )
 
@@ -303,7 +303,8 @@ func TestIntegration(t *testing.T) {
 		}
 
 		t.Run("Valid", func(t *testing.T) {
-			data := json.Encode(&pet)
+			data, err := jsonv2.Marshal(&pet)
+			require.NoError(t, err)
 			t.Logf("%s", data)
 			require.True(t, jx.Valid(data), "json should be valid")
 			require.JSONEq(t, petTestData, string(data), "should be equal to golden json")

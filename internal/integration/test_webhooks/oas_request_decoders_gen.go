@@ -4,12 +4,13 @@ package api
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/validate"
 )
@@ -48,9 +49,7 @@ func (s *Server) decodePublishEventRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -63,15 +62,20 @@ func (s *Server) decodePublishEventRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptEvent
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil
@@ -123,9 +127,7 @@ func (s *WebhookServer) decodeUpdateWebhookRequest(r *http.Request) (
 			return req, rawBody, close, nil
 		}
 		buf, err := io.ReadAll(r.Body)
-		defer func() {
-			_ = r.Body.Close()
-		}()
+		_ = r.Body.Close()
 		if err != nil {
 			return req, rawBody, close, err
 		}
@@ -138,15 +140,20 @@ func (s *WebhookServer) decodeUpdateWebhookRequest(r *http.Request) (
 		}
 
 		rawBody = append(rawBody, buf...)
-		d := jx.DecodeBytes(buf)
+		d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 		var request OptEvent
 		if err := func() error {
 			request.Reset()
-			if err := request.Decode(d); err != nil {
+			if d.PeekKind() == 'n' {
+				// In an object, the name establishes presence even if the value is null.
+				if err := request.unmarshalPresent(d); err != nil {
+					return err
+				}
+			} else if err := jsonv2.UnmarshalDecode(d, &request); err != nil {
 				return err
 			}
-			if err := d.Skip(); err != io.EOF {
+			if err := d.SkipValue(); err != io.EOF {
 				return errors.New("unexpected trailing data")
 			}
 			return nil

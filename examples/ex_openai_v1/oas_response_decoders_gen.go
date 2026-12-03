@@ -3,12 +3,15 @@
 package api
 
 import (
+	"bytes"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"mime"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/validate"
 )
@@ -27,14 +30,14 @@ func decodeCancelFineTuneResponse(resp *http.Response) (res FineTune, _ error) {
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response FineTune
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -68,14 +71,14 @@ func decodeCreateAnswerResponse(resp *http.Response) (res *CreateAnswerResponse,
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateAnswerResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -109,14 +112,14 @@ func decodeCreateChatCompletionResponse(resp *http.Response) (res *CreateChatCom
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateChatCompletionResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -159,14 +162,14 @@ func decodeCreateClassificationResponse(resp *http.Response) (res *CreateClassif
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateClassificationResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -200,14 +203,14 @@ func decodeCreateCompletionResponse(resp *http.Response) (res *CreateCompletionR
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateCompletionResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -250,14 +253,14 @@ func decodeCreateEditResponse(resp *http.Response) (res *CreateEditResponse, _ e
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateEditResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -300,14 +303,14 @@ func decodeCreateEmbeddingResponse(resp *http.Response) (res *CreateEmbeddingRes
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateEmbeddingResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -350,14 +353,14 @@ func decodeCreateFileResponse(resp *http.Response) (res OpenAIFile, _ error) {
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response OpenAIFile
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -391,14 +394,14 @@ func decodeCreateFineTuneResponse(resp *http.Response) (res FineTune, _ error) {
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response FineTune
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -432,14 +435,14 @@ func decodeCreateImageResponse(resp *http.Response) (res ImagesResponse, _ error
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response ImagesResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -473,14 +476,14 @@ func decodeCreateImageEditResponse(resp *http.Response) (res ImagesResponse, _ e
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response ImagesResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -514,14 +517,14 @@ func decodeCreateImageVariationResponse(resp *http.Response) (res ImagesResponse
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response ImagesResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -555,14 +558,14 @@ func decodeCreateModerationResponse(resp *http.Response) (res *CreateModerationR
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateModerationResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -605,14 +608,14 @@ func decodeCreateSearchResponse(resp *http.Response) (res *CreateSearchResponse,
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateSearchResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -655,14 +658,14 @@ func decodeCreateTranscriptionResponse(resp *http.Response) (res *CreateTranscri
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateTranscriptionResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -696,14 +699,14 @@ func decodeCreateTranslationResponse(resp *http.Response) (res *CreateTranslatio
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response CreateTranslationResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -737,14 +740,14 @@ func decodeDeleteFileResponse(resp *http.Response) (res *DeleteFileResponse, _ e
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response DeleteFileResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -778,14 +781,14 @@ func decodeDeleteModelResponse(resp *http.Response) (res *DeleteModelResponse, _
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response DeleteModelResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -819,16 +822,14 @@ func decodeDownloadFileResponse(resp *http.Response) (res string, _ error) {
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response string
 			if err := func() error {
-				v, err := d.Str()
-				response = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -862,14 +863,14 @@ func decodeListEnginesResponse(resp *http.Response) (res *ListEnginesResponse, _
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response ListEnginesResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -912,14 +913,14 @@ func decodeListFilesResponse(resp *http.Response) (res *ListFilesResponse, _ err
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response ListFilesResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -962,14 +963,14 @@ func decodeListFineTuneEventsResponse(resp *http.Response) (res *ListFineTuneEve
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response ListFineTuneEventsResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -1012,14 +1013,14 @@ func decodeListFineTunesResponse(resp *http.Response) (res *ListFineTunesRespons
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response ListFineTunesResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -1062,14 +1063,14 @@ func decodeListModelsResponse(resp *http.Response) (res *ListModelsResponse, _ e
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response ListModelsResponse
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -1112,14 +1113,14 @@ func decodeRetrieveEngineResponse(resp *http.Response) (res Engine, _ error) {
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response Engine
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -1153,14 +1154,14 @@ func decodeRetrieveFileResponse(resp *http.Response) (res OpenAIFile, _ error) {
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response OpenAIFile
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -1194,14 +1195,14 @@ func decodeRetrieveFineTuneResponse(resp *http.Response) (res FineTune, _ error)
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response FineTune
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil
@@ -1235,14 +1236,14 @@ func decodeRetrieveModelResponse(resp *http.Response) (res Model, _ error) {
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 
 			var response Model
 			if err := func() error {
-				if err := response.Decode(d); err != nil {
+				if err := jsonv2.UnmarshalDecode(d, &response); err != nil {
 					return err
 				}
-				if err := d.Skip(); err != io.EOF {
+				if err := d.SkipValue(); err != io.EOF {
 					return errors.New("unexpected trailing data")
 				}
 				return nil

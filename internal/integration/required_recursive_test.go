@@ -1,6 +1,7 @@
 package integration
 
 import (
+	jsonv2 "encoding/json/v2"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -15,16 +16,16 @@ func TestRequiredRecursive(t *testing.T) {
 		`{"b":{"a":{"b":{"a":{"kind":"leaf"}}}}}`,
 	} {
 		var value api.A
-		require.NoError(t, value.UnmarshalJSON([]byte(input)), input)
+		require.NoError(t, jsonv2.Unmarshal([]byte(input), &value), input)
 		require.NoError(t, value.Validate())
-		got, err := value.MarshalJSON()
+		got, err := jsonv2.Marshal(value)
 		require.NoError(t, err)
 		require.JSONEq(t, input, string(got))
 	}
 
 	for _, input := range []string{`{}`, `{"b":null}`, `{"b":{}}`, `{"b":{"a":null}}`} {
 		var value api.ARecursive
-		require.Error(t, value.UnmarshalJSON([]byte(input)), input)
+		require.Error(t, jsonv2.Unmarshal([]byte(input), &value), input)
 	}
 	var missing api.ARecursive
 	require.Error(t, missing.Validate())

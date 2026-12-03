@@ -3,13 +3,14 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"net/http"
+	"strings"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/_testdata/testtypes"
 	"github.com/ogen-go/ogen/conv"
-	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
 	"github.com/ogen-go/ogen/uri"
@@ -167,7 +168,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	q := uri.NewQueryDecoder(r.URL.Query())
 	// Set default value for query: ogenString.
 	{
-		val, _ := json.DecodeNative[testtypes.StringOgen](jx.DecodeStr("\"10\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.StringOgen](jsontext.NewDecoder(strings.NewReader("\"10\"")))
 		params.OgenString.SetTo(val)
 	}
 	// Decode query: ogenString.
@@ -213,7 +214,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: ogenNumber.
 	{
-		val, _ := json.DecodeNative[testtypes.NumberOgen](jx.DecodeStr("20"))
+		val, _ := jsoncodec.DecodeExternal[testtypes.NumberOgen](jsontext.NewDecoder(strings.NewReader("20")))
 		params.OgenNumber.SetTo(val)
 	}
 	// Decode query: ogenNumber.
@@ -259,7 +260,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: jsonString.
 	{
-		val, _ := json.DecodeJSON[testtypes.StringJSON](jx.DecodeStr("\"30\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.StringJSON](jsontext.NewDecoder(strings.NewReader("\"30\"")))
 		params.JsonString.SetTo(val)
 	}
 	// Decode query: jsonString.
@@ -305,7 +306,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: jsonNumber.
 	{
-		val, _ := json.DecodeJSON[testtypes.NumberJSON](jx.DecodeStr("40"))
+		val, _ := jsoncodec.DecodeExternal[testtypes.NumberJSON](jsontext.NewDecoder(strings.NewReader("40")))
 		params.JsonNumber.SetTo(val)
 	}
 	// Decode query: jsonNumber.
@@ -351,7 +352,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: textString.
 	{
-		val, _ := json.DecodeStringText[testtypes.Text](jx.DecodeStr("\"50\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.Text](jsontext.NewDecoder(strings.NewReader("\"50\"")))
 		params.TextString.SetTo(val)
 	}
 	// Decode query: textString.
@@ -397,7 +398,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: textNumber.
 	{
-		val, _ := json.DecodeText[testtypes.Text](jx.DecodeStr("60"))
+		val, _ := jsoncodec.DecodeText[testtypes.Text](jsontext.NewDecoder(strings.NewReader("60")))
 		params.TextNumber.SetTo(val)
 	}
 	// Decode query: textNumber.
@@ -443,7 +444,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: binaryByte.
 	{
-		val, _ := json.DecodeBinary[testtypes.Binary](jx.DecodeStr("\"NzA=\""))
+		val, _ := jsoncodec.DecodeBinary[testtypes.Binary](jsontext.NewDecoder(strings.NewReader("\"NzA=\"")))
 		params.BinaryByte.SetTo(val)
 	}
 	// Decode query: binaryByte.
@@ -489,7 +490,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: binaryBase64.
 	{
-		val, _ := json.DecodeBinary[testtypes.Binary](jx.DecodeStr("\"ODA=\""))
+		val, _ := jsoncodec.DecodeBinary[testtypes.Binary](jsontext.NewDecoder(strings.NewReader("\"ODA=\"")))
 		params.BinaryBase64.SetTo(val)
 	}
 	// Decode query: binaryBase64.
@@ -535,7 +536,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: string.
 	{
-		val, _ := json.DecodeExternal[testtypes.String](jx.DecodeStr("\"90\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.String](jsontext.NewDecoder(strings.NewReader("\"90\"")))
 		params.String.SetTo(val)
 	}
 	// Decode query: string.
@@ -581,7 +582,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: number.
 	{
-		val, _ := json.DecodeExternal[testtypes.Number](jx.DecodeStr("100"))
+		val, _ := jsoncodec.DecodeExternal[testtypes.Number](jsontext.NewDecoder(strings.NewReader("100")))
 		params.Number.SetTo(val)
 	}
 	// Decode query: number.
@@ -627,7 +628,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: alias.
 	{
-		val, _ := json.DecodeNative[testtypes.StringOgen](jx.DecodeStr("\"110\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.StringOgen](jsontext.NewDecoder(strings.NewReader("\"110\"")))
 		params.Alias.SetTo(Alias(val))
 	}
 	// Decode query: alias.
@@ -680,7 +681,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: pointer.
 	{
-		val, _ := json.DecodeNative[testtypes.NumberOgen](jx.DecodeStr("120"))
+		val, _ := jsoncodec.DecodeExternal[testtypes.NumberOgen](jsontext.NewDecoder(strings.NewReader("120")))
 		params.Pointer.SetTo(val)
 	}
 	// Decode query: pointer.
@@ -726,7 +727,7 @@ func decodeOptionalParams(args [0]string, argsEscaped bool, r *http.Request) (pa
 	}
 	// Set default value for query: aliasPointer.
 	{
-		val, _ := json.DecodeNative[testtypes.StringOgen](jx.DecodeStr("\"130\""))
+		val, _ := jsoncodec.DecodeExternal[testtypes.StringOgen](jsontext.NewDecoder(strings.NewReader("\"130\"")))
 		params.AliasPointer.SetTo(AliasPointer(val))
 	}
 	// Decode query: aliasPointer.

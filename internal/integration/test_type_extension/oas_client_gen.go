@@ -139,7 +139,12 @@ func (c *Client) sendOptional(ctx context.Context, params OptionalParams) (res *
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.OgenString.Get(); ok {
-				return e.EncodeValue(conv.StringNativeToString(val))
+				v, err := conv.StringNativeToString(val)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(v)
+
 			}
 			return nil
 		}); err != nil {
@@ -156,7 +161,12 @@ func (c *Client) sendOptional(ctx context.Context, params OptionalParams) (res *
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.OgenNumber.Get(); ok {
-				return e.EncodeValue(conv.NativeToString(val))
+				v, err := conv.NativeToString(val)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(v)
+
 			}
 			return nil
 		}); err != nil {
@@ -310,7 +320,12 @@ func (c *Client) sendOptional(ctx context.Context, params OptionalParams) (res *
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.Alias.Get(); ok {
 				if unwrapped := testtypes.StringOgen(val); true {
-					return e.EncodeValue(conv.StringNativeToString(unwrapped))
+					v, err := conv.StringNativeToString(unwrapped)
+					if err != nil {
+						return err
+					}
+					return e.EncodeValue(v)
+
 				}
 				return nil
 			}
@@ -329,7 +344,12 @@ func (c *Client) sendOptional(ctx context.Context, params OptionalParams) (res *
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.Pointer.Get(); ok {
-				return e.EncodeValue(conv.NativeToString(val))
+				v, err := conv.NativeToString(val)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(v)
+
 			}
 			return nil
 		}); err != nil {
@@ -347,7 +367,12 @@ func (c *Client) sendOptional(ctx context.Context, params OptionalParams) (res *
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.AliasPointer.Get(); ok {
 				if unwrapped := testtypes.StringOgen(val); true {
-					return e.EncodeValue(conv.StringNativeToString(unwrapped))
+					v, err := conv.StringNativeToString(unwrapped)
+					if err != nil {
+						return err
+					}
+					return e.EncodeValue(v)
+
 				}
 				return nil
 			}
@@ -473,7 +498,12 @@ func (c *Client) sendRequired(ctx context.Context, params RequiredParams) (res *
 		}
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.StringNativeToString(params.OgenString))
+			v, err := conv.StringNativeToString(params.OgenString)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(v)
+
 		}); err != nil {
 			return res, errors.Wrap(err, "encode query")
 		}
@@ -487,7 +517,12 @@ func (c *Client) sendRequired(ctx context.Context, params RequiredParams) (res *
 		}
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.NativeToString(params.OgenNumber))
+			v, err := conv.NativeToString(params.OgenNumber)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(v)
+
 		}); err != nil {
 			return res, errors.Wrap(err, "encode query")
 		}
@@ -614,7 +649,12 @@ func (c *Client) sendRequired(ctx context.Context, params RequiredParams) (res *
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if unwrapped := testtypes.StringOgen(params.Alias); true {
-				return e.EncodeValue(conv.StringNativeToString(unwrapped))
+				v, err := conv.StringNativeToString(unwrapped)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(v)
+
 			}
 			return nil
 		}); err != nil {
@@ -630,7 +670,12 @@ func (c *Client) sendRequired(ctx context.Context, params RequiredParams) (res *
 		}
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.NativeToString(params.Pointer))
+			v, err := conv.NativeToString(params.Pointer)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(v)
+
 		}); err != nil {
 			return res, errors.Wrap(err, "encode query")
 		}
@@ -645,7 +690,12 @@ func (c *Client) sendRequired(ctx context.Context, params RequiredParams) (res *
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if unwrapped := testtypes.StringOgen(params.AliasPointer); true {
-				return e.EncodeValue(conv.StringNativeToString(unwrapped))
+				v, err := conv.StringNativeToString(unwrapped)
+				if err != nil {
+					return err
+				}
+				return e.EncodeValue(v)
+
 			}
 			return nil
 		}); err != nil {

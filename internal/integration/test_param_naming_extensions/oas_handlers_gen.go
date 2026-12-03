@@ -179,7 +179,7 @@ func (s *Server) handleGetItemRequest(args [1]string, argsEscaped bool, w http.R
 
 	if err := encodeGetItemResponse(response, w, span); err != nil {
 		defer recordError("EncodeResponse", err)
-		if !errors.Is(err, ht.ErrInternalServerErrorResponse) {
+		if !errors.Is(err, ht.ErrInternalServerErrorResponse) && !errors.Is(err, ht.ErrResponseSent) {
 			s.cfg.ErrorHandler(ctx, w, r, err)
 		}
 		return

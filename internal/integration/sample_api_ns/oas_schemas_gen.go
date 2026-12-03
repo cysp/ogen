@@ -3,14 +3,14 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"io"
 	"net/netip"
 	"net/url"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
 )
 
@@ -41,13 +41,13 @@ func (s *APIKey) SetRoles(val []string) {
 
 // Ref: #/components/schemas/AnyTest
 type AnyTest struct {
-	Empty    jx.Raw           `json:"empty"`
+	Empty    jsontext.Value   `json:"empty"`
 	AnyMap   OptAnyTestAnyMap `json:"any_map"`
-	AnyArray []jx.Raw         `json:"any_array"`
+	AnyArray []jsontext.Value `json:"any_array"`
 }
 
 // GetEmpty returns the value of Empty.
-func (s *AnyTest) GetEmpty() jx.Raw {
+func (s *AnyTest) GetEmpty() jsontext.Value {
 	return s.Empty
 }
 
@@ -57,12 +57,12 @@ func (s *AnyTest) GetAnyMap() OptAnyTestAnyMap {
 }
 
 // GetAnyArray returns the value of AnyArray.
-func (s *AnyTest) GetAnyArray() []jx.Raw {
+func (s *AnyTest) GetAnyArray() []jsontext.Value {
 	return s.AnyArray
 }
 
 // SetEmpty sets the value of Empty.
-func (s *AnyTest) SetEmpty(val jx.Raw) {
+func (s *AnyTest) SetEmpty(val jsontext.Value) {
 	s.Empty = val
 }
 
@@ -72,16 +72,16 @@ func (s *AnyTest) SetAnyMap(val OptAnyTestAnyMap) {
 }
 
 // SetAnyArray sets the value of AnyArray.
-func (s *AnyTest) SetAnyArray(val []jx.Raw) {
+func (s *AnyTest) SetAnyArray(val []jsontext.Value) {
 	s.AnyArray = val
 }
 
-type AnyTestAnyMap map[string]jx.Raw
+type AnyTestAnyMap map[string]jsontext.Value
 
 func (s *AnyTestAnyMap) init() AnyTestAnyMap {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -1703,6 +1703,8 @@ type Issue943Map struct {
 	Selector string `json:"selector"`
 	// Pattern: "^variant3_.*".
 	Pattern0Props Issue943MapPattern0
+	// Pattern: "^variant3_overlap$".
+	Pattern1Props Issue943MapPattern1
 }
 
 // GetSelector returns the value of Selector.
@@ -1715,6 +1717,11 @@ func (s *Issue943Map) GetPattern0Props() Issue943MapPattern0 {
 	return s.Pattern0Props
 }
 
+// GetPattern1Props returns the value of Pattern1Props.
+func (s *Issue943Map) GetPattern1Props() Issue943MapPattern1 {
+	return s.Pattern1Props
+}
+
 // SetSelector sets the value of Selector.
 func (s *Issue943Map) SetSelector(val string) {
 	s.Selector = val
@@ -1725,9 +1732,25 @@ func (s *Issue943Map) SetPattern0Props(val Issue943MapPattern0) {
 	s.Pattern0Props = val
 }
 
+// SetPattern1Props sets the value of Pattern1Props.
+func (s *Issue943Map) SetPattern1Props(val Issue943MapPattern1) {
+	s.Pattern1Props = val
+}
+
 type Issue943MapPattern0 map[string]string
 
 func (s *Issue943MapPattern0) init() Issue943MapPattern0 {
+	m := *s
+	if m == nil {
+		m = map[string]string{}
+		*s = m
+	}
+	return m
+}
+
+type Issue943MapPattern1 map[string]string
+
+func (s *Issue943MapPattern1) init() Issue943MapPattern1 {
 	m := *s
 	if m == nil {
 		m = map[string]string{}

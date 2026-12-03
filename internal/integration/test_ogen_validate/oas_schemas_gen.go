@@ -3,9 +3,8 @@
 package api
 
 import (
+	"encoding/json/jsontext"
 	"fmt"
-
-	"github.com/go-faster/jx"
 )
 
 func (s *ErrorStatusCode) Error() string {
@@ -147,12 +146,12 @@ func (s *User) SetOther(val OptUserOther) {
 	s.Other = val
 }
 
-type UserOther map[string]jx.Raw
+type UserOther map[string]jsontext.Value
 
 func (s *UserOther) init() UserOther {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m

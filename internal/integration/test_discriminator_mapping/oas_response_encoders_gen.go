@@ -3,72 +3,116 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"go.opentelemetry.io/otel/trace"
 )
 
 func encodeCreatePetResponse(response Pet, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(201)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeListNotificationsResponse(response []Notification, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeListPetsResponse(response []Pet, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeListVehiclesResponse(response []Vehicle, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil

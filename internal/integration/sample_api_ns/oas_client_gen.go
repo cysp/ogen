@@ -1477,7 +1477,7 @@ func (c *Client) sendPetGet(ctx context.Context, params PetGetParams) (res PetGe
 			return e.EncodeArray(func(e uri.Encoder) error {
 				for i, item := range params.XTags {
 					if err := func() error {
-						return e.EncodeValue(conv.UUIDToString(item))
+						return e.EncodeValue(conv.UUIDOfToString(item))
 					}(); err != nil {
 						return errors.Wrapf(err, "[%d]", i)
 					}

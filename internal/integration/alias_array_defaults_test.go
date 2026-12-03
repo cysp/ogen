@@ -2,10 +2,10 @@ package integration
 
 import (
 	"context"
+	jsonv2 "encoding/json/v2"
 	"net/http/httptest"
 	"testing"
 
-	"github.com/go-faster/jx"
 	"github.com/stretchr/testify/require"
 
 	api "github.com/ogen-go/ogen/internal/integration/test_alias_array_defaults"
@@ -30,13 +30,13 @@ func TestAliasArrayDefaults(t *testing.T) {
 
 	t.Run("Decode", func(t *testing.T) {
 		var got api.CreateItemsRequest
-		require.NoError(t, got.Decode(jx.DecodeStr(`{}`)))
+		require.NoError(t, jsonv2.Unmarshal([]byte(`{}`), &got))
 		require.Equal(t, expected, got)
 	})
 
 	t.Run("ExplicitValue", func(t *testing.T) {
 		var got api.CreateItemsRequest
-		require.NoError(t, got.Decode(jx.DecodeStr(`{"tags":["z"],"nullableTags":null}`)))
+		require.NoError(t, jsonv2.Unmarshal([]byte(`{"tags":["z"],"nullableTags":null}`), &got))
 		require.Equal(t, api.TagList{"z"}, got.Tags)
 		require.True(t, got.NullableTags.IsNull())
 		require.Equal(t, expected.Colors, got.Colors)

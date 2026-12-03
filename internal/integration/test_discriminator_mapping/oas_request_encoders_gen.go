@@ -4,9 +4,9 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
 )
 
@@ -15,11 +15,10 @@ func encodeCreatePetRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }

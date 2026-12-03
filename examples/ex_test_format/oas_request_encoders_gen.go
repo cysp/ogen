@@ -4,16 +4,18 @@ package api
 
 import (
 	"bytes"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"net"
 	"net/http"
 	"net/netip"
 	"net/url"
 	"time"
+	"uuid"
 
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	ht "github.com/ogen-go/ogen/http"
-	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/json/jsoncodec"
+	"github.com/ogen-go/ogen/validate"
 	"github.com/shopspring/decimal"
 )
 
@@ -22,27 +24,23 @@ func encodeTestQueryParameterRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
 
 func encodeTestRequestAnyRequest(
-	req jx.Raw,
+	req jsontext.Value,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if len(req) != 0 {
-			e.Raw(req)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -56,13 +54,10 @@ func encodeTestRequestBooleanRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -72,17 +67,25 @@ func encodeTestRequestBooleanArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Bool(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -92,21 +95,34 @@ func encodeTestRequestBooleanArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Bool(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -120,13 +136,10 @@ func encodeTestRequestBooleanNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -136,17 +149,25 @@ func encodeTestRequestBooleanNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -156,21 +177,34 @@ func encodeTestRequestBooleanNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -180,13 +214,10 @@ func encodeTestRequestEmptyStructRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -200,13 +231,10 @@ func encodeTestRequestFormatTestRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -220,13 +248,10 @@ func encodeTestRequestIntegerRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -236,17 +261,25 @@ func encodeTestRequestIntegerArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Int(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -256,21 +289,34 @@ func encodeTestRequestIntegerArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Int(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -284,13 +330,10 @@ func encodeTestRequestIntegerInt16Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -300,17 +343,25 @@ func encodeTestRequestIntegerInt16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Int16(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -320,21 +371,34 @@ func encodeTestRequestIntegerInt16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Int16(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -348,13 +412,10 @@ func encodeTestRequestIntegerInt16NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -364,17 +425,25 @@ func encodeTestRequestIntegerInt16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -384,21 +453,34 @@ func encodeTestRequestIntegerInt16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -412,13 +494,10 @@ func encodeTestRequestIntegerInt32Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -428,17 +507,25 @@ func encodeTestRequestIntegerInt32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Int32(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -448,21 +535,34 @@ func encodeTestRequestIntegerInt32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Int32(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -476,13 +576,10 @@ func encodeTestRequestIntegerInt32NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -492,17 +589,25 @@ func encodeTestRequestIntegerInt32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -512,21 +617,34 @@ func encodeTestRequestIntegerInt32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -540,13 +658,10 @@ func encodeTestRequestIntegerInt64Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -556,17 +671,25 @@ func encodeTestRequestIntegerInt64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Int64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -576,21 +699,34 @@ func encodeTestRequestIntegerInt64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Int64(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -604,13 +740,10 @@ func encodeTestRequestIntegerInt64NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -620,17 +753,25 @@ func encodeTestRequestIntegerInt64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -640,21 +781,34 @@ func encodeTestRequestIntegerInt64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -668,13 +822,10 @@ func encodeTestRequestIntegerInt8Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -684,17 +835,25 @@ func encodeTestRequestIntegerInt8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Int8(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -704,21 +863,34 @@ func encodeTestRequestIntegerInt8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Int8(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -732,13 +904,10 @@ func encodeTestRequestIntegerInt8NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -748,17 +917,25 @@ func encodeTestRequestIntegerInt8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -768,21 +945,34 @@ func encodeTestRequestIntegerInt8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -796,13 +986,10 @@ func encodeTestRequestIntegerNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -812,17 +999,25 @@ func encodeTestRequestIntegerNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -832,21 +1027,34 @@ func encodeTestRequestIntegerNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -860,13 +1068,10 @@ func encodeTestRequestIntegerUintRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -880,13 +1085,10 @@ func encodeTestRequestIntegerUint16Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -896,17 +1098,25 @@ func encodeTestRequestIntegerUint16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.UInt16(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -916,21 +1126,34 @@ func encodeTestRequestIntegerUint16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.UInt16(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -944,13 +1167,10 @@ func encodeTestRequestIntegerUint16NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -960,17 +1180,25 @@ func encodeTestRequestIntegerUint16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -980,21 +1208,34 @@ func encodeTestRequestIntegerUint16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1008,13 +1249,10 @@ func encodeTestRequestIntegerUint32Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1024,17 +1262,25 @@ func encodeTestRequestIntegerUint32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.UInt32(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1044,21 +1290,34 @@ func encodeTestRequestIntegerUint32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.UInt32(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1072,13 +1331,10 @@ func encodeTestRequestIntegerUint32NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1088,17 +1344,25 @@ func encodeTestRequestIntegerUint32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1108,21 +1372,34 @@ func encodeTestRequestIntegerUint32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1136,13 +1413,10 @@ func encodeTestRequestIntegerUint64Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1152,17 +1426,25 @@ func encodeTestRequestIntegerUint64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.UInt64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1172,21 +1454,34 @@ func encodeTestRequestIntegerUint64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.UInt64(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1200,13 +1495,10 @@ func encodeTestRequestIntegerUint64NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1216,17 +1508,25 @@ func encodeTestRequestIntegerUint64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1236,21 +1536,34 @@ func encodeTestRequestIntegerUint64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1264,13 +1577,10 @@ func encodeTestRequestIntegerUint8Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1280,17 +1590,25 @@ func encodeTestRequestIntegerUint8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.UInt8(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1300,21 +1618,34 @@ func encodeTestRequestIntegerUint8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.UInt8(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1328,13 +1659,10 @@ func encodeTestRequestIntegerUint8NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1344,17 +1672,25 @@ func encodeTestRequestIntegerUint8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1364,21 +1700,34 @@ func encodeTestRequestIntegerUint8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1388,17 +1737,25 @@ func encodeTestRequestIntegerUintArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.UInt(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1408,21 +1765,34 @@ func encodeTestRequestIntegerUintArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.UInt(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1436,13 +1806,10 @@ func encodeTestRequestIntegerUintNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1452,17 +1819,25 @@ func encodeTestRequestIntegerUintNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1472,21 +1847,34 @@ func encodeTestRequestIntegerUintNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1500,13 +1888,16 @@ func encodeTestRequestIntegerUnixRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1516,17 +1907,25 @@ func encodeTestRequestIntegerUnixArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1536,21 +1935,34 @@ func encodeTestRequestIntegerUnixArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeUnixSeconds(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1564,13 +1976,16 @@ func encodeTestRequestIntegerUnixMicroRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixMicro)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1580,17 +1995,25 @@ func encodeTestRequestIntegerUnixMicroArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeUnixMicro(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixMicro(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1600,21 +2023,34 @@ func encodeTestRequestIntegerUnixMicroArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeUnixMicro(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixMicro(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1628,13 +2064,16 @@ func encodeTestRequestIntegerUnixMicroNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixMicro)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1644,17 +2083,25 @@ func encodeTestRequestIntegerUnixMicroNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeUnixMicro)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1664,21 +2111,34 @@ func encodeTestRequestIntegerUnixMicroNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeUnixMicro)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1692,13 +2152,16 @@ func encodeTestRequestIntegerUnixMilliRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixMilli)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1708,17 +2171,25 @@ func encodeTestRequestIntegerUnixMilliArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeUnixMilli(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixMilli(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1728,21 +2199,34 @@ func encodeTestRequestIntegerUnixMilliArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeUnixMilli(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixMilli(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1756,13 +2240,16 @@ func encodeTestRequestIntegerUnixMilliNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixMilli)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1772,17 +2259,25 @@ func encodeTestRequestIntegerUnixMilliNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeUnixMilli)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1792,21 +2287,34 @@ func encodeTestRequestIntegerUnixMilliNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeUnixMilli)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1820,13 +2328,16 @@ func encodeTestRequestIntegerUnixNanoRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixNano)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1836,17 +2347,25 @@ func encodeTestRequestIntegerUnixNanoArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeUnixNano(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixNano(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1856,21 +2375,34 @@ func encodeTestRequestIntegerUnixNanoArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeUnixNano(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixNano(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1884,13 +2416,16 @@ func encodeTestRequestIntegerUnixNanoNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixNano)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1900,17 +2435,25 @@ func encodeTestRequestIntegerUnixNanoNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeUnixNano)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1920,21 +2463,34 @@ func encodeTestRequestIntegerUnixNanoNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeUnixNano)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1948,13 +2504,16 @@ func encodeTestRequestIntegerUnixNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1964,17 +2523,25 @@ func encodeTestRequestIntegerUnixNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -1984,21 +2551,34 @@ func encodeTestRequestIntegerUnixNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeUnixSeconds)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2012,13 +2592,16 @@ func encodeTestRequestIntegerUnixSecondsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2028,17 +2611,25 @@ func encodeTestRequestIntegerUnixSecondsArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2048,21 +2639,34 @@ func encodeTestRequestIntegerUnixSecondsArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeUnixSeconds(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2076,13 +2680,16 @@ func encodeTestRequestIntegerUnixSecondsNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2092,17 +2699,25 @@ func encodeTestRequestIntegerUnixSecondsNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2112,21 +2727,34 @@ func encodeTestRequestIntegerUnixSecondsNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeUnixSeconds)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2140,13 +2768,16 @@ func encodeTestRequestIntegerUnixtimeRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2156,17 +2787,25 @@ func encodeTestRequestIntegerUnixtimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2176,21 +2815,34 @@ func encodeTestRequestIntegerUnixtimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeUnixSeconds(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2204,13 +2856,16 @@ func encodeTestRequestIntegerUnixtimeNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2220,17 +2875,25 @@ func encodeTestRequestIntegerUnixtimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2240,21 +2903,34 @@ func encodeTestRequestIntegerUnixtimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeUnixSeconds)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2268,13 +2944,10 @@ func encodeTestRequestNullRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2284,18 +2957,26 @@ func encodeTestRequestNullArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				_ = elem
-				e.Null()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			_ = elem
+			if err := e.WriteToken(jsontext.Null); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2305,22 +2986,35 @@ func encodeTestRequestNullArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					_ = elem
-					e.Null()
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				_ = elem
+				if err := e.WriteToken(jsontext.Null); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2334,13 +3028,10 @@ func encodeTestRequestNullNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2350,18 +3041,26 @@ func encodeTestRequestNullNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				_ = elem
-				e.Null()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			_ = elem
+			if err := e.WriteToken(jsontext.Null); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2371,22 +3070,35 @@ func encodeTestRequestNullNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					_ = elem
-					e.Null()
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				_ = elem
+				if err := e.WriteToken(jsontext.Null); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2400,13 +3112,10 @@ func encodeTestRequestNumberRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2416,17 +3125,25 @@ func encodeTestRequestNumberArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Float64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2436,21 +3153,34 @@ func encodeTestRequestNumberArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Float64(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2464,13 +3194,10 @@ func encodeTestRequestNumberDecimalRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2480,17 +3207,25 @@ func encodeTestRequestNumberDecimalArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeDecimal(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeDecimal(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2500,21 +3235,34 @@ func encodeTestRequestNumberDecimalArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeDecimal(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDecimal(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2528,13 +3276,10 @@ func encodeTestRequestNumberDecimalNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2544,17 +3289,25 @@ func encodeTestRequestNumberDecimalNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2564,21 +3317,34 @@ func encodeTestRequestNumberDecimalNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2592,13 +3358,10 @@ func encodeTestRequestNumberDoubleRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2608,17 +3371,25 @@ func encodeTestRequestNumberDoubleArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Float64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2628,21 +3399,34 @@ func encodeTestRequestNumberDoubleArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Float64(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2656,13 +3440,10 @@ func encodeTestRequestNumberDoubleNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2672,17 +3453,25 @@ func encodeTestRequestNumberDoubleNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2692,21 +3481,34 @@ func encodeTestRequestNumberDoubleNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2720,13 +3522,10 @@ func encodeTestRequestNumberFloatRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2736,17 +3535,25 @@ func encodeTestRequestNumberFloatArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Float32(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2756,21 +3563,34 @@ func encodeTestRequestNumberFloatArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Float32(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2784,13 +3604,10 @@ func encodeTestRequestNumberFloatNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2800,17 +3617,25 @@ func encodeTestRequestNumberFloatNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2820,21 +3645,34 @@ func encodeTestRequestNumberFloatNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2848,13 +3686,10 @@ func encodeTestRequestNumberInt32Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2864,17 +3699,25 @@ func encodeTestRequestNumberInt32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Int32(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2884,21 +3727,34 @@ func encodeTestRequestNumberInt32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Int32(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2912,13 +3768,10 @@ func encodeTestRequestNumberInt32NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2928,17 +3781,25 @@ func encodeTestRequestNumberInt32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2948,21 +3809,34 @@ func encodeTestRequestNumberInt32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2976,13 +3850,10 @@ func encodeTestRequestNumberInt64Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -2992,17 +3863,25 @@ func encodeTestRequestNumberInt64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Int64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3012,21 +3891,34 @@ func encodeTestRequestNumberInt64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Int64(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3040,13 +3932,10 @@ func encodeTestRequestNumberInt64NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3056,17 +3945,25 @@ func encodeTestRequestNumberInt64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3076,21 +3973,34 @@ func encodeTestRequestNumberInt64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3104,13 +4014,10 @@ func encodeTestRequestNumberNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3120,17 +4027,25 @@ func encodeTestRequestNumberNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3140,37 +4055,47 @@ func encodeTestRequestNumberNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
 
 func encodeTestRequestRequiredAnyRequest(
-	req jx.Raw,
+	req jsontext.Value,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if len(req) != 0 {
-			e.Raw(req)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3180,11 +4105,10 @@ func encodeTestRequestRequiredBooleanRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Bool(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3194,15 +4118,25 @@ func encodeTestRequestRequiredBooleanArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Bool(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3212,19 +4146,34 @@ func encodeTestRequestRequiredBooleanArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Bool(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3234,11 +4183,10 @@ func encodeTestRequestRequiredBooleanNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3248,15 +4196,25 @@ func encodeTestRequestRequiredBooleanNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3266,19 +4224,34 @@ func encodeTestRequestRequiredBooleanNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3287,12 +4260,14 @@ func encodeTestRequestRequiredEmptyStructRequest(
 	req *TestRequestRequiredEmptyStructReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3301,12 +4276,14 @@ func encodeTestRequestRequiredFormatTestRequest(
 	req *TestRequestRequiredFormatTestReq,
 	r *http.Request,
 ) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	if req == nil {
+		return validate.ErrNilPointer
 	}
-	encoded := e.Bytes()
+	const contentType = "application/json"
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
+	}
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3316,11 +4293,10 @@ func encodeTestRequestRequiredIntegerRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Int(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3330,15 +4306,25 @@ func encodeTestRequestRequiredIntegerArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Int(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3348,19 +4334,34 @@ func encodeTestRequestRequiredIntegerArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Int(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3370,11 +4371,10 @@ func encodeTestRequestRequiredIntegerInt16Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Int16(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3384,15 +4384,25 @@ func encodeTestRequestRequiredIntegerInt16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Int16(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3402,19 +4412,34 @@ func encodeTestRequestRequiredIntegerInt16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Int16(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3424,11 +4449,10 @@ func encodeTestRequestRequiredIntegerInt16NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3438,15 +4462,25 @@ func encodeTestRequestRequiredIntegerInt16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3456,19 +4490,34 @@ func encodeTestRequestRequiredIntegerInt16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3478,11 +4527,10 @@ func encodeTestRequestRequiredIntegerInt32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Int32(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3492,15 +4540,25 @@ func encodeTestRequestRequiredIntegerInt32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Int32(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3510,19 +4568,34 @@ func encodeTestRequestRequiredIntegerInt32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Int32(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3532,11 +4605,10 @@ func encodeTestRequestRequiredIntegerInt32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3546,15 +4618,25 @@ func encodeTestRequestRequiredIntegerInt32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3564,19 +4646,34 @@ func encodeTestRequestRequiredIntegerInt32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3586,11 +4683,10 @@ func encodeTestRequestRequiredIntegerInt64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Int64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3600,15 +4696,25 @@ func encodeTestRequestRequiredIntegerInt64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Int64(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3618,19 +4724,34 @@ func encodeTestRequestRequiredIntegerInt64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Int64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3640,11 +4761,10 @@ func encodeTestRequestRequiredIntegerInt64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3654,15 +4774,25 @@ func encodeTestRequestRequiredIntegerInt64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3672,19 +4802,34 @@ func encodeTestRequestRequiredIntegerInt64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3694,11 +4839,10 @@ func encodeTestRequestRequiredIntegerInt8Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Int8(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3708,15 +4852,25 @@ func encodeTestRequestRequiredIntegerInt8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Int8(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3726,19 +4880,34 @@ func encodeTestRequestRequiredIntegerInt8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Int8(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3748,11 +4917,10 @@ func encodeTestRequestRequiredIntegerInt8NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3762,15 +4930,25 @@ func encodeTestRequestRequiredIntegerInt8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3780,19 +4958,34 @@ func encodeTestRequestRequiredIntegerInt8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3802,11 +4995,10 @@ func encodeTestRequestRequiredIntegerNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3816,15 +5008,25 @@ func encodeTestRequestRequiredIntegerNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3834,19 +5036,34 @@ func encodeTestRequestRequiredIntegerNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3856,11 +5073,10 @@ func encodeTestRequestRequiredIntegerUintRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.UInt(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3870,11 +5086,10 @@ func encodeTestRequestRequiredIntegerUint16Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.UInt16(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3884,15 +5099,25 @@ func encodeTestRequestRequiredIntegerUint16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.UInt16(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3902,19 +5127,34 @@ func encodeTestRequestRequiredIntegerUint16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.UInt16(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3924,11 +5164,10 @@ func encodeTestRequestRequiredIntegerUint16NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3938,15 +5177,25 @@ func encodeTestRequestRequiredIntegerUint16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3956,19 +5205,34 @@ func encodeTestRequestRequiredIntegerUint16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3978,11 +5242,10 @@ func encodeTestRequestRequiredIntegerUint32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.UInt32(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -3992,15 +5255,25 @@ func encodeTestRequestRequiredIntegerUint32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.UInt32(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4010,19 +5283,34 @@ func encodeTestRequestRequiredIntegerUint32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.UInt32(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4032,11 +5320,10 @@ func encodeTestRequestRequiredIntegerUint32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4046,15 +5333,25 @@ func encodeTestRequestRequiredIntegerUint32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4064,19 +5361,34 @@ func encodeTestRequestRequiredIntegerUint32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4086,11 +5398,10 @@ func encodeTestRequestRequiredIntegerUint64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.UInt64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4100,15 +5411,25 @@ func encodeTestRequestRequiredIntegerUint64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.UInt64(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4118,19 +5439,34 @@ func encodeTestRequestRequiredIntegerUint64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.UInt64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4140,11 +5476,10 @@ func encodeTestRequestRequiredIntegerUint64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4154,15 +5489,25 @@ func encodeTestRequestRequiredIntegerUint64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4172,19 +5517,34 @@ func encodeTestRequestRequiredIntegerUint64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4194,11 +5554,10 @@ func encodeTestRequestRequiredIntegerUint8Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.UInt8(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4208,15 +5567,25 @@ func encodeTestRequestRequiredIntegerUint8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.UInt8(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4226,19 +5595,34 @@ func encodeTestRequestRequiredIntegerUint8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.UInt8(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4248,11 +5632,10 @@ func encodeTestRequestRequiredIntegerUint8NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4262,15 +5645,25 @@ func encodeTestRequestRequiredIntegerUint8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4280,19 +5673,34 @@ func encodeTestRequestRequiredIntegerUint8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4302,15 +5710,25 @@ func encodeTestRequestRequiredIntegerUintArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.UInt(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4320,19 +5738,34 @@ func encodeTestRequestRequiredIntegerUintArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.UInt(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4342,11 +5775,10 @@ func encodeTestRequestRequiredIntegerUintNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4356,15 +5788,25 @@ func encodeTestRequestRequiredIntegerUintNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4374,19 +5816,34 @@ func encodeTestRequestRequiredIntegerUintNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4396,11 +5853,16 @@ func encodeTestRequestRequiredIntegerUnixRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeUnixSeconds(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixSeconds(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4410,15 +5872,25 @@ func encodeTestRequestRequiredIntegerUnixArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeUnixSeconds(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4428,19 +5900,34 @@ func encodeTestRequestRequiredIntegerUnixArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4450,11 +5937,16 @@ func encodeTestRequestRequiredIntegerUnixMicroRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeUnixMicro(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixMicro(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4464,15 +5956,25 @@ func encodeTestRequestRequiredIntegerUnixMicroArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeUnixMicro(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixMicro(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4482,19 +5984,34 @@ func encodeTestRequestRequiredIntegerUnixMicroArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeUnixMicro(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixMicro(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4504,11 +6021,16 @@ func encodeTestRequestRequiredIntegerUnixMicroNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeUnixMicro)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4518,15 +6040,25 @@ func encodeTestRequestRequiredIntegerUnixMicroNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeUnixMicro)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4536,19 +6068,34 @@ func encodeTestRequestRequiredIntegerUnixMicroNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeUnixMicro)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4558,11 +6105,16 @@ func encodeTestRequestRequiredIntegerUnixMilliRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeUnixMilli(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixMilli(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4572,15 +6124,25 @@ func encodeTestRequestRequiredIntegerUnixMilliArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeUnixMilli(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixMilli(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4590,19 +6152,34 @@ func encodeTestRequestRequiredIntegerUnixMilliArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeUnixMilli(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixMilli(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4612,11 +6189,16 @@ func encodeTestRequestRequiredIntegerUnixMilliNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeUnixMilli)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4626,15 +6208,25 @@ func encodeTestRequestRequiredIntegerUnixMilliNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeUnixMilli)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4644,19 +6236,34 @@ func encodeTestRequestRequiredIntegerUnixMilliNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeUnixMilli)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4666,11 +6273,16 @@ func encodeTestRequestRequiredIntegerUnixNanoRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeUnixNano(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixNano(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4680,15 +6292,25 @@ func encodeTestRequestRequiredIntegerUnixNanoArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeUnixNano(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixNano(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4698,19 +6320,34 @@ func encodeTestRequestRequiredIntegerUnixNanoArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeUnixNano(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixNano(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4720,11 +6357,16 @@ func encodeTestRequestRequiredIntegerUnixNanoNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeUnixNano)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4734,15 +6376,25 @@ func encodeTestRequestRequiredIntegerUnixNanoNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeUnixNano)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4752,19 +6404,34 @@ func encodeTestRequestRequiredIntegerUnixNanoNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeUnixNano)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4774,11 +6441,16 @@ func encodeTestRequestRequiredIntegerUnixNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4788,15 +6460,25 @@ func encodeTestRequestRequiredIntegerUnixNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4806,19 +6488,34 @@ func encodeTestRequestRequiredIntegerUnixNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4828,11 +6525,16 @@ func encodeTestRequestRequiredIntegerUnixSecondsRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeUnixSeconds(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixSeconds(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4842,15 +6544,25 @@ func encodeTestRequestRequiredIntegerUnixSecondsArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeUnixSeconds(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4860,19 +6572,34 @@ func encodeTestRequestRequiredIntegerUnixSecondsArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4882,11 +6609,16 @@ func encodeTestRequestRequiredIntegerUnixSecondsNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4896,15 +6628,25 @@ func encodeTestRequestRequiredIntegerUnixSecondsNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4914,19 +6656,34 @@ func encodeTestRequestRequiredIntegerUnixSecondsNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4936,11 +6693,16 @@ func encodeTestRequestRequiredIntegerUnixtimeRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeUnixSeconds(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixSeconds(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4950,15 +6712,25 @@ func encodeTestRequestRequiredIntegerUnixtimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeUnixSeconds(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4968,19 +6740,34 @@ func encodeTestRequestRequiredIntegerUnixtimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -4990,11 +6777,16 @@ func encodeTestRequestRequiredIntegerUnixtimeNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5004,15 +6796,25 @@ func encodeTestRequestRequiredIntegerUnixtimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5022,19 +6824,34 @@ func encodeTestRequestRequiredIntegerUnixtimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5044,12 +6861,17 @@ func encodeTestRequestRequiredNullRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
 		_ = req
-		e.Null()
+		if err := e.WriteToken(jsontext.Null); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5059,16 +6881,26 @@ func encodeTestRequestRequiredNullArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			_ = elem
-			e.Null()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			_ = elem
+			if err := e.WriteToken(jsontext.Null); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5078,20 +6910,35 @@ func encodeTestRequestRequiredNullArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				_ = elem
-				e.Null()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				_ = elem
+				if err := e.WriteToken(jsontext.Null); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5101,12 +6948,17 @@ func encodeTestRequestRequiredNullNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
 		_ = req
-		e.Null()
+		if err := e.WriteToken(jsontext.Null); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5116,16 +6968,26 @@ func encodeTestRequestRequiredNullNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			_ = elem
-			e.Null()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			_ = elem
+			if err := e.WriteToken(jsontext.Null); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5135,20 +6997,35 @@ func encodeTestRequestRequiredNullNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				_ = elem
-				e.Null()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				_ = elem
+				if err := e.WriteToken(jsontext.Null); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5158,11 +7035,10 @@ func encodeTestRequestRequiredNumberRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Float64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5172,15 +7048,25 @@ func encodeTestRequestRequiredNumberArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Float64(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5190,19 +7076,34 @@ func encodeTestRequestRequiredNumberArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Float64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5212,11 +7113,16 @@ func encodeTestRequestRequiredNumberDecimalRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeDecimal(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeDecimal(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5226,15 +7132,25 @@ func encodeTestRequestRequiredNumberDecimalArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeDecimal(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeDecimal(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5244,19 +7160,34 @@ func encodeTestRequestRequiredNumberDecimalArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeDecimal(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDecimal(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5266,11 +7197,10 @@ func encodeTestRequestRequiredNumberDecimalNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5280,15 +7210,25 @@ func encodeTestRequestRequiredNumberDecimalNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5298,19 +7238,34 @@ func encodeTestRequestRequiredNumberDecimalNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5320,11 +7275,10 @@ func encodeTestRequestRequiredNumberDoubleRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Float64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5334,15 +7288,25 @@ func encodeTestRequestRequiredNumberDoubleArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Float64(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5352,19 +7316,34 @@ func encodeTestRequestRequiredNumberDoubleArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Float64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5374,11 +7353,10 @@ func encodeTestRequestRequiredNumberDoubleNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5388,15 +7366,25 @@ func encodeTestRequestRequiredNumberDoubleNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5406,19 +7394,34 @@ func encodeTestRequestRequiredNumberDoubleNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5428,11 +7431,10 @@ func encodeTestRequestRequiredNumberFloatRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Float32(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5442,15 +7444,25 @@ func encodeTestRequestRequiredNumberFloatArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Float32(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5460,19 +7472,34 @@ func encodeTestRequestRequiredNumberFloatArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Float32(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5482,11 +7509,10 @@ func encodeTestRequestRequiredNumberFloatNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5496,15 +7522,25 @@ func encodeTestRequestRequiredNumberFloatNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5514,19 +7550,34 @@ func encodeTestRequestRequiredNumberFloatNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5536,11 +7587,10 @@ func encodeTestRequestRequiredNumberInt32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Int32(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5550,15 +7600,25 @@ func encodeTestRequestRequiredNumberInt32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Int32(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5568,19 +7628,34 @@ func encodeTestRequestRequiredNumberInt32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Int32(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5590,11 +7665,10 @@ func encodeTestRequestRequiredNumberInt32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5604,15 +7678,25 @@ func encodeTestRequestRequiredNumberInt32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5622,19 +7706,34 @@ func encodeTestRequestRequiredNumberInt32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5644,11 +7743,10 @@ func encodeTestRequestRequiredNumberInt64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Int64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5658,15 +7756,25 @@ func encodeTestRequestRequiredNumberInt64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Int64(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5676,19 +7784,34 @@ func encodeTestRequestRequiredNumberInt64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Int64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5698,11 +7821,10 @@ func encodeTestRequestRequiredNumberInt64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5712,15 +7834,25 @@ func encodeTestRequestRequiredNumberInt64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5730,19 +7862,34 @@ func encodeTestRequestRequiredNumberInt64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5752,11 +7899,10 @@ func encodeTestRequestRequiredNumberNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5766,15 +7912,25 @@ func encodeTestRequestRequiredNumberNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5784,19 +7940,34 @@ func encodeTestRequestRequiredNumberNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5806,11 +7977,10 @@ func encodeTestRequestRequiredStringRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5820,15 +7990,25 @@ func encodeTestRequestRequiredStringArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Str(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5838,19 +8018,34 @@ func encodeTestRequestRequiredStringArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5860,11 +8055,10 @@ func encodeTestRequestRequiredStringBase64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Base64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5874,15 +8068,25 @@ func encodeTestRequestRequiredStringBase64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Base64(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5892,19 +8096,34 @@ func encodeTestRequestRequiredStringBase64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Base64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5914,11 +8133,10 @@ func encodeTestRequestRequiredStringBase64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Base64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5928,15 +8146,25 @@ func encodeTestRequestRequiredStringBase64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Base64(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5946,19 +8174,34 @@ func encodeTestRequestRequiredStringBase64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Base64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5968,11 +8211,10 @@ func encodeTestRequestRequiredStringBinaryRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -5982,15 +8224,25 @@ func encodeTestRequestRequiredStringBinaryArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Str(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6000,19 +8252,34 @@ func encodeTestRequestRequiredStringBinaryArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6022,11 +8289,10 @@ func encodeTestRequestRequiredStringBinaryNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6036,15 +8302,25 @@ func encodeTestRequestRequiredStringBinaryNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6054,19 +8330,34 @@ func encodeTestRequestRequiredStringBinaryNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6076,11 +8367,10 @@ func encodeTestRequestRequiredStringByteRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Base64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6090,15 +8380,25 @@ func encodeTestRequestRequiredStringByteArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Base64(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6108,19 +8408,34 @@ func encodeTestRequestRequiredStringByteArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Base64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6130,11 +8445,10 @@ func encodeTestRequestRequiredStringByteNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Base64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6144,15 +8458,25 @@ func encodeTestRequestRequiredStringByteNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Base64(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6162,19 +8486,34 @@ func encodeTestRequestRequiredStringByteNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Base64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6184,11 +8523,16 @@ func encodeTestRequestRequiredStringDateRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeDate(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeDate(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6198,15 +8542,25 @@ func encodeTestRequestRequiredStringDateArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeDate(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeDate(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6216,19 +8570,34 @@ func encodeTestRequestRequiredStringDateArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeDate(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDate(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6238,11 +8607,16 @@ func encodeTestRequestRequiredStringDateNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeDate)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6252,15 +8626,25 @@ func encodeTestRequestRequiredStringDateNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeDate)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6270,19 +8654,34 @@ func encodeTestRequestRequiredStringDateNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeDate)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6292,11 +8691,16 @@ func encodeTestRequestRequiredStringDateTimeRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeDateTime(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeDateTime(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6306,15 +8710,25 @@ func encodeTestRequestRequiredStringDateTimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeDateTime(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeDateTime(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6324,19 +8738,34 @@ func encodeTestRequestRequiredStringDateTimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeDateTime(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDateTime(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6346,11 +8775,16 @@ func encodeTestRequestRequiredStringDateTimeNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeDateTime)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6360,15 +8794,25 @@ func encodeTestRequestRequiredStringDateTimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeDateTime)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6378,19 +8822,34 @@ func encodeTestRequestRequiredStringDateTimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeDateTime)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6400,11 +8859,16 @@ func encodeTestRequestRequiredStringDecimalRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringDecimal(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringDecimal(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6414,15 +8878,25 @@ func encodeTestRequestRequiredStringDecimalArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringDecimal(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringDecimal(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6432,19 +8906,34 @@ func encodeTestRequestRequiredStringDecimalArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringDecimal(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringDecimal(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6454,11 +8943,10 @@ func encodeTestRequestRequiredStringDecimalNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6468,15 +8956,25 @@ func encodeTestRequestRequiredStringDecimalNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6486,19 +8984,34 @@ func encodeTestRequestRequiredStringDecimalNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6508,11 +9021,16 @@ func encodeTestRequestRequiredStringDurationRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeDuration(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeDuration(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6522,15 +9040,25 @@ func encodeTestRequestRequiredStringDurationArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeDuration(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeDuration(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6540,19 +9068,34 @@ func encodeTestRequestRequiredStringDurationArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeDuration(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDuration(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6562,11 +9105,10 @@ func encodeTestRequestRequiredStringDurationNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6576,15 +9118,25 @@ func encodeTestRequestRequiredStringDurationNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6594,19 +9146,34 @@ func encodeTestRequestRequiredStringDurationNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6616,11 +9183,10 @@ func encodeTestRequestRequiredStringEmailRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6630,15 +9196,25 @@ func encodeTestRequestRequiredStringEmailArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Str(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6648,19 +9224,34 @@ func encodeTestRequestRequiredStringEmailArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6670,11 +9261,10 @@ func encodeTestRequestRequiredStringEmailNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6684,15 +9274,25 @@ func encodeTestRequestRequiredStringEmailNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6702,19 +9302,34 @@ func encodeTestRequestRequiredStringEmailNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6724,11 +9339,16 @@ func encodeTestRequestRequiredStringFloat32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringFloat32(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[float32](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6738,15 +9358,25 @@ func encodeTestRequestRequiredStringFloat32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringFloat32(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[float32](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6756,19 +9386,34 @@ func encodeTestRequestRequiredStringFloat32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringFloat32(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[float32](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6778,11 +9423,10 @@ func encodeTestRequestRequiredStringFloat32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6792,15 +9436,25 @@ func encodeTestRequestRequiredStringFloat32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6810,19 +9464,34 @@ func encodeTestRequestRequiredStringFloat32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6832,11 +9501,16 @@ func encodeTestRequestRequiredStringFloat64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringFloat64(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[float64](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6846,15 +9520,25 @@ func encodeTestRequestRequiredStringFloat64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringFloat64(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[float64](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6864,19 +9548,34 @@ func encodeTestRequestRequiredStringFloat64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringFloat64(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[float64](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6886,11 +9585,10 @@ func encodeTestRequestRequiredStringFloat64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6900,15 +9598,25 @@ func encodeTestRequestRequiredStringFloat64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6918,19 +9626,34 @@ func encodeTestRequestRequiredStringFloat64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6940,11 +9663,16 @@ func encodeTestRequestRequiredStringHTTPDateRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeHTTPDate(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeHTTPDate(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6954,15 +9682,25 @@ func encodeTestRequestRequiredStringHTTPDateArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeHTTPDate(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeHTTPDate(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6972,19 +9710,34 @@ func encodeTestRequestRequiredStringHTTPDateArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeHTTPDate(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeHTTPDate(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -6994,11 +9747,16 @@ func encodeTestRequestRequiredStringHTTPDateNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeHTTPDate)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7008,15 +9766,25 @@ func encodeTestRequestRequiredStringHTTPDateNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeHTTPDate)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7026,19 +9794,34 @@ func encodeTestRequestRequiredStringHTTPDateNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeHTTPDate)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7048,11 +9831,10 @@ func encodeTestRequestRequiredStringHostnameRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7062,15 +9844,25 @@ func encodeTestRequestRequiredStringHostnameArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Str(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7080,19 +9872,34 @@ func encodeTestRequestRequiredStringHostnameArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7102,11 +9909,10 @@ func encodeTestRequestRequiredStringHostnameNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7116,15 +9922,25 @@ func encodeTestRequestRequiredStringHostnameNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7134,19 +9950,34 @@ func encodeTestRequestRequiredStringHostnameNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7156,11 +9987,16 @@ func encodeTestRequestRequiredStringIPRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeIP(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeIP(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7170,15 +10006,25 @@ func encodeTestRequestRequiredStringIPArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeIP(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeIP(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7188,19 +10034,34 @@ func encodeTestRequestRequiredStringIPArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeIP(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeIP(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7210,11 +10071,10 @@ func encodeTestRequestRequiredStringIPNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7224,15 +10084,25 @@ func encodeTestRequestRequiredStringIPNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7242,19 +10112,34 @@ func encodeTestRequestRequiredStringIPNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7264,11 +10149,16 @@ func encodeTestRequestRequiredStringIntRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringInt(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7278,11 +10168,16 @@ func encodeTestRequestRequiredStringInt16Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringInt16(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int16](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7292,15 +10187,25 @@ func encodeTestRequestRequiredStringInt16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringInt16(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int16](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7310,19 +10215,34 @@ func encodeTestRequestRequiredStringInt16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringInt16(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int16](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7332,11 +10252,10 @@ func encodeTestRequestRequiredStringInt16NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7346,15 +10265,25 @@ func encodeTestRequestRequiredStringInt16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7364,19 +10293,34 @@ func encodeTestRequestRequiredStringInt16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7386,11 +10330,16 @@ func encodeTestRequestRequiredStringInt32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringInt32(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int32](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7400,15 +10349,25 @@ func encodeTestRequestRequiredStringInt32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringInt32(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int32](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7418,19 +10377,34 @@ func encodeTestRequestRequiredStringInt32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringInt32(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int32](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7440,11 +10414,10 @@ func encodeTestRequestRequiredStringInt32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7454,15 +10427,25 @@ func encodeTestRequestRequiredStringInt32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7472,19 +10455,34 @@ func encodeTestRequestRequiredStringInt32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7494,11 +10492,16 @@ func encodeTestRequestRequiredStringInt64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringInt64(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int64](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7508,15 +10511,25 @@ func encodeTestRequestRequiredStringInt64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringInt64(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int64](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7526,19 +10539,34 @@ func encodeTestRequestRequiredStringInt64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringInt64(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int64](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7548,11 +10576,10 @@ func encodeTestRequestRequiredStringInt64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7562,15 +10589,25 @@ func encodeTestRequestRequiredStringInt64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7580,19 +10617,34 @@ func encodeTestRequestRequiredStringInt64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7602,11 +10654,16 @@ func encodeTestRequestRequiredStringInt8Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringInt8(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int8](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7616,15 +10673,25 @@ func encodeTestRequestRequiredStringInt8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringInt8(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int8](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7634,19 +10701,34 @@ func encodeTestRequestRequiredStringInt8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringInt8(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int8](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7656,11 +10738,10 @@ func encodeTestRequestRequiredStringInt8NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7670,15 +10751,25 @@ func encodeTestRequestRequiredStringInt8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7688,19 +10779,34 @@ func encodeTestRequestRequiredStringInt8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7710,15 +10816,25 @@ func encodeTestRequestRequiredStringIntArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringInt(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7728,19 +10844,34 @@ func encodeTestRequestRequiredStringIntArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringInt(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7750,11 +10881,10 @@ func encodeTestRequestRequiredStringIntNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7764,15 +10894,25 @@ func encodeTestRequestRequiredStringIntNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7782,19 +10922,34 @@ func encodeTestRequestRequiredStringIntNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7804,11 +10959,16 @@ func encodeTestRequestRequiredStringIpv4Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeIPv4(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeIPv4(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7818,15 +10978,25 @@ func encodeTestRequestRequiredStringIpv4ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeIPv4(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeIPv4(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7836,19 +11006,34 @@ func encodeTestRequestRequiredStringIpv4ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeIPv4(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeIPv4(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7858,11 +11043,10 @@ func encodeTestRequestRequiredStringIpv4NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7872,15 +11056,25 @@ func encodeTestRequestRequiredStringIpv4NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7890,19 +11084,34 @@ func encodeTestRequestRequiredStringIpv4NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7912,11 +11121,16 @@ func encodeTestRequestRequiredStringIpv6Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeIPv6(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeIPv6(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7926,15 +11140,25 @@ func encodeTestRequestRequiredStringIpv6ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeIPv6(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeIPv6(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7944,19 +11168,34 @@ func encodeTestRequestRequiredStringIpv6ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeIPv6(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeIPv6(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7966,11 +11205,10 @@ func encodeTestRequestRequiredStringIpv6NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7980,15 +11218,25 @@ func encodeTestRequestRequiredStringIpv6NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -7998,19 +11246,34 @@ func encodeTestRequestRequiredStringIpv6NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8020,11 +11283,16 @@ func encodeTestRequestRequiredStringMACRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeMAC(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeMAC(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8034,15 +11302,25 @@ func encodeTestRequestRequiredStringMACArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeMAC(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeMAC(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8052,19 +11330,34 @@ func encodeTestRequestRequiredStringMACArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeMAC(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeMAC(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8074,11 +11367,10 @@ func encodeTestRequestRequiredStringMACNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8088,15 +11380,25 @@ func encodeTestRequestRequiredStringMACNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8106,19 +11408,34 @@ func encodeTestRequestRequiredStringMACNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8128,11 +11445,10 @@ func encodeTestRequestRequiredStringNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8142,15 +11458,25 @@ func encodeTestRequestRequiredStringNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8160,19 +11486,34 @@ func encodeTestRequestRequiredStringNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8182,11 +11523,10 @@ func encodeTestRequestRequiredStringPasswordRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8196,15 +11536,25 @@ func encodeTestRequestRequiredStringPasswordArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.Str(elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8214,19 +11564,34 @@ func encodeTestRequestRequiredStringPasswordArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8236,11 +11601,10 @@ func encodeTestRequestRequiredStringPasswordNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8250,15 +11614,25 @@ func encodeTestRequestRequiredStringPasswordNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8268,19 +11642,34 @@ func encodeTestRequestRequiredStringPasswordNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8290,11 +11679,16 @@ func encodeTestRequestRequiredStringTimeRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeTime(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeTime(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8304,15 +11698,25 @@ func encodeTestRequestRequiredStringTimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeTime(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeTime(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8322,19 +11726,34 @@ func encodeTestRequestRequiredStringTimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeTime(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeTime(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8344,11 +11763,16 @@ func encodeTestRequestRequiredStringTimeNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeTime)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8358,15 +11782,25 @@ func encodeTestRequestRequiredStringTimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeTime)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8376,19 +11810,34 @@ func encodeTestRequestRequiredStringTimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeTime)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8398,11 +11847,16 @@ func encodeTestRequestRequiredStringURIRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeURI(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeURI(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8412,15 +11866,25 @@ func encodeTestRequestRequiredStringURIArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeURI(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeURI(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8430,19 +11894,34 @@ func encodeTestRequestRequiredStringURIArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeURI(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeURI(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8452,11 +11931,10 @@ func encodeTestRequestRequiredStringURINullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8466,15 +11944,25 @@ func encodeTestRequestRequiredStringURINullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8484,19 +11972,34 @@ func encodeTestRequestRequiredStringURINullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8506,11 +12009,16 @@ func encodeTestRequestRequiredStringUUIDRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeUUID(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUUIDOf(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8520,15 +12028,25 @@ func encodeTestRequestRequiredStringUUIDArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeUUID(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUUIDOf(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8538,19 +12056,34 @@ func encodeTestRequestRequiredStringUUIDArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeUUID(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUUIDOf(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8560,11 +12093,10 @@ func encodeTestRequestRequiredStringUUIDNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8574,15 +12106,25 @@ func encodeTestRequestRequiredStringUUIDNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8592,19 +12134,34 @@ func encodeTestRequestRequiredStringUUIDNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8614,11 +12171,16 @@ func encodeTestRequestRequiredStringUintRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUint(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8628,11 +12190,16 @@ func encodeTestRequestRequiredStringUint16Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUint16(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint16](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8642,15 +12209,25 @@ func encodeTestRequestRequiredStringUint16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUint16(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint16](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8660,19 +12237,34 @@ func encodeTestRequestRequiredStringUint16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUint16(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint16](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8682,11 +12274,10 @@ func encodeTestRequestRequiredStringUint16NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8696,15 +12287,25 @@ func encodeTestRequestRequiredStringUint16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8714,19 +12315,34 @@ func encodeTestRequestRequiredStringUint16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8736,11 +12352,16 @@ func encodeTestRequestRequiredStringUint32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUint32(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint32](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8750,15 +12371,25 @@ func encodeTestRequestRequiredStringUint32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUint32(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint32](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8768,19 +12399,34 @@ func encodeTestRequestRequiredStringUint32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUint32(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint32](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8790,11 +12436,10 @@ func encodeTestRequestRequiredStringUint32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8804,15 +12449,25 @@ func encodeTestRequestRequiredStringUint32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8822,19 +12477,34 @@ func encodeTestRequestRequiredStringUint32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8844,11 +12514,16 @@ func encodeTestRequestRequiredStringUint64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUint64(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint64](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8858,15 +12533,25 @@ func encodeTestRequestRequiredStringUint64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUint64(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint64](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8876,19 +12561,34 @@ func encodeTestRequestRequiredStringUint64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUint64(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint64](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8898,11 +12598,10 @@ func encodeTestRequestRequiredStringUint64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8912,15 +12611,25 @@ func encodeTestRequestRequiredStringUint64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8930,19 +12639,34 @@ func encodeTestRequestRequiredStringUint64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8952,11 +12676,16 @@ func encodeTestRequestRequiredStringUint8Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUint8(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint8](e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8966,15 +12695,25 @@ func encodeTestRequestRequiredStringUint8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUint8(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint8](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -8984,19 +12723,34 @@ func encodeTestRequestRequiredStringUint8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUint8(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint8](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9006,11 +12760,10 @@ func encodeTestRequestRequiredStringUint8NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9020,15 +12773,25 @@ func encodeTestRequestRequiredStringUint8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9038,19 +12801,34 @@ func encodeTestRequestRequiredStringUint8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9060,15 +12838,25 @@ func encodeTestRequestRequiredStringUintArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUint(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9078,19 +12866,34 @@ func encodeTestRequestRequiredStringUintArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUint(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9100,11 +12903,10 @@ func encodeTestRequestRequiredStringUintNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9114,15 +12916,25 @@ func encodeTestRequestRequiredStringUintNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9132,19 +12944,34 @@ func encodeTestRequestRequiredStringUintNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9154,11 +12981,16 @@ func encodeTestRequestRequiredStringUnixRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUnixSeconds(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixSeconds(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9168,15 +13000,25 @@ func encodeTestRequestRequiredStringUnixArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUnixSeconds(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9186,19 +13028,34 @@ func encodeTestRequestRequiredStringUnixArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9208,11 +13065,16 @@ func encodeTestRequestRequiredStringUnixMicroRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUnixMicro(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixMicro(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9222,15 +13084,25 @@ func encodeTestRequestRequiredStringUnixMicroArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUnixMicro(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixMicro(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9240,19 +13112,34 @@ func encodeTestRequestRequiredStringUnixMicroArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUnixMicro(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixMicro(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9262,11 +13149,16 @@ func encodeTestRequestRequiredStringUnixMicroNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeStringUnixMicro)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9276,15 +13168,25 @@ func encodeTestRequestRequiredStringUnixMicroNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeStringUnixMicro)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9294,19 +13196,34 @@ func encodeTestRequestRequiredStringUnixMicroNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeStringUnixMicro)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9316,11 +13233,16 @@ func encodeTestRequestRequiredStringUnixMilliRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUnixMilli(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixMilli(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9330,15 +13252,25 @@ func encodeTestRequestRequiredStringUnixMilliArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUnixMilli(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixMilli(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9348,19 +13280,34 @@ func encodeTestRequestRequiredStringUnixMilliArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUnixMilli(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixMilli(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9370,11 +13317,16 @@ func encodeTestRequestRequiredStringUnixMilliNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeStringUnixMilli)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9384,15 +13336,25 @@ func encodeTestRequestRequiredStringUnixMilliNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeStringUnixMilli)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9402,19 +13364,34 @@ func encodeTestRequestRequiredStringUnixMilliNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeStringUnixMilli)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9424,11 +13401,16 @@ func encodeTestRequestRequiredStringUnixNanoRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUnixNano(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixNano(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9438,15 +13420,25 @@ func encodeTestRequestRequiredStringUnixNanoArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUnixNano(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixNano(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9456,19 +13448,34 @@ func encodeTestRequestRequiredStringUnixNanoArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUnixNano(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixNano(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9478,11 +13485,16 @@ func encodeTestRequestRequiredStringUnixNanoNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeStringUnixNano)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9492,15 +13504,25 @@ func encodeTestRequestRequiredStringUnixNanoNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeStringUnixNano)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9510,19 +13532,34 @@ func encodeTestRequestRequiredStringUnixNanoNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeStringUnixNano)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9532,11 +13569,16 @@ func encodeTestRequestRequiredStringUnixNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9546,15 +13588,25 @@ func encodeTestRequestRequiredStringUnixNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9564,19 +13616,34 @@ func encodeTestRequestRequiredStringUnixNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeStringUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9586,11 +13653,16 @@ func encodeTestRequestRequiredStringUnixSecondsRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUnixSeconds(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixSeconds(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9600,15 +13672,25 @@ func encodeTestRequestRequiredStringUnixSecondsArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUnixSeconds(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9618,19 +13700,34 @@ func encodeTestRequestRequiredStringUnixSecondsArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9640,11 +13737,16 @@ func encodeTestRequestRequiredStringUnixSecondsNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9654,15 +13756,25 @@ func encodeTestRequestRequiredStringUnixSecondsNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9672,19 +13784,34 @@ func encodeTestRequestRequiredStringUnixSecondsNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeStringUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9694,11 +13821,16 @@ func encodeTestRequestRequiredStringUnixtimeRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		json.EncodeStringUnixSeconds(e, req)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixSeconds(e, req); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9708,15 +13840,25 @@ func encodeTestRequestRequiredStringUnixtimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			json.EncodeStringUnixSeconds(e, elem)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9726,19 +13868,34 @@ func encodeTestRequestRequiredStringUnixtimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				json.EncodeStringUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9748,11 +13905,16 @@ func encodeTestRequestRequiredStringUnixtimeNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9762,15 +13924,25 @@ func encodeTestRequestRequiredStringUnixtimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9780,19 +13952,34 @@ func encodeTestRequestRequiredStringUnixtimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			e.ArrStart()
-			for _, elem := range elem {
-				elem.Encode(e, json.EncodeStringUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
-		e.ArrEnd()
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9806,13 +13993,10 @@ func encodeTestRequestStringRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9822,17 +14006,25 @@ func encodeTestRequestStringArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9842,21 +14034,34 @@ func encodeTestRequestStringArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Str(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9866,11 +14071,10 @@ func encodeTestRequestStringBase64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Base64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9880,17 +14084,25 @@ func encodeTestRequestStringBase64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Base64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9900,21 +14112,34 @@ func encodeTestRequestStringBase64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Base64(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9928,13 +14153,10 @@ func encodeTestRequestStringBase64NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9944,17 +14166,25 @@ func encodeTestRequestStringBase64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Base64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9964,21 +14194,34 @@ func encodeTestRequestStringBase64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Base64(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -9992,13 +14235,10 @@ func encodeTestRequestStringBinaryRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10008,17 +14248,25 @@ func encodeTestRequestStringBinaryArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10028,21 +14276,34 @@ func encodeTestRequestStringBinaryArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Str(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10056,13 +14317,10 @@ func encodeTestRequestStringBinaryNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10072,17 +14330,25 @@ func encodeTestRequestStringBinaryNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10092,21 +14358,34 @@ func encodeTestRequestStringBinaryNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10116,11 +14395,10 @@ func encodeTestRequestStringByteRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Base64(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10130,17 +14408,25 @@ func encodeTestRequestStringByteArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Base64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10150,21 +14436,34 @@ func encodeTestRequestStringByteArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Base64(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10178,13 +14477,10 @@ func encodeTestRequestStringByteNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10194,17 +14490,25 @@ func encodeTestRequestStringByteNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Base64(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10214,21 +14518,34 @@ func encodeTestRequestStringByteNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Base64(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10242,13 +14559,16 @@ func encodeTestRequestStringDateRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeDate)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10258,17 +14578,25 @@ func encodeTestRequestStringDateArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeDate(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeDate(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10278,21 +14606,34 @@ func encodeTestRequestStringDateArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeDate(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDate(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10306,13 +14647,16 @@ func encodeTestRequestStringDateNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeDate)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10322,17 +14666,25 @@ func encodeTestRequestStringDateNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeDate)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10342,21 +14694,34 @@ func encodeTestRequestStringDateNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeDate)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10370,13 +14735,16 @@ func encodeTestRequestStringDateTimeRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeDateTime)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10386,17 +14754,25 @@ func encodeTestRequestStringDateTimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeDateTime(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeDateTime(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10406,21 +14782,34 @@ func encodeTestRequestStringDateTimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeDateTime(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDateTime(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10434,13 +14823,16 @@ func encodeTestRequestStringDateTimeNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeDateTime)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10450,17 +14842,25 @@ func encodeTestRequestStringDateTimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeDateTime)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10470,21 +14870,34 @@ func encodeTestRequestStringDateTimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeDateTime)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10498,13 +14911,10 @@ func encodeTestRequestStringDecimalRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10514,17 +14924,25 @@ func encodeTestRequestStringDecimalArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringDecimal(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringDecimal(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10534,21 +14952,34 @@ func encodeTestRequestStringDecimalArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringDecimal(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringDecimal(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10562,13 +14993,10 @@ func encodeTestRequestStringDecimalNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10578,17 +15006,25 @@ func encodeTestRequestStringDecimalNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10598,21 +15034,34 @@ func encodeTestRequestStringDecimalNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10626,13 +15075,10 @@ func encodeTestRequestStringDurationRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10642,17 +15088,25 @@ func encodeTestRequestStringDurationArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeDuration(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeDuration(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10662,21 +15116,34 @@ func encodeTestRequestStringDurationArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeDuration(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDuration(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10690,13 +15157,10 @@ func encodeTestRequestStringDurationNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10706,17 +15170,25 @@ func encodeTestRequestStringDurationNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10726,21 +15198,34 @@ func encodeTestRequestStringDurationNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10754,13 +15239,10 @@ func encodeTestRequestStringEmailRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10770,17 +15252,25 @@ func encodeTestRequestStringEmailArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10790,21 +15280,34 @@ func encodeTestRequestStringEmailArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Str(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10818,13 +15321,10 @@ func encodeTestRequestStringEmailNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10834,17 +15334,25 @@ func encodeTestRequestStringEmailNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10854,21 +15362,34 @@ func encodeTestRequestStringEmailNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10882,13 +15403,10 @@ func encodeTestRequestStringFloat32Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10898,17 +15416,25 @@ func encodeTestRequestStringFloat32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringFloat32(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[float32](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10918,21 +15444,34 @@ func encodeTestRequestStringFloat32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringFloat32(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[float32](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10946,13 +15485,10 @@ func encodeTestRequestStringFloat32NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10962,17 +15498,25 @@ func encodeTestRequestStringFloat32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -10982,21 +15526,34 @@ func encodeTestRequestStringFloat32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11010,13 +15567,10 @@ func encodeTestRequestStringFloat64Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11026,17 +15580,25 @@ func encodeTestRequestStringFloat64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringFloat64(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[float64](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11046,21 +15608,34 @@ func encodeTestRequestStringFloat64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringFloat64(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[float64](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11074,13 +15649,10 @@ func encodeTestRequestStringFloat64NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11090,17 +15662,25 @@ func encodeTestRequestStringFloat64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11110,21 +15690,34 @@ func encodeTestRequestStringFloat64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11138,13 +15731,16 @@ func encodeTestRequestStringHTTPDateRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeHTTPDate)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11154,17 +15750,25 @@ func encodeTestRequestStringHTTPDateArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeHTTPDate(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeHTTPDate(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11174,21 +15778,34 @@ func encodeTestRequestStringHTTPDateArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeHTTPDate(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeHTTPDate(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11202,13 +15819,16 @@ func encodeTestRequestStringHTTPDateNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeHTTPDate)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11218,17 +15838,25 @@ func encodeTestRequestStringHTTPDateNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeHTTPDate)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11238,21 +15866,34 @@ func encodeTestRequestStringHTTPDateNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeHTTPDate)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11266,13 +15907,10 @@ func encodeTestRequestStringHostnameRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11282,17 +15920,25 @@ func encodeTestRequestStringHostnameArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11302,21 +15948,34 @@ func encodeTestRequestStringHostnameArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Str(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11330,13 +15989,10 @@ func encodeTestRequestStringHostnameNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11346,17 +16002,25 @@ func encodeTestRequestStringHostnameNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11366,21 +16030,34 @@ func encodeTestRequestStringHostnameNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11394,13 +16071,10 @@ func encodeTestRequestStringIPRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11410,17 +16084,25 @@ func encodeTestRequestStringIPArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeIP(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeIP(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11430,21 +16112,34 @@ func encodeTestRequestStringIPArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeIP(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeIP(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11458,13 +16153,10 @@ func encodeTestRequestStringIPNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11474,17 +16166,25 @@ func encodeTestRequestStringIPNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11494,21 +16194,34 @@ func encodeTestRequestStringIPNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11522,13 +16235,10 @@ func encodeTestRequestStringIntRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11542,13 +16252,10 @@ func encodeTestRequestStringInt16Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11558,17 +16265,25 @@ func encodeTestRequestStringInt16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringInt16(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int16](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11578,21 +16293,34 @@ func encodeTestRequestStringInt16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringInt16(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int16](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11606,13 +16334,10 @@ func encodeTestRequestStringInt16NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11622,17 +16347,25 @@ func encodeTestRequestStringInt16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11642,21 +16375,34 @@ func encodeTestRequestStringInt16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11670,13 +16416,10 @@ func encodeTestRequestStringInt32Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11686,17 +16429,25 @@ func encodeTestRequestStringInt32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringInt32(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int32](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11706,21 +16457,34 @@ func encodeTestRequestStringInt32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringInt32(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int32](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11734,13 +16498,10 @@ func encodeTestRequestStringInt32NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11750,17 +16511,25 @@ func encodeTestRequestStringInt32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11770,21 +16539,34 @@ func encodeTestRequestStringInt32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11798,13 +16580,10 @@ func encodeTestRequestStringInt64Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11814,17 +16593,25 @@ func encodeTestRequestStringInt64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringInt64(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int64](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11834,21 +16621,34 @@ func encodeTestRequestStringInt64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringInt64(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int64](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11862,13 +16662,10 @@ func encodeTestRequestStringInt64NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11878,17 +16675,25 @@ func encodeTestRequestStringInt64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11898,21 +16703,34 @@ func encodeTestRequestStringInt64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11926,13 +16744,10 @@ func encodeTestRequestStringInt8Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11942,17 +16757,25 @@ func encodeTestRequestStringInt8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringInt8(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int8](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11962,21 +16785,34 @@ func encodeTestRequestStringInt8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringInt8(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int8](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -11990,13 +16826,10 @@ func encodeTestRequestStringInt8NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12006,17 +16839,25 @@ func encodeTestRequestStringInt8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12026,21 +16867,34 @@ func encodeTestRequestStringInt8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12050,17 +16904,25 @@ func encodeTestRequestStringIntArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringInt(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[int](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12070,21 +16932,34 @@ func encodeTestRequestStringIntArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringInt(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12098,13 +16973,10 @@ func encodeTestRequestStringIntNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12114,17 +16986,25 @@ func encodeTestRequestStringIntNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12134,21 +17014,34 @@ func encodeTestRequestStringIntNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12162,13 +17055,10 @@ func encodeTestRequestStringIpv4Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12178,17 +17068,25 @@ func encodeTestRequestStringIpv4ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeIPv4(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeIPv4(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12198,21 +17096,34 @@ func encodeTestRequestStringIpv4ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeIPv4(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeIPv4(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12226,13 +17137,10 @@ func encodeTestRequestStringIpv4NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12242,17 +17150,25 @@ func encodeTestRequestStringIpv4NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12262,21 +17178,34 @@ func encodeTestRequestStringIpv4NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12290,13 +17219,10 @@ func encodeTestRequestStringIpv6Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12306,17 +17232,25 @@ func encodeTestRequestStringIpv6ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeIPv6(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeIPv6(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12326,21 +17260,34 @@ func encodeTestRequestStringIpv6ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeIPv6(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeIPv6(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12354,13 +17301,10 @@ func encodeTestRequestStringIpv6NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12370,17 +17314,25 @@ func encodeTestRequestStringIpv6NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12390,21 +17342,34 @@ func encodeTestRequestStringIpv6NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12418,13 +17383,10 @@ func encodeTestRequestStringMACRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12434,17 +17396,25 @@ func encodeTestRequestStringMACArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeMAC(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeMAC(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12454,21 +17424,34 @@ func encodeTestRequestStringMACArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeMAC(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeMAC(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12482,13 +17465,10 @@ func encodeTestRequestStringMACNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12498,17 +17478,25 @@ func encodeTestRequestStringMACNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12518,21 +17506,34 @@ func encodeTestRequestStringMACNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12546,13 +17547,10 @@ func encodeTestRequestStringNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12562,17 +17560,25 @@ func encodeTestRequestStringNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12582,21 +17588,34 @@ func encodeTestRequestStringNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12610,13 +17629,10 @@ func encodeTestRequestStringPasswordRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12626,17 +17642,25 @@ func encodeTestRequestStringPasswordArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.Str(elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12646,21 +17670,34 @@ func encodeTestRequestStringPasswordArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					e.Str(elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12674,13 +17711,10 @@ func encodeTestRequestStringPasswordNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12690,17 +17724,25 @@ func encodeTestRequestStringPasswordNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12710,21 +17752,34 @@ func encodeTestRequestStringPasswordNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12738,13 +17793,16 @@ func encodeTestRequestStringTimeRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeTime)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12754,17 +17812,25 @@ func encodeTestRequestStringTimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeTime(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeTime(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12774,21 +17840,34 @@ func encodeTestRequestStringTimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeTime(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeTime(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12802,13 +17881,16 @@ func encodeTestRequestStringTimeNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeTime)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12818,17 +17900,25 @@ func encodeTestRequestStringTimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeTime)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12838,21 +17928,34 @@ func encodeTestRequestStringTimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeTime)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12866,13 +17969,10 @@ func encodeTestRequestStringURIRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12882,17 +17982,25 @@ func encodeTestRequestStringURIArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeURI(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeURI(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12902,21 +18010,34 @@ func encodeTestRequestStringURIArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeURI(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeURI(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12930,13 +18051,10 @@ func encodeTestRequestStringURINullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12946,17 +18064,25 @@ func encodeTestRequestStringURINullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12966,21 +18092,34 @@ func encodeTestRequestStringURINullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -12994,13 +18133,10 @@ func encodeTestRequestStringUUIDRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13010,17 +18146,25 @@ func encodeTestRequestStringUUIDArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeUUID(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeUUIDOf(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13030,21 +18174,34 @@ func encodeTestRequestStringUUIDArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeUUID(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUUIDOf(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13058,13 +18215,10 @@ func encodeTestRequestStringUUIDNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13074,17 +18228,25 @@ func encodeTestRequestStringUUIDNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13094,21 +18256,34 @@ func encodeTestRequestStringUUIDNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13122,13 +18297,10 @@ func encodeTestRequestStringUintRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13142,13 +18314,10 @@ func encodeTestRequestStringUint16Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13158,17 +18327,25 @@ func encodeTestRequestStringUint16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUint16(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint16](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13178,21 +18355,34 @@ func encodeTestRequestStringUint16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUint16(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint16](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13206,13 +18396,10 @@ func encodeTestRequestStringUint16NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13222,17 +18409,25 @@ func encodeTestRequestStringUint16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13242,21 +18437,34 @@ func encodeTestRequestStringUint16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13270,13 +18478,10 @@ func encodeTestRequestStringUint32Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13286,17 +18491,25 @@ func encodeTestRequestStringUint32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUint32(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint32](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13306,21 +18519,34 @@ func encodeTestRequestStringUint32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUint32(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint32](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13334,13 +18560,10 @@ func encodeTestRequestStringUint32NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13350,17 +18573,25 @@ func encodeTestRequestStringUint32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13370,21 +18601,34 @@ func encodeTestRequestStringUint32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13398,13 +18642,10 @@ func encodeTestRequestStringUint64Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13414,17 +18655,25 @@ func encodeTestRequestStringUint64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUint64(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint64](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13434,21 +18683,34 @@ func encodeTestRequestStringUint64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUint64(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint64](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13462,13 +18724,10 @@ func encodeTestRequestStringUint64NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13478,17 +18737,25 @@ func encodeTestRequestStringUint64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13498,21 +18765,34 @@ func encodeTestRequestStringUint64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13526,13 +18806,10 @@ func encodeTestRequestStringUint8Request(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13542,17 +18819,25 @@ func encodeTestRequestStringUint8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUint8(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint8](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13562,21 +18847,34 @@ func encodeTestRequestStringUint8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUint8(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint8](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13590,13 +18888,10 @@ func encodeTestRequestStringUint8NullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13606,17 +18901,25 @@ func encodeTestRequestStringUint8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13626,21 +18929,34 @@ func encodeTestRequestStringUint8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13650,17 +18966,25 @@ func encodeTestRequestStringUintArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUint(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringNumber[uint](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13670,21 +18994,34 @@ func encodeTestRequestStringUintArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUint(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13698,13 +19035,10 @@ func encodeTestRequestStringUintNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13714,17 +19048,25 @@ func encodeTestRequestStringUintNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13734,21 +19076,34 @@ func encodeTestRequestStringUintNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13762,13 +19117,16 @@ func encodeTestRequestStringUnixRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13778,17 +19136,25 @@ func encodeTestRequestStringUnixArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13798,21 +19164,34 @@ func encodeTestRequestStringUnixArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUnixSeconds(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13826,13 +19205,16 @@ func encodeTestRequestStringUnixMicroRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixMicro)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13842,17 +19224,25 @@ func encodeTestRequestStringUnixMicroArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUnixMicro(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixMicro(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13862,21 +19252,34 @@ func encodeTestRequestStringUnixMicroArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUnixMicro(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixMicro(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13890,13 +19293,16 @@ func encodeTestRequestStringUnixMicroNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixMicro)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13906,17 +19312,25 @@ func encodeTestRequestStringUnixMicroNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeStringUnixMicro)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13926,21 +19340,34 @@ func encodeTestRequestStringUnixMicroNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeStringUnixMicro)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13954,13 +19381,16 @@ func encodeTestRequestStringUnixMilliRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixMilli)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13970,17 +19400,25 @@ func encodeTestRequestStringUnixMilliArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUnixMilli(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixMilli(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -13990,21 +19428,34 @@ func encodeTestRequestStringUnixMilliArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUnixMilli(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixMilli(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14018,13 +19469,16 @@ func encodeTestRequestStringUnixMilliNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixMilli)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14034,17 +19488,25 @@ func encodeTestRequestStringUnixMilliNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeStringUnixMilli)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14054,21 +19516,34 @@ func encodeTestRequestStringUnixMilliNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeStringUnixMilli)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14082,13 +19557,16 @@ func encodeTestRequestStringUnixNanoRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixNano)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14098,17 +19576,25 @@ func encodeTestRequestStringUnixNanoArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUnixNano(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixNano(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14118,21 +19604,34 @@ func encodeTestRequestStringUnixNanoArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUnixNano(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixNano(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14146,13 +19645,16 @@ func encodeTestRequestStringUnixNanoNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixNano)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14162,17 +19664,25 @@ func encodeTestRequestStringUnixNanoNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeStringUnixNano)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14182,21 +19692,34 @@ func encodeTestRequestStringUnixNanoNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeStringUnixNano)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14210,13 +19733,16 @@ func encodeTestRequestStringUnixNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14226,17 +19752,25 @@ func encodeTestRequestStringUnixNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeStringUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14246,21 +19780,34 @@ func encodeTestRequestStringUnixNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeStringUnixSeconds)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14274,13 +19821,16 @@ func encodeTestRequestStringUnixSecondsRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14290,17 +19840,25 @@ func encodeTestRequestStringUnixSecondsArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14310,21 +19868,34 @@ func encodeTestRequestStringUnixSecondsArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUnixSeconds(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14338,13 +19909,16 @@ func encodeTestRequestStringUnixSecondsNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14354,17 +19928,25 @@ func encodeTestRequestStringUnixSecondsNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeStringUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14374,21 +19956,34 @@ func encodeTestRequestStringUnixSecondsNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeStringUnixSeconds)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14402,13 +19997,16 @@ func encodeTestRequestStringUnixtimeRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14418,17 +20016,25 @@ func encodeTestRequestStringUnixtimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				json.EncodeStringUnixSeconds(e, elem)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14438,21 +20044,34 @@ func encodeTestRequestStringUnixtimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					json.EncodeStringUnixSeconds(e, elem)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14466,13 +20085,16 @@ func encodeTestRequestStringUnixtimeNullableRequest(
 		// Keep request with empty body if value is not set.
 		return nil
 	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e, json.EncodeStringUnixSeconds)
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := req.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
 		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14482,17 +20104,25 @@ func encodeTestRequestStringUnixtimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				elem.Encode(e, json.EncodeStringUnixSeconds)
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14502,21 +20132,34 @@ func encodeTestRequestStringUnixtimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		if req != nil {
-			e.ArrStart()
-			for _, elem := range req {
-				e.ArrStart()
-				for _, elem := range elem {
-					elem.Encode(e, json.EncodeStringUnixSeconds)
-				}
-				e.ArrEnd()
-			}
-			e.ArrEnd()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
 		}
+		for _, elem := range req {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14526,11 +20169,10 @@ func encodeTestResponseAnyRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14540,11 +20182,10 @@ func encodeTestResponseBooleanRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14554,11 +20195,10 @@ func encodeTestResponseBooleanArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14568,11 +20208,10 @@ func encodeTestResponseBooleanArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14582,11 +20221,10 @@ func encodeTestResponseBooleanNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14596,11 +20234,10 @@ func encodeTestResponseBooleanNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14610,11 +20247,10 @@ func encodeTestResponseBooleanNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14624,11 +20260,10 @@ func encodeTestResponseEmptyStructRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14638,11 +20273,10 @@ func encodeTestResponseFormatTestRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14652,11 +20286,10 @@ func encodeTestResponseIntegerRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14666,11 +20299,10 @@ func encodeTestResponseIntegerArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14680,11 +20312,10 @@ func encodeTestResponseIntegerArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14694,11 +20325,10 @@ func encodeTestResponseIntegerInt16Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14708,11 +20338,10 @@ func encodeTestResponseIntegerInt16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14722,11 +20351,10 @@ func encodeTestResponseIntegerInt16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14736,11 +20364,10 @@ func encodeTestResponseIntegerInt16NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14750,11 +20377,10 @@ func encodeTestResponseIntegerInt16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14764,11 +20390,10 @@ func encodeTestResponseIntegerInt16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14778,11 +20403,10 @@ func encodeTestResponseIntegerInt32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14792,11 +20416,10 @@ func encodeTestResponseIntegerInt32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14806,11 +20429,10 @@ func encodeTestResponseIntegerInt32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14820,11 +20442,10 @@ func encodeTestResponseIntegerInt32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14834,11 +20455,10 @@ func encodeTestResponseIntegerInt32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14848,11 +20468,10 @@ func encodeTestResponseIntegerInt32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14862,11 +20481,10 @@ func encodeTestResponseIntegerInt64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14876,11 +20494,10 @@ func encodeTestResponseIntegerInt64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14890,11 +20507,10 @@ func encodeTestResponseIntegerInt64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14904,11 +20520,10 @@ func encodeTestResponseIntegerInt64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14918,11 +20533,10 @@ func encodeTestResponseIntegerInt64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14932,11 +20546,10 @@ func encodeTestResponseIntegerInt64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14946,11 +20559,10 @@ func encodeTestResponseIntegerInt8Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14960,11 +20572,10 @@ func encodeTestResponseIntegerInt8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14974,11 +20585,10 @@ func encodeTestResponseIntegerInt8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -14988,11 +20598,10 @@ func encodeTestResponseIntegerInt8NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15002,11 +20611,10 @@ func encodeTestResponseIntegerInt8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15016,11 +20624,10 @@ func encodeTestResponseIntegerInt8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15030,11 +20637,10 @@ func encodeTestResponseIntegerNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15044,11 +20650,10 @@ func encodeTestResponseIntegerNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15058,11 +20663,10 @@ func encodeTestResponseIntegerNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15072,11 +20676,10 @@ func encodeTestResponseIntegerUintRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15086,11 +20689,10 @@ func encodeTestResponseIntegerUint16Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15100,11 +20702,10 @@ func encodeTestResponseIntegerUint16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15114,11 +20715,10 @@ func encodeTestResponseIntegerUint16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15128,11 +20728,10 @@ func encodeTestResponseIntegerUint16NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15142,11 +20741,10 @@ func encodeTestResponseIntegerUint16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15156,11 +20754,10 @@ func encodeTestResponseIntegerUint16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15170,11 +20767,10 @@ func encodeTestResponseIntegerUint32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15184,11 +20780,10 @@ func encodeTestResponseIntegerUint32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15198,11 +20793,10 @@ func encodeTestResponseIntegerUint32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15212,11 +20806,10 @@ func encodeTestResponseIntegerUint32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15226,11 +20819,10 @@ func encodeTestResponseIntegerUint32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15240,11 +20832,10 @@ func encodeTestResponseIntegerUint32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15254,11 +20845,10 @@ func encodeTestResponseIntegerUint64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15268,11 +20858,10 @@ func encodeTestResponseIntegerUint64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15282,11 +20871,10 @@ func encodeTestResponseIntegerUint64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15296,11 +20884,10 @@ func encodeTestResponseIntegerUint64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15310,11 +20897,10 @@ func encodeTestResponseIntegerUint64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15324,11 +20910,10 @@ func encodeTestResponseIntegerUint64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15338,11 +20923,10 @@ func encodeTestResponseIntegerUint8Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15352,11 +20936,10 @@ func encodeTestResponseIntegerUint8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15366,11 +20949,10 @@ func encodeTestResponseIntegerUint8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15380,11 +20962,10 @@ func encodeTestResponseIntegerUint8NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15394,11 +20975,10 @@ func encodeTestResponseIntegerUint8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15408,11 +20988,10 @@ func encodeTestResponseIntegerUint8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15422,11 +21001,10 @@ func encodeTestResponseIntegerUintArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15436,11 +21014,10 @@ func encodeTestResponseIntegerUintArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15450,11 +21027,10 @@ func encodeTestResponseIntegerUintNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15464,11 +21040,10 @@ func encodeTestResponseIntegerUintNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15478,11 +21053,10 @@ func encodeTestResponseIntegerUintNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15492,11 +21066,10 @@ func encodeTestResponseIntegerUnixRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15506,11 +21079,10 @@ func encodeTestResponseIntegerUnixArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15520,11 +21092,10 @@ func encodeTestResponseIntegerUnixArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15534,11 +21105,10 @@ func encodeTestResponseIntegerUnixMicroRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15548,11 +21118,10 @@ func encodeTestResponseIntegerUnixMicroArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15562,11 +21131,10 @@ func encodeTestResponseIntegerUnixMicroArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15576,11 +21144,10 @@ func encodeTestResponseIntegerUnixMicroNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15590,11 +21157,10 @@ func encodeTestResponseIntegerUnixMicroNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15604,11 +21170,10 @@ func encodeTestResponseIntegerUnixMicroNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15618,11 +21183,10 @@ func encodeTestResponseIntegerUnixMilliRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15632,11 +21196,10 @@ func encodeTestResponseIntegerUnixMilliArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15646,11 +21209,10 @@ func encodeTestResponseIntegerUnixMilliArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15660,11 +21222,10 @@ func encodeTestResponseIntegerUnixMilliNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15674,11 +21235,10 @@ func encodeTestResponseIntegerUnixMilliNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15688,11 +21248,10 @@ func encodeTestResponseIntegerUnixMilliNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15702,11 +21261,10 @@ func encodeTestResponseIntegerUnixNanoRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15716,11 +21274,10 @@ func encodeTestResponseIntegerUnixNanoArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15730,11 +21287,10 @@ func encodeTestResponseIntegerUnixNanoArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15744,11 +21300,10 @@ func encodeTestResponseIntegerUnixNanoNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15758,11 +21313,10 @@ func encodeTestResponseIntegerUnixNanoNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15772,11 +21326,10 @@ func encodeTestResponseIntegerUnixNanoNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15786,11 +21339,10 @@ func encodeTestResponseIntegerUnixNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15800,11 +21352,10 @@ func encodeTestResponseIntegerUnixNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15814,11 +21365,10 @@ func encodeTestResponseIntegerUnixNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15828,11 +21378,10 @@ func encodeTestResponseIntegerUnixSecondsRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15842,11 +21391,10 @@ func encodeTestResponseIntegerUnixSecondsArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15856,11 +21404,10 @@ func encodeTestResponseIntegerUnixSecondsArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15870,11 +21417,10 @@ func encodeTestResponseIntegerUnixSecondsNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15884,11 +21430,10 @@ func encodeTestResponseIntegerUnixSecondsNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15898,11 +21443,10 @@ func encodeTestResponseIntegerUnixSecondsNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15912,11 +21456,10 @@ func encodeTestResponseIntegerUnixtimeRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15926,11 +21469,10 @@ func encodeTestResponseIntegerUnixtimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15940,11 +21482,10 @@ func encodeTestResponseIntegerUnixtimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15954,11 +21495,10 @@ func encodeTestResponseIntegerUnixtimeNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15968,11 +21508,10 @@ func encodeTestResponseIntegerUnixtimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15982,11 +21521,10 @@ func encodeTestResponseIntegerUnixtimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -15996,11 +21534,10 @@ func encodeTestResponseNullRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16010,11 +21547,10 @@ func encodeTestResponseNullArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16024,11 +21560,10 @@ func encodeTestResponseNullArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16038,11 +21573,10 @@ func encodeTestResponseNullNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16052,11 +21586,10 @@ func encodeTestResponseNullNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16066,11 +21599,10 @@ func encodeTestResponseNullNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16080,11 +21612,10 @@ func encodeTestResponseNumberRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16094,11 +21625,10 @@ func encodeTestResponseNumberArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16108,11 +21638,10 @@ func encodeTestResponseNumberArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16122,11 +21651,10 @@ func encodeTestResponseNumberDecimalRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16136,11 +21664,10 @@ func encodeTestResponseNumberDecimalArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16150,11 +21677,10 @@ func encodeTestResponseNumberDecimalArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16164,11 +21690,10 @@ func encodeTestResponseNumberDecimalNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16178,11 +21703,10 @@ func encodeTestResponseNumberDecimalNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16192,11 +21716,10 @@ func encodeTestResponseNumberDecimalNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16206,11 +21729,10 @@ func encodeTestResponseNumberDoubleRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16220,11 +21742,10 @@ func encodeTestResponseNumberDoubleArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16234,11 +21755,10 @@ func encodeTestResponseNumberDoubleArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16248,11 +21768,10 @@ func encodeTestResponseNumberDoubleNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16262,11 +21781,10 @@ func encodeTestResponseNumberDoubleNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16276,11 +21794,10 @@ func encodeTestResponseNumberDoubleNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16290,11 +21807,10 @@ func encodeTestResponseNumberFloatRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16304,11 +21820,10 @@ func encodeTestResponseNumberFloatArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16318,11 +21833,10 @@ func encodeTestResponseNumberFloatArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16332,11 +21846,10 @@ func encodeTestResponseNumberFloatNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16346,11 +21859,10 @@ func encodeTestResponseNumberFloatNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16360,11 +21872,10 @@ func encodeTestResponseNumberFloatNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16374,11 +21885,10 @@ func encodeTestResponseNumberInt32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16388,11 +21898,10 @@ func encodeTestResponseNumberInt32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16402,11 +21911,10 @@ func encodeTestResponseNumberInt32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16416,11 +21924,10 @@ func encodeTestResponseNumberInt32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16430,11 +21937,10 @@ func encodeTestResponseNumberInt32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16444,11 +21950,10 @@ func encodeTestResponseNumberInt32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16458,11 +21963,10 @@ func encodeTestResponseNumberInt64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16472,11 +21976,10 @@ func encodeTestResponseNumberInt64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16486,11 +21989,10 @@ func encodeTestResponseNumberInt64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16500,11 +22002,10 @@ func encodeTestResponseNumberInt64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16514,11 +22015,10 @@ func encodeTestResponseNumberInt64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16528,11 +22028,10 @@ func encodeTestResponseNumberInt64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16542,11 +22041,10 @@ func encodeTestResponseNumberNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16556,11 +22054,10 @@ func encodeTestResponseNumberNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16570,11 +22067,10 @@ func encodeTestResponseNumberNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16584,11 +22080,10 @@ func encodeTestResponseStringRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16598,11 +22093,10 @@ func encodeTestResponseStringArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16612,11 +22106,10 @@ func encodeTestResponseStringArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16626,11 +22119,10 @@ func encodeTestResponseStringBase64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16640,11 +22132,10 @@ func encodeTestResponseStringBase64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16654,11 +22145,10 @@ func encodeTestResponseStringBase64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16668,11 +22158,10 @@ func encodeTestResponseStringBase64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16682,11 +22171,10 @@ func encodeTestResponseStringBase64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16696,11 +22184,10 @@ func encodeTestResponseStringBase64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16710,11 +22197,10 @@ func encodeTestResponseStringBinaryRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16724,11 +22210,10 @@ func encodeTestResponseStringBinaryArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16738,11 +22223,10 @@ func encodeTestResponseStringBinaryArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16752,11 +22236,10 @@ func encodeTestResponseStringBinaryNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16766,11 +22249,10 @@ func encodeTestResponseStringBinaryNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16780,11 +22262,10 @@ func encodeTestResponseStringBinaryNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16794,11 +22275,10 @@ func encodeTestResponseStringByteRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16808,11 +22288,10 @@ func encodeTestResponseStringByteArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16822,11 +22301,10 @@ func encodeTestResponseStringByteArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16836,11 +22314,10 @@ func encodeTestResponseStringByteNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16850,11 +22327,10 @@ func encodeTestResponseStringByteNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16864,11 +22340,10 @@ func encodeTestResponseStringByteNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16878,11 +22353,10 @@ func encodeTestResponseStringDateRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16892,11 +22366,10 @@ func encodeTestResponseStringDateArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16906,11 +22379,10 @@ func encodeTestResponseStringDateArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16920,11 +22392,10 @@ func encodeTestResponseStringDateNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16934,11 +22405,10 @@ func encodeTestResponseStringDateNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16948,11 +22418,10 @@ func encodeTestResponseStringDateNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16962,11 +22431,10 @@ func encodeTestResponseStringDateTimeRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16976,11 +22444,10 @@ func encodeTestResponseStringDateTimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -16990,11 +22457,10 @@ func encodeTestResponseStringDateTimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17004,11 +22470,10 @@ func encodeTestResponseStringDateTimeNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17018,11 +22483,10 @@ func encodeTestResponseStringDateTimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17032,11 +22496,10 @@ func encodeTestResponseStringDateTimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17046,11 +22509,10 @@ func encodeTestResponseStringDecimalRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17060,11 +22522,10 @@ func encodeTestResponseStringDecimalArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17074,11 +22535,10 @@ func encodeTestResponseStringDecimalArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17088,11 +22548,10 @@ func encodeTestResponseStringDecimalNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17102,11 +22561,10 @@ func encodeTestResponseStringDecimalNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17116,11 +22574,10 @@ func encodeTestResponseStringDecimalNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17130,11 +22587,10 @@ func encodeTestResponseStringDurationRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17144,11 +22600,10 @@ func encodeTestResponseStringDurationArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17158,11 +22613,10 @@ func encodeTestResponseStringDurationArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17172,11 +22626,10 @@ func encodeTestResponseStringDurationNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17186,11 +22639,10 @@ func encodeTestResponseStringDurationNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17200,11 +22652,10 @@ func encodeTestResponseStringDurationNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17214,11 +22665,10 @@ func encodeTestResponseStringEmailRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17228,11 +22678,10 @@ func encodeTestResponseStringEmailArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17242,11 +22691,10 @@ func encodeTestResponseStringEmailArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17256,11 +22704,10 @@ func encodeTestResponseStringEmailNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17270,11 +22717,10 @@ func encodeTestResponseStringEmailNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17284,11 +22730,10 @@ func encodeTestResponseStringEmailNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17298,11 +22743,10 @@ func encodeTestResponseStringFloat32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17312,11 +22756,10 @@ func encodeTestResponseStringFloat32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17326,11 +22769,10 @@ func encodeTestResponseStringFloat32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17340,11 +22782,10 @@ func encodeTestResponseStringFloat32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17354,11 +22795,10 @@ func encodeTestResponseStringFloat32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17368,11 +22808,10 @@ func encodeTestResponseStringFloat32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17382,11 +22821,10 @@ func encodeTestResponseStringFloat64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17396,11 +22834,10 @@ func encodeTestResponseStringFloat64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17410,11 +22847,10 @@ func encodeTestResponseStringFloat64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17424,11 +22860,10 @@ func encodeTestResponseStringFloat64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17438,11 +22873,10 @@ func encodeTestResponseStringFloat64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17452,11 +22886,10 @@ func encodeTestResponseStringFloat64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17466,11 +22899,10 @@ func encodeTestResponseStringHTTPDateRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17480,11 +22912,10 @@ func encodeTestResponseStringHTTPDateArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17494,11 +22925,10 @@ func encodeTestResponseStringHTTPDateArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17508,11 +22938,10 @@ func encodeTestResponseStringHTTPDateNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17522,11 +22951,10 @@ func encodeTestResponseStringHTTPDateNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17536,11 +22964,10 @@ func encodeTestResponseStringHTTPDateNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17550,11 +22977,10 @@ func encodeTestResponseStringHostnameRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17564,11 +22990,10 @@ func encodeTestResponseStringHostnameArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17578,11 +23003,10 @@ func encodeTestResponseStringHostnameArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17592,11 +23016,10 @@ func encodeTestResponseStringHostnameNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17606,11 +23029,10 @@ func encodeTestResponseStringHostnameNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17620,11 +23042,10 @@ func encodeTestResponseStringHostnameNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17634,11 +23055,10 @@ func encodeTestResponseStringIPRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17648,11 +23068,10 @@ func encodeTestResponseStringIPArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17662,11 +23081,10 @@ func encodeTestResponseStringIPArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17676,11 +23094,10 @@ func encodeTestResponseStringIPNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17690,11 +23107,10 @@ func encodeTestResponseStringIPNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17704,11 +23120,10 @@ func encodeTestResponseStringIPNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17718,11 +23133,10 @@ func encodeTestResponseStringIntRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17732,11 +23146,10 @@ func encodeTestResponseStringInt16Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17746,11 +23159,10 @@ func encodeTestResponseStringInt16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17760,11 +23172,10 @@ func encodeTestResponseStringInt16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17774,11 +23185,10 @@ func encodeTestResponseStringInt16NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17788,11 +23198,10 @@ func encodeTestResponseStringInt16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17802,11 +23211,10 @@ func encodeTestResponseStringInt16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17816,11 +23224,10 @@ func encodeTestResponseStringInt32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17830,11 +23237,10 @@ func encodeTestResponseStringInt32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17844,11 +23250,10 @@ func encodeTestResponseStringInt32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17858,11 +23263,10 @@ func encodeTestResponseStringInt32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17872,11 +23276,10 @@ func encodeTestResponseStringInt32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17886,11 +23289,10 @@ func encodeTestResponseStringInt32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17900,11 +23302,10 @@ func encodeTestResponseStringInt64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17914,11 +23315,10 @@ func encodeTestResponseStringInt64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17928,11 +23328,10 @@ func encodeTestResponseStringInt64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17942,11 +23341,10 @@ func encodeTestResponseStringInt64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17956,11 +23354,10 @@ func encodeTestResponseStringInt64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17970,11 +23367,10 @@ func encodeTestResponseStringInt64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17984,11 +23380,10 @@ func encodeTestResponseStringInt8Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -17998,11 +23393,10 @@ func encodeTestResponseStringInt8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18012,11 +23406,10 @@ func encodeTestResponseStringInt8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18026,11 +23419,10 @@ func encodeTestResponseStringInt8NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18040,11 +23432,10 @@ func encodeTestResponseStringInt8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18054,11 +23445,10 @@ func encodeTestResponseStringInt8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18068,11 +23458,10 @@ func encodeTestResponseStringIntArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18082,11 +23471,10 @@ func encodeTestResponseStringIntArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18096,11 +23484,10 @@ func encodeTestResponseStringIntNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18110,11 +23497,10 @@ func encodeTestResponseStringIntNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18124,11 +23510,10 @@ func encodeTestResponseStringIntNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18138,11 +23523,10 @@ func encodeTestResponseStringIpv4Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18152,11 +23536,10 @@ func encodeTestResponseStringIpv4ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18166,11 +23549,10 @@ func encodeTestResponseStringIpv4ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18180,11 +23562,10 @@ func encodeTestResponseStringIpv4NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18194,11 +23575,10 @@ func encodeTestResponseStringIpv4NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18208,11 +23588,10 @@ func encodeTestResponseStringIpv4NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18222,11 +23601,10 @@ func encodeTestResponseStringIpv6Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18236,11 +23614,10 @@ func encodeTestResponseStringIpv6ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18250,11 +23627,10 @@ func encodeTestResponseStringIpv6ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18264,11 +23640,10 @@ func encodeTestResponseStringIpv6NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18278,11 +23653,10 @@ func encodeTestResponseStringIpv6NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18292,11 +23666,10 @@ func encodeTestResponseStringIpv6NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18306,11 +23679,10 @@ func encodeTestResponseStringMACRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18320,11 +23692,10 @@ func encodeTestResponseStringMACArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18334,11 +23705,10 @@ func encodeTestResponseStringMACArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18348,11 +23718,10 @@ func encodeTestResponseStringMACNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18362,11 +23731,10 @@ func encodeTestResponseStringMACNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18376,11 +23744,10 @@ func encodeTestResponseStringMACNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18390,11 +23757,10 @@ func encodeTestResponseStringNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18404,11 +23770,10 @@ func encodeTestResponseStringNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18418,11 +23783,10 @@ func encodeTestResponseStringNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18432,11 +23796,10 @@ func encodeTestResponseStringPasswordRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18446,11 +23809,10 @@ func encodeTestResponseStringPasswordArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18460,11 +23822,10 @@ func encodeTestResponseStringPasswordArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18474,11 +23835,10 @@ func encodeTestResponseStringPasswordNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18488,11 +23848,10 @@ func encodeTestResponseStringPasswordNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18502,11 +23861,10 @@ func encodeTestResponseStringPasswordNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18516,11 +23874,10 @@ func encodeTestResponseStringTimeRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18530,11 +23887,10 @@ func encodeTestResponseStringTimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18544,11 +23900,10 @@ func encodeTestResponseStringTimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18558,11 +23913,10 @@ func encodeTestResponseStringTimeNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18572,11 +23926,10 @@ func encodeTestResponseStringTimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18586,11 +23939,10 @@ func encodeTestResponseStringTimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18600,11 +23952,10 @@ func encodeTestResponseStringURIRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18614,11 +23965,10 @@ func encodeTestResponseStringURIArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18628,11 +23978,10 @@ func encodeTestResponseStringURIArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18642,11 +23991,10 @@ func encodeTestResponseStringURINullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18656,11 +24004,10 @@ func encodeTestResponseStringURINullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18670,11 +24017,10 @@ func encodeTestResponseStringURINullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18684,11 +24030,10 @@ func encodeTestResponseStringUUIDRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18698,11 +24043,10 @@ func encodeTestResponseStringUUIDArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18712,11 +24056,10 @@ func encodeTestResponseStringUUIDArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18726,11 +24069,10 @@ func encodeTestResponseStringUUIDNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18740,11 +24082,10 @@ func encodeTestResponseStringUUIDNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18754,11 +24095,10 @@ func encodeTestResponseStringUUIDNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18768,11 +24108,10 @@ func encodeTestResponseStringUintRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18782,11 +24121,10 @@ func encodeTestResponseStringUint16Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18796,11 +24134,10 @@ func encodeTestResponseStringUint16ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18810,11 +24147,10 @@ func encodeTestResponseStringUint16ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18824,11 +24160,10 @@ func encodeTestResponseStringUint16NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18838,11 +24173,10 @@ func encodeTestResponseStringUint16NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18852,11 +24186,10 @@ func encodeTestResponseStringUint16NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18866,11 +24199,10 @@ func encodeTestResponseStringUint32Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18880,11 +24212,10 @@ func encodeTestResponseStringUint32ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18894,11 +24225,10 @@ func encodeTestResponseStringUint32ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18908,11 +24238,10 @@ func encodeTestResponseStringUint32NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18922,11 +24251,10 @@ func encodeTestResponseStringUint32NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18936,11 +24264,10 @@ func encodeTestResponseStringUint32NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18950,11 +24277,10 @@ func encodeTestResponseStringUint64Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18964,11 +24290,10 @@ func encodeTestResponseStringUint64ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18978,11 +24303,10 @@ func encodeTestResponseStringUint64ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -18992,11 +24316,10 @@ func encodeTestResponseStringUint64NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19006,11 +24329,10 @@ func encodeTestResponseStringUint64NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19020,11 +24342,10 @@ func encodeTestResponseStringUint64NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19034,11 +24355,10 @@ func encodeTestResponseStringUint8Request(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19048,11 +24368,10 @@ func encodeTestResponseStringUint8ArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19062,11 +24381,10 @@ func encodeTestResponseStringUint8ArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19076,11 +24394,10 @@ func encodeTestResponseStringUint8NullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19090,11 +24407,10 @@ func encodeTestResponseStringUint8NullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19104,11 +24420,10 @@ func encodeTestResponseStringUint8NullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19118,11 +24433,10 @@ func encodeTestResponseStringUintArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19132,11 +24446,10 @@ func encodeTestResponseStringUintArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19146,11 +24459,10 @@ func encodeTestResponseStringUintNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19160,11 +24472,10 @@ func encodeTestResponseStringUintNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19174,11 +24485,10 @@ func encodeTestResponseStringUintNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19188,11 +24498,10 @@ func encodeTestResponseStringUnixRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19202,11 +24511,10 @@ func encodeTestResponseStringUnixArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19216,11 +24524,10 @@ func encodeTestResponseStringUnixArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19230,11 +24537,10 @@ func encodeTestResponseStringUnixMicroRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19244,11 +24550,10 @@ func encodeTestResponseStringUnixMicroArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19258,11 +24563,10 @@ func encodeTestResponseStringUnixMicroArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19272,11 +24576,10 @@ func encodeTestResponseStringUnixMicroNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19286,11 +24589,10 @@ func encodeTestResponseStringUnixMicroNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19300,11 +24602,10 @@ func encodeTestResponseStringUnixMicroNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19314,11 +24615,10 @@ func encodeTestResponseStringUnixMilliRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19328,11 +24628,10 @@ func encodeTestResponseStringUnixMilliArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19342,11 +24641,10 @@ func encodeTestResponseStringUnixMilliArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19356,11 +24654,10 @@ func encodeTestResponseStringUnixMilliNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19370,11 +24667,10 @@ func encodeTestResponseStringUnixMilliNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19384,11 +24680,10 @@ func encodeTestResponseStringUnixMilliNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19398,11 +24693,10 @@ func encodeTestResponseStringUnixNanoRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19412,11 +24706,10 @@ func encodeTestResponseStringUnixNanoArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19426,11 +24719,10 @@ func encodeTestResponseStringUnixNanoArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19440,11 +24732,10 @@ func encodeTestResponseStringUnixNanoNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19454,11 +24745,10 @@ func encodeTestResponseStringUnixNanoNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19468,11 +24758,10 @@ func encodeTestResponseStringUnixNanoNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19482,11 +24771,10 @@ func encodeTestResponseStringUnixNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19496,11 +24784,10 @@ func encodeTestResponseStringUnixNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19510,11 +24797,10 @@ func encodeTestResponseStringUnixNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19524,11 +24810,10 @@ func encodeTestResponseStringUnixSecondsRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19538,11 +24823,10 @@ func encodeTestResponseStringUnixSecondsArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19552,11 +24836,10 @@ func encodeTestResponseStringUnixSecondsArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19566,11 +24849,10 @@ func encodeTestResponseStringUnixSecondsNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19580,11 +24862,10 @@ func encodeTestResponseStringUnixSecondsNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19594,11 +24875,10 @@ func encodeTestResponseStringUnixSecondsNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19608,11 +24888,10 @@ func encodeTestResponseStringUnixtimeRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19622,11 +24901,10 @@ func encodeTestResponseStringUnixtimeArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19636,11 +24914,10 @@ func encodeTestResponseStringUnixtimeArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19650,11 +24927,10 @@ func encodeTestResponseStringUnixtimeNullableRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19664,11 +24940,10 @@ func encodeTestResponseStringUnixtimeNullableArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }
@@ -19678,11 +24953,10 @@ func encodeTestResponseStringUnixtimeNullableArrayArrayRequest(
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.Str(req)
+	encoded, err := jsonv2.Marshal(req)
+	if err != nil {
+		return err
 	}
-	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	return nil
 }

@@ -3,15891 +3,23954 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"net"
 	"net/http"
 	"net/netip"
 	"net/url"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
-	"github.com/ogen-go/ogen/json"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/json/jsoncodec"
+	"github.com/ogen-go/ogen/validate"
 	"github.com/shopspring/decimal"
 	"go.opentelemetry.io/otel/trace"
 )
 
 func encodeTestQueryParameterResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestAnyResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestBooleanResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestBooleanArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestBooleanArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestBooleanNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestBooleanNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestBooleanNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestEmptyStructResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestFormatTestResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt16Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt16ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt16ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt16NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt16NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt16NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt8Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt8ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt8ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt8NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt8NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerInt8NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUintResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint16Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint16ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint16ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint16NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint16NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint16NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint8Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint8ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint8ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint8NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint8NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUint8NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUintArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUintArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUintNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUintNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUintNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMicroResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMicroArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMicroArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMicroNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMicroNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMicroNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMilliResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMilliArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMilliArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMilliNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMilliNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixMilliNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixNanoResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixNanoArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixNanoArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixNanoNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixNanoNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixNanoNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixSecondsResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixSecondsArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixSecondsArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixSecondsNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixSecondsNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixSecondsNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixtimeResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixtimeArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixtimeArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixtimeNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixtimeNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestIntegerUnixtimeNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNullResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNullArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNullArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNullNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNullNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNullNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDecimalResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDecimalArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDecimalArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDecimalNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDecimalNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDecimalNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDoubleResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDoubleArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDoubleArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDoubleNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDoubleNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberDoubleNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberFloatResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberFloatArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberFloatArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberFloatNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberFloatNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberFloatNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberInt64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestNumberNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredAnyResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredBooleanResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredBooleanArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredBooleanArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredBooleanNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredBooleanNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredBooleanNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredEmptyStructResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredFormatTestResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt16Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt16ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt16ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt16NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt16NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt16NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt8Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt8ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt8ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt8NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt8NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerInt8NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUintResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint16Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint16ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint16ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint16NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint16NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint16NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint8Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint8ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint8ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint8NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint8NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUint8NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUintArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUintArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUintNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUintNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUintNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMicroResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMicroArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMicroArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMicroNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMicroNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMicroNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMilliResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMilliArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMilliArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMilliNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMilliNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixMilliNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixNanoResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixNanoArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixNanoArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixNanoNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixNanoNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixNanoNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixSecondsResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixSecondsArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixSecondsArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixSecondsNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixSecondsNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixSecondsNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixtimeResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixtimeArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixtimeArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixtimeNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixtimeNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredIntegerUnixtimeNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNullResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNullArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNullArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNullNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNullNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNullNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDecimalResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDecimalArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDecimalArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDecimalNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDecimalNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDecimalNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDoubleResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDoubleArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDoubleArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDoubleNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDoubleNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberDoubleNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberFloatResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberFloatArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberFloatArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberFloatNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberFloatNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberFloatNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberInt64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredNumberNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBase64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBase64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBase64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBase64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBase64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBase64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBinaryResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBinaryArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBinaryArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBinaryNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBinaryNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringBinaryNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringByteResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringByteArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringByteArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringByteNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringByteNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringByteNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateTimeResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateTimeArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateTimeArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateTimeNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateTimeNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDateTimeNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDecimalResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDecimalArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDecimalArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDecimalNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDecimalNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDecimalNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDurationResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDurationArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDurationArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDurationNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDurationNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringDurationNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringEmailResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringEmailArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringEmailArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringEmailNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringEmailNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringEmailNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringFloat64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHTTPDateResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHTTPDateArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHTTPDateArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHTTPDateNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHTTPDateNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHTTPDateNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHostnameResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHostnameArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHostnameArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHostnameNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHostnameNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringHostnameNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIPResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIPArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIPArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIPNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIPNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIPNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIntResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt16Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt16ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt16ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt16NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt16NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt16NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt8Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt8ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt8ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt8NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt8NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringInt8NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIntArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIntArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIntNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIntNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIntNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv4Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv4ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv4ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv4NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv4NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv4NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv6Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv6ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv6ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv6NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv6NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringIpv6NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringMACResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringMACArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringMACArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringMACNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringMACNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringMACNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringPasswordResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringPasswordArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringPasswordArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringPasswordNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringPasswordNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringPasswordNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringTimeResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringTimeArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringTimeArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringTimeNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringTimeNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringTimeNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringURIResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringURIArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringURIArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringURINullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringURINullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringURINullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUUIDResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUUIDArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUUIDArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUUIDNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUUIDNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUUIDNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUintResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint16Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint16ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint16ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint16NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint16NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint16NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint8Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint8ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint8ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint8NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint8NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUint8NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUintArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUintArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUintNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUintNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUintNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMicroResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMicroArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMicroArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMicroNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMicroNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMicroNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMilliResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMilliArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMilliArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMilliNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMilliNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixMilliNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixNanoResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixNanoArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixNanoArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixNanoNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixNanoNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixNanoNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixSecondsResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixSecondsArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixSecondsArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixSecondsNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixSecondsNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixSecondsNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixtimeResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixtimeArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixtimeArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixtimeNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixtimeNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestRequiredStringUnixtimeNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBase64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBase64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBase64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBase64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBase64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBase64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBinaryResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBinaryArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBinaryArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBinaryNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBinaryNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringBinaryNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringByteResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringByteArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringByteArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringByteNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringByteNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringByteNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateTimeResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateTimeArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateTimeArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateTimeNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateTimeNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDateTimeNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDecimalResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDecimalArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDecimalArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDecimalNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDecimalNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDecimalNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDurationResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDurationArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDurationArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDurationNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDurationNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringDurationNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringEmailResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringEmailArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringEmailArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringEmailNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringEmailNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringEmailNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringFloat64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHTTPDateResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHTTPDateArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHTTPDateArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHTTPDateNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHTTPDateNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHTTPDateNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHostnameResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHostnameArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHostnameArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHostnameNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHostnameNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringHostnameNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIPResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIPArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIPArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIPNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIPNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIPNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIntResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt16Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt16ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt16ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt16NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt16NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt16NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt8Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt8ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt8ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt8NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt8NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringInt8NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIntArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIntArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIntNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIntNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIntNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv4Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv4ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv4ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv4NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv4NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv4NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv6Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv6ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv6ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv6NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv6NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringIpv6NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringMACResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringMACArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringMACArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringMACNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringMACNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringMACNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringPasswordResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringPasswordArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringPasswordArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringPasswordNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringPasswordNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringPasswordNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringTimeResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringTimeArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringTimeArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringTimeNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringTimeNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringTimeNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringURIResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringURIArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringURIArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringURINullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringURINullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringURINullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUUIDResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUUIDArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUUIDArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUUIDNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUUIDNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUUIDNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUintResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint16Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint16ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint16ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint16NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint16NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint16NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint32Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint32ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint32ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint32NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint32NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint32NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint64Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint64ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint64ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint64NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint64NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint64NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint8Response(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint8ArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint8ArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint8NullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint8NullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUint8NullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUintArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUintArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUintNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUintNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUintNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMicroResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMicroArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMicroArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMicroNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMicroNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMicroNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMilliResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMilliArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMilliArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMilliNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMilliNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixMilliNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixNanoResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixNanoArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixNanoArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixNanoNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixNanoNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixNanoNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixSecondsResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixSecondsArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixSecondsArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixSecondsNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixSecondsNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixSecondsNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixtimeResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixtimeArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixtimeArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixtimeNullableResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixtimeNullableArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestRequestStringUnixtimeNullableArrayArrayResponse(response *Error, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
-func encodeTestResponseAnyResponse(response jx.Raw, w http.ResponseWriter, span trace.Span) error {
+func encodeTestResponseAnyResponse(response jsontext.Value, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	if len(response) != 0 {
-		e.Raw(response)
-	}
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseBooleanResponse(response bool, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Bool(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseBooleanArrayResponse(response []bool, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Bool(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseBooleanArrayArrayResponse(response [][]bool, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Bool(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseBooleanNullableResponse(response NilBool, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseBooleanNullableArrayResponse(response []NilBool, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseBooleanNullableArrayArrayResponse(response [][]NilBool, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseEmptyStructResponse(response *TestResponseEmptyStructOK, w http.ResponseWriter, span trace.Span) error {
+	// The handler returns only an error for an empty response object.
+	response = new(TestResponseEmptyStructOK)
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseFormatTestResponse(response *TestResponseFormatTestOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerResponse(response int, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Int(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerArrayResponse(response []int, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Int(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerArrayArrayResponse(response [][]int, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Int(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt16Response(response int16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Int16(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt16ArrayResponse(response []int16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Int16(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt16ArrayArrayResponse(response [][]int16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Int16(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt16NullableResponse(response NilInt16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt16NullableArrayResponse(response []NilInt16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt16NullableArrayArrayResponse(response [][]NilInt16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt32Response(response int32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Int32(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt32ArrayResponse(response []int32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Int32(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt32ArrayArrayResponse(response [][]int32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Int32(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt32NullableResponse(response NilInt32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt32NullableArrayResponse(response []NilInt32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt32NullableArrayArrayResponse(response [][]NilInt32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt64Response(response int64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Int64(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt64ArrayResponse(response []int64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Int64(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt64ArrayArrayResponse(response [][]int64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Int64(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt64NullableResponse(response NilInt64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt64NullableArrayResponse(response []NilInt64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt64NullableArrayArrayResponse(response [][]NilInt64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt8Response(response int8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Int8(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt8ArrayResponse(response []int8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Int8(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt8ArrayArrayResponse(response [][]int8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Int8(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt8NullableResponse(response NilInt8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt8NullableArrayResponse(response []NilInt8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerInt8NullableArrayArrayResponse(response [][]NilInt8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerNullableResponse(response NilInt, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerNullableArrayResponse(response []NilInt, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerNullableArrayArrayResponse(response [][]NilInt, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUintResponse(response uint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.UInt(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint16Response(response uint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.UInt16(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint16ArrayResponse(response []uint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.UInt16(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint16ArrayArrayResponse(response [][]uint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.UInt16(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint16NullableResponse(response NilUint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint16NullableArrayResponse(response []NilUint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint16NullableArrayArrayResponse(response [][]NilUint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint32Response(response uint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.UInt32(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint32ArrayResponse(response []uint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.UInt32(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint32ArrayArrayResponse(response [][]uint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.UInt32(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint32NullableResponse(response NilUint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint32NullableArrayResponse(response []NilUint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint32NullableArrayArrayResponse(response [][]NilUint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint64Response(response uint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.UInt64(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint64ArrayResponse(response []uint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.UInt64(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint64ArrayArrayResponse(response [][]uint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.UInt64(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint64NullableResponse(response NilUint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint64NullableArrayResponse(response []NilUint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint64NullableArrayArrayResponse(response [][]NilUint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint8Response(response uint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.UInt8(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint8ArrayResponse(response []uint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.UInt8(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint8ArrayArrayResponse(response [][]uint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.UInt8(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint8NullableResponse(response NilUint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint8NullableArrayResponse(response []NilUint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUint8NullableArrayArrayResponse(response [][]NilUint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUintArrayResponse(response []uint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.UInt(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUintArrayArrayResponse(response [][]uint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.UInt(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUintNullableResponse(response NilUint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUintNullableArrayResponse(response []NilUint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUintNullableArrayArrayResponse(response [][]NilUint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixSeconds(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeUnixSeconds(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeUnixSeconds(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeUnixSeconds(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMicroResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixMicro(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeUnixMicro(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMicroArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeUnixMicro(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeUnixMicro(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMicroArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixMicro(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeUnixMicro(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMicroNullableResponse(response NilUnixMicro, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeUnixMicro)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMicroNullableArrayResponse(response []NilUnixMicro, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeUnixMicro)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMicroNullableArrayArrayResponse(response [][]NilUnixMicro, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMicro); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeUnixMicro)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMilliResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixMilli(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeUnixMilli(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMilliArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeUnixMilli(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeUnixMilli(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMilliArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixMilli(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeUnixMilli(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMilliNullableResponse(response NilUnixMilli, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeUnixMilli)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMilliNullableArrayResponse(response []NilUnixMilli, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeUnixMilli)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixMilliNullableArrayArrayResponse(response [][]NilUnixMilli, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixMilli); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeUnixMilli)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixNanoResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixNano(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeUnixNano(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixNanoArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeUnixNano(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeUnixNano(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixNanoArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixNano(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeUnixNano(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixNanoNullableResponse(response NilUnixNano, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeUnixNano)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixNanoNullableArrayResponse(response []NilUnixNano, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeUnixNano)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixNanoNullableArrayArrayResponse(response [][]NilUnixNano, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixNano); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeUnixNano)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixNullableResponse(response NilUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeUnixSeconds)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixNullableArrayResponse(response []NilUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeUnixSeconds)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixNullableArrayArrayResponse(response [][]NilUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeUnixSeconds)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixSecondsResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixSeconds(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeUnixSeconds(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixSecondsArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeUnixSeconds(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixSecondsArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeUnixSeconds(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixSecondsNullableResponse(response NilUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeUnixSeconds)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixSecondsNullableArrayResponse(response []NilUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeUnixSeconds)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixSecondsNullableArrayArrayResponse(response [][]NilUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeUnixSeconds)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixtimeResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUnixSeconds(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeUnixSeconds(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixtimeArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeUnixSeconds(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixtimeArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeUnixSeconds(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixtimeNullableResponse(response NilUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeUnixSeconds)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixtimeNullableArrayResponse(response []NilUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeUnixSeconds)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseIntegerUnixtimeNullableArrayArrayResponse(response [][]NilUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeUnixSeconds)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNullResponse(response struct{}, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		_ = response
+		if err := e.WriteToken(jsontext.Null); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	_ = response
-	e.Null()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNullArrayResponse(response []struct{}, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			_ = elem
+			if err := e.WriteToken(jsontext.Null); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		_ = elem
-		e.Null()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNullArrayArrayResponse(response [][]struct{}, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				_ = elem
+				if err := e.WriteToken(jsontext.Null); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			_ = elem
-			e.Null()
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNullNullableResponse(response struct{}, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		_ = response
+		if err := e.WriteToken(jsontext.Null); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	_ = response
-	e.Null()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNullNullableArrayResponse(response []struct{}, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			_ = elem
+			if err := e.WriteToken(jsontext.Null); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		_ = elem
-		e.Null()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNullNullableArrayArrayResponse(response [][]struct{}, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				_ = elem
+				if err := e.WriteToken(jsontext.Null); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			_ = elem
-			e.Null()
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberResponse(response float64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Float64(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberArrayResponse(response []float64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Float64(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberArrayArrayResponse(response [][]float64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Float64(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDecimalResponse(response decimal.Decimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeDecimal(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeDecimal(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDecimalArrayResponse(response []decimal.Decimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeDecimal(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeDecimal(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDecimalArrayArrayResponse(response [][]decimal.Decimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDecimal(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeDecimal(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDecimalNullableResponse(response NilDecimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDecimalNullableArrayResponse(response []NilDecimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDecimalNullableArrayArrayResponse(response [][]NilDecimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDoubleResponse(response float64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Float64(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDoubleArrayResponse(response []float64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Float64(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDoubleArrayArrayResponse(response [][]float64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Float64(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDoubleNullableResponse(response NilFloat64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDoubleNullableArrayResponse(response []NilFloat64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberDoubleNullableArrayArrayResponse(response [][]NilFloat64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberFloatResponse(response float32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Float32(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberFloatArrayResponse(response []float32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Float32(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberFloatArrayArrayResponse(response [][]float32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Float32(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberFloatNullableResponse(response NilFloat32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberFloatNullableArrayResponse(response []NilFloat32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberFloatNullableArrayArrayResponse(response [][]NilFloat32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt32Response(response int32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Int32(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt32ArrayResponse(response []int32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Int32(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt32ArrayArrayResponse(response [][]int32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Int32(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt32NullableResponse(response NilInt32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt32NullableArrayResponse(response []NilInt32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt32NullableArrayArrayResponse(response [][]NilInt32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt64Response(response int64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Int64(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt64ArrayResponse(response []int64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Int64(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt64ArrayArrayResponse(response [][]int64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Int64(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt64NullableResponse(response NilInt64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt64NullableArrayResponse(response []NilInt64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberInt64NullableArrayArrayResponse(response [][]NilInt64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberNullableResponse(response NilFloat64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberNullableArrayResponse(response []NilFloat64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseNumberNullableArrayArrayResponse(response [][]NilFloat64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringResponse(response string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Str(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringArrayResponse(response []string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Str(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringArrayArrayResponse(response [][]string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Str(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBase64Response(response []byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Base64(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBase64ArrayResponse(response [][]byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Base64(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBase64ArrayArrayResponse(response [][][]byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Base64(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBase64NullableResponse(response []byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Base64(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBase64NullableArrayResponse(response [][]byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Base64(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBase64NullableArrayArrayResponse(response [][][]byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Base64(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBinaryResponse(response string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Str(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBinaryArrayResponse(response []string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Str(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBinaryArrayArrayResponse(response [][]string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Str(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBinaryNullableResponse(response NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBinaryNullableArrayResponse(response []NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringBinaryNullableArrayArrayResponse(response [][]NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringByteResponse(response []byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Base64(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringByteArrayResponse(response [][]byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Base64(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringByteArrayArrayResponse(response [][][]byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Base64(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringByteNullableResponse(response []byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Base64(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringByteNullableArrayResponse(response [][]byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Base64(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringByteNullableArrayArrayResponse(response [][][]byte, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Base64(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeDate(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeDate(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeDate(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeDate(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDate(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeDate(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateNullableResponse(response NilDate, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeDate)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateNullableArrayResponse(response []NilDate, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeDate)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateNullableArrayArrayResponse(response [][]NilDate, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeDate); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeDate)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateTimeResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeDateTime(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeDateTime(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateTimeArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeDateTime(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeDateTime(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateTimeArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDateTime(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeDateTime(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateTimeNullableResponse(response NilDateTime, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeDateTime)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateTimeNullableArrayResponse(response []NilDateTime, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeDateTime)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDateTimeNullableArrayArrayResponse(response [][]NilDateTime, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeDateTime); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeDateTime)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDecimalResponse(response decimal.Decimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringDecimal(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringDecimal(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDecimalArrayResponse(response []decimal.Decimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringDecimal(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringDecimal(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDecimalArrayArrayResponse(response [][]decimal.Decimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringDecimal(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringDecimal(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDecimalNullableResponse(response NilStringDecimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDecimalNullableArrayResponse(response []NilStringDecimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDecimalNullableArrayArrayResponse(response [][]NilStringDecimal, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDurationResponse(response time.Duration, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeDuration(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeDuration(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDurationArrayResponse(response []time.Duration, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeDuration(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeDuration(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDurationArrayArrayResponse(response [][]time.Duration, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeDuration(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeDuration(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDurationNullableResponse(response NilDuration, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDurationNullableArrayResponse(response []NilDuration, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringDurationNullableArrayArrayResponse(response [][]NilDuration, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringEmailResponse(response string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Str(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringEmailArrayResponse(response []string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Str(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringEmailArrayArrayResponse(response [][]string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Str(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringEmailNullableResponse(response NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringEmailNullableArrayResponse(response []NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringEmailNullableArrayArrayResponse(response [][]NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat32Response(response float32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[float32](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringFloat32(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat32ArrayResponse(response []float32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[float32](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringFloat32(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat32ArrayArrayResponse(response [][]float32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[float32](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringFloat32(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat32NullableResponse(response NilStringFloat32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat32NullableArrayResponse(response []NilStringFloat32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat32NullableArrayArrayResponse(response [][]NilStringFloat32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat64Response(response float64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[float64](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringFloat64(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat64ArrayResponse(response []float64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[float64](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringFloat64(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat64ArrayArrayResponse(response [][]float64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[float64](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringFloat64(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat64NullableResponse(response NilStringFloat64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat64NullableArrayResponse(response []NilStringFloat64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringFloat64NullableArrayArrayResponse(response [][]NilStringFloat64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHTTPDateResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeHTTPDate(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeHTTPDate(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHTTPDateArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeHTTPDate(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeHTTPDate(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHTTPDateArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeHTTPDate(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeHTTPDate(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHTTPDateNullableResponse(response NilHTTPDate, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeHTTPDate)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHTTPDateNullableArrayResponse(response []NilHTTPDate, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeHTTPDate)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHTTPDateNullableArrayArrayResponse(response [][]NilHTTPDate, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeHTTPDate); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeHTTPDate)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHostnameResponse(response string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Str(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHostnameArrayResponse(response []string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Str(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHostnameArrayArrayResponse(response [][]string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Str(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHostnameNullableResponse(response NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHostnameNullableArrayResponse(response []NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringHostnameNullableArrayArrayResponse(response [][]NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIPResponse(response netip.Addr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeIP(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeIP(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIPArrayResponse(response []netip.Addr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeIP(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeIP(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIPArrayArrayResponse(response [][]netip.Addr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeIP(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeIP(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIPNullableResponse(response NilIP, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIPNullableArrayResponse(response []NilIP, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIPNullableArrayArrayResponse(response [][]NilIP, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIntResponse(response int, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringInt(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt16Response(response int16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int16](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringInt16(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt16ArrayResponse(response []int16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[int16](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringInt16(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt16ArrayArrayResponse(response [][]int16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int16](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringInt16(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt16NullableResponse(response NilStringInt16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt16NullableArrayResponse(response []NilStringInt16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt16NullableArrayArrayResponse(response [][]NilStringInt16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt32Response(response int32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int32](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringInt32(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt32ArrayResponse(response []int32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[int32](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringInt32(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt32ArrayArrayResponse(response [][]int32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int32](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringInt32(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt32NullableResponse(response NilStringInt32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt32NullableArrayResponse(response []NilStringInt32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt32NullableArrayArrayResponse(response [][]NilStringInt32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt64Response(response int64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int64](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringInt64(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt64ArrayResponse(response []int64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[int64](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringInt64(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt64ArrayArrayResponse(response [][]int64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int64](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringInt64(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt64NullableResponse(response NilStringInt64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt64NullableArrayResponse(response []NilStringInt64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt64NullableArrayArrayResponse(response [][]NilStringInt64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt8Response(response int8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[int8](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringInt8(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt8ArrayResponse(response []int8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[int8](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringInt8(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt8ArrayArrayResponse(response [][]int8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int8](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringInt8(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt8NullableResponse(response NilStringInt8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt8NullableArrayResponse(response []NilStringInt8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringInt8NullableArrayArrayResponse(response [][]NilStringInt8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIntArrayResponse(response []int, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[int](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringInt(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIntArrayArrayResponse(response [][]int, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[int](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringInt(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIntNullableResponse(response NilStringInt, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIntNullableArrayResponse(response []NilStringInt, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIntNullableArrayArrayResponse(response [][]NilStringInt, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv4Response(response netip.Addr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeIPv4(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeIPv4(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv4ArrayResponse(response []netip.Addr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeIPv4(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeIPv4(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv4ArrayArrayResponse(response [][]netip.Addr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeIPv4(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeIPv4(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv4NullableResponse(response NilIPv4, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv4NullableArrayResponse(response []NilIPv4, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv4NullableArrayArrayResponse(response [][]NilIPv4, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv6Response(response netip.Addr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeIPv6(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeIPv6(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv6ArrayResponse(response []netip.Addr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeIPv6(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeIPv6(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv6ArrayArrayResponse(response [][]netip.Addr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeIPv6(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeIPv6(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv6NullableResponse(response NilIPv6, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv6NullableArrayResponse(response []NilIPv6, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringIpv6NullableArrayArrayResponse(response [][]NilIPv6, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringMACResponse(response net.HardwareAddr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeMAC(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeMAC(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringMACArrayResponse(response []net.HardwareAddr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeMAC(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeMAC(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringMACArrayArrayResponse(response [][]net.HardwareAddr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeMAC(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeMAC(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringMACNullableResponse(response NilHardwareAddr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringMACNullableArrayResponse(response []NilHardwareAddr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringMACNullableArrayArrayResponse(response [][]NilHardwareAddr, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringNullableResponse(response NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringNullableArrayResponse(response []NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringNullableArrayArrayResponse(response [][]NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringPasswordResponse(response string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.Str(response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringPasswordArrayResponse(response []string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.Str(elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringPasswordArrayArrayResponse(response [][]string, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			e.Str(elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringPasswordNullableResponse(response NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringPasswordNullableArrayResponse(response []NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringPasswordNullableArrayArrayResponse(response [][]NilString, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringTimeResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeTime(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeTime(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringTimeArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeTime(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeTime(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringTimeArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeTime(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeTime(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringTimeNullableResponse(response NilTime, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeTime)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringTimeNullableArrayResponse(response []NilTime, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeTime)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringTimeNullableArrayArrayResponse(response [][]NilTime, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeTime); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeTime)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringURIResponse(response url.URL, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeURI(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeURI(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringURIArrayResponse(response []url.URL, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeURI(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeURI(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringURIArrayArrayResponse(response [][]url.URL, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeURI(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeURI(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringURINullableResponse(response NilURI, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringURINullableArrayResponse(response []NilURI, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringURINullableArrayArrayResponse(response [][]NilURI, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUUIDResponse(response uuid.UUID, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeUUIDOf(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeUUID(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUUIDArrayResponse(response []uuid.UUID, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeUUIDOf(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeUUID(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUUIDArrayArrayResponse(response [][]uuid.UUID, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeUUIDOf(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeUUID(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUUIDNullableResponse(response NilUUID, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUUIDNullableArrayResponse(response []NilUUID, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUUIDNullableArrayArrayResponse(response [][]NilUUID, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUintResponse(response uint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUint(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint16Response(response uint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint16](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUint16(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint16ArrayResponse(response []uint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[uint16](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUint16(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint16ArrayArrayResponse(response [][]uint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint16](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUint16(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint16NullableResponse(response NilStringUint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint16NullableArrayResponse(response []NilStringUint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint16NullableArrayArrayResponse(response [][]NilStringUint16, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint32Response(response uint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint32](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUint32(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint32ArrayResponse(response []uint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[uint32](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUint32(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint32ArrayArrayResponse(response [][]uint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint32](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUint32(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint32NullableResponse(response NilStringUint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint32NullableArrayResponse(response []NilStringUint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint32NullableArrayArrayResponse(response [][]NilStringUint32, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint64Response(response uint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint64](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUint64(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint64ArrayResponse(response []uint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[uint64](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUint64(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint64ArrayArrayResponse(response [][]uint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint64](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUint64(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint64NullableResponse(response NilStringUint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint64NullableArrayResponse(response []NilStringUint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint64NullableArrayArrayResponse(response [][]NilStringUint64, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint8Response(response uint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringNumber[uint8](e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUint8(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint8ArrayResponse(response []uint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[uint8](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUint8(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint8ArrayArrayResponse(response [][]uint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint8](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUint8(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint8NullableResponse(response NilStringUint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint8NullableArrayResponse(response []NilStringUint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUint8NullableArrayArrayResponse(response [][]NilStringUint8, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUintArrayResponse(response []uint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringNumber[uint](e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUint(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUintArrayArrayResponse(response [][]uint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringNumber[uint](e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUint(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUintNullableResponse(response NilStringUint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(response)
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUintNullableArrayResponse(response []NilStringUint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsonv2.MarshalEncode(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUintNullableArrayArrayResponse(response [][]NilStringUint, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsonv2.MarshalEncode(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixSeconds(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUnixSeconds(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUnixSeconds(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUnixSeconds(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMicroResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixMicro(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUnixMicro(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMicroArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringUnixMicro(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUnixMicro(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMicroArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixMicro(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUnixMicro(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMicroNullableResponse(response NilStringUnixMicro, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeStringUnixMicro)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMicroNullableArrayResponse(response []NilStringUnixMicro, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeStringUnixMicro)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMicroNullableArrayArrayResponse(response [][]NilStringUnixMicro, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMicro); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeStringUnixMicro)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMilliResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixMilli(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUnixMilli(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMilliArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringUnixMilli(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUnixMilli(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMilliArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixMilli(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUnixMilli(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMilliNullableResponse(response NilStringUnixMilli, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeStringUnixMilli)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMilliNullableArrayResponse(response []NilStringUnixMilli, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeStringUnixMilli)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixMilliNullableArrayArrayResponse(response [][]NilStringUnixMilli, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixMilli); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeStringUnixMilli)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixNanoResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixNano(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUnixNano(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixNanoArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringUnixNano(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUnixNano(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixNanoArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixNano(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUnixNano(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixNanoNullableResponse(response NilStringUnixNano, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeStringUnixNano)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixNanoNullableArrayResponse(response []NilStringUnixNano, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeStringUnixNano)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixNanoNullableArrayArrayResponse(response [][]NilStringUnixNano, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixNano); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeStringUnixNano)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixNullableResponse(response NilStringUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeStringUnixSeconds)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixNullableArrayResponse(response []NilStringUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeStringUnixSeconds)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixNullableArrayArrayResponse(response [][]NilStringUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeStringUnixSeconds)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixSecondsResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixSeconds(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUnixSeconds(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixSecondsArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUnixSeconds(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixSecondsArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUnixSeconds(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixSecondsNullableResponse(response NilStringUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeStringUnixSeconds)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixSecondsNullableArrayResponse(response []NilStringUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeStringUnixSeconds)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixSecondsNullableArrayArrayResponse(response [][]NilStringUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeStringUnixSeconds)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixtimeResponse(response time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeStringUnixSeconds(e, response); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	json.EncodeStringUnixSeconds(e, response)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixtimeArrayResponse(response []time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		json.EncodeStringUnixSeconds(e, elem)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixtimeArrayArrayResponse(response [][]time.Time, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := jsoncodec.EncodeStringUnixSeconds(e, elem); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			json.EncodeStringUnixSeconds(e, elem)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixtimeNullableResponse(response NilStringUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := response.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	response.Encode(e, json.EncodeStringUnixSeconds)
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixtimeNullableArrayResponse(response []NilStringUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		elem.Encode(e, json.EncodeStringUnixSeconds)
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil
 }
 
 func encodeTestResponseStringUnixtimeNullableArrayArrayResponse(response [][]NilStringUnixSeconds, w http.ResponseWriter, span trace.Span) error {
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := e.WriteToken(jsontext.BeginArray); err != nil {
+			return err
+		}
+		for _, elem := range response {
+
+			if err := e.WriteToken(jsontext.BeginArray); err != nil {
+				return err
+			}
+			for _, elem := range elem {
+
+				if err := elem.marshalFormatted(e, jsoncodec.EncodeStringUnixSeconds); err != nil {
+					return err
+				}
+			}
+			if err := e.WriteToken(jsontext.EndArray); err != nil {
+				return err
+			}
+		}
+		if err := e.WriteToken(jsontext.EndArray); err != nil {
+			return err
+		}
+		return nil
+	}))
+	if err != nil {
+		return errors.Wrap(err, "encode response")
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 
-	e := new(jx.Encoder)
-	e.ArrStart()
-	for _, elem := range response {
-		e.ArrStart()
-		for _, elem := range elem {
-			elem.Encode(e, json.EncodeStringUnixSeconds)
-		}
-		e.ArrEnd()
-	}
-	e.ArrEnd()
-	if _, err := e.WriteTo(w); err != nil {
-		return errors.Wrap(err, "write")
+	if _, err := w.Write(encoded); err != nil {
+		return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 	}
 
 	return nil

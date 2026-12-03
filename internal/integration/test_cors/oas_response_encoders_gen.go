@@ -8,6 +8,7 @@ import (
 	"github.com/go-faster/errors"
 	"github.com/ogen-go/ogen/conv"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -24,6 +25,9 @@ func encodeFooPatchResponse(response *FooPatchOK, w http.ResponseWriter, span tr
 }
 
 func encodeFooPostResponse(response *FooPostOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Access-Control-Expose-Headers", "Location")
 	// Encoding response headers.
 	{

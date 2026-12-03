@@ -3,7 +3,10 @@
 package api
 
 import (
+	"bytes"
 	"context"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 	"iter"
 	"net/http"
@@ -12,7 +15,6 @@ import (
 	"time"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/sse"
 )
 
@@ -874,12 +876,12 @@ func (s *V2StreamRecentchangeGetOKApplicationJSON) SetAdditionalProps(val V2Stre
 func (*V2StreamRecentchangeGetOKApplicationJSON) initSSEStream(sseConnectFunc, sseClientConfig) {}
 func (*V2StreamRecentchangeGetOKApplicationJSON) v2StreamRecentchangeGetRes()                   {}
 
-type V2StreamRecentchangeGetOKApplicationJSONAdditional map[string]jx.Raw
+type V2StreamRecentchangeGetOKApplicationJSONAdditional map[string]jsontext.Value
 
 func (s *V2StreamRecentchangeGetOKApplicationJSONAdditional) init() V2StreamRecentchangeGetOKApplicationJSONAdditional {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -918,7 +920,7 @@ func (s *V2StreamRecentchangeGetOKApplicationJSONLength) SetOld(val OptNilInt) {
 type V2StreamRecentchangeGetOKApplicationJSONLogParams struct {
 	// Type selects the active sum variant, switch on this field.
 	Type                                               V2StreamRecentchangeGetOKApplicationJSONLogParamsType
-	AnyArray                                           []jx.Raw
+	AnyArray                                           []jsontext.Value
 	V2StreamRecentchangeGetOKApplicationJSONLogParams1 V2StreamRecentchangeGetOKApplicationJSONLogParams1
 	String                                             string
 }
@@ -928,12 +930,12 @@ type V2StreamRecentchangeGetOKApplicationJSONLogParamsType string
 
 // Possible values for V2StreamRecentchangeGetOKApplicationJSONLogParamsType.
 const (
-	AnyArrayV2StreamRecentchangeGetOKApplicationJSONLogParams                                           V2StreamRecentchangeGetOKApplicationJSONLogParamsType = "[]jx.Raw"
+	AnyArrayV2StreamRecentchangeGetOKApplicationJSONLogParams                                           V2StreamRecentchangeGetOKApplicationJSONLogParamsType = "[]jsontext.Value"
 	V2StreamRecentchangeGetOKApplicationJSONLogParams1V2StreamRecentchangeGetOKApplicationJSONLogParams V2StreamRecentchangeGetOKApplicationJSONLogParamsType = "V2StreamRecentchangeGetOKApplicationJSONLogParams1"
 	StringV2StreamRecentchangeGetOKApplicationJSONLogParams                                             V2StreamRecentchangeGetOKApplicationJSONLogParamsType = "string"
 )
 
-// IsAnyArray reports whether V2StreamRecentchangeGetOKApplicationJSONLogParams is []jx.Raw.
+// IsAnyArray reports whether V2StreamRecentchangeGetOKApplicationJSONLogParams is []jsontext.Value.
 func (s V2StreamRecentchangeGetOKApplicationJSONLogParams) IsAnyArray() bool {
 	return s.Type == AnyArrayV2StreamRecentchangeGetOKApplicationJSONLogParams
 }
@@ -948,22 +950,22 @@ func (s V2StreamRecentchangeGetOKApplicationJSONLogParams) IsString() bool {
 	return s.Type == StringV2StreamRecentchangeGetOKApplicationJSONLogParams
 }
 
-// SetAnyArray sets V2StreamRecentchangeGetOKApplicationJSONLogParams to []jx.Raw.
-func (s *V2StreamRecentchangeGetOKApplicationJSONLogParams) SetAnyArray(v []jx.Raw) {
+// SetAnyArray sets V2StreamRecentchangeGetOKApplicationJSONLogParams to []jsontext.Value.
+func (s *V2StreamRecentchangeGetOKApplicationJSONLogParams) SetAnyArray(v []jsontext.Value) {
 	s.Type = AnyArrayV2StreamRecentchangeGetOKApplicationJSONLogParams
 	s.AnyArray = v
 }
 
-// GetAnyArray returns []jx.Raw and true boolean if V2StreamRecentchangeGetOKApplicationJSONLogParams is []jx.Raw.
-func (s V2StreamRecentchangeGetOKApplicationJSONLogParams) GetAnyArray() (v []jx.Raw, ok bool) {
+// GetAnyArray returns []jsontext.Value and true boolean if V2StreamRecentchangeGetOKApplicationJSONLogParams is []jsontext.Value.
+func (s V2StreamRecentchangeGetOKApplicationJSONLogParams) GetAnyArray() (v []jsontext.Value, ok bool) {
 	if !s.IsAnyArray() {
 		return v, false
 	}
 	return s.AnyArray, true
 }
 
-// NewAnyArrayV2StreamRecentchangeGetOKApplicationJSONLogParams returns new V2StreamRecentchangeGetOKApplicationJSONLogParams from []jx.Raw.
-func NewAnyArrayV2StreamRecentchangeGetOKApplicationJSONLogParams(v []jx.Raw) V2StreamRecentchangeGetOKApplicationJSONLogParams {
+// NewAnyArrayV2StreamRecentchangeGetOKApplicationJSONLogParams returns new V2StreamRecentchangeGetOKApplicationJSONLogParams from []jsontext.Value.
+func NewAnyArrayV2StreamRecentchangeGetOKApplicationJSONLogParams(v []jsontext.Value) V2StreamRecentchangeGetOKApplicationJSONLogParams {
 	var s V2StreamRecentchangeGetOKApplicationJSONLogParams
 	s.SetAnyArray(v)
 	return s
@@ -1011,12 +1013,12 @@ func NewStringV2StreamRecentchangeGetOKApplicationJSONLogParams(v string) V2Stre
 	return s
 }
 
-type V2StreamRecentchangeGetOKApplicationJSONLogParams1 map[string]jx.Raw
+type V2StreamRecentchangeGetOKApplicationJSONLogParams1 map[string]jsontext.Value
 
 func (s *V2StreamRecentchangeGetOKApplicationJSONLogParams1) init() V2StreamRecentchangeGetOKApplicationJSONLogParams1 {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -1320,13 +1322,17 @@ func (s *V2StreamRecentchangeGetOKTextEventStream) All(ctx context.Context,
 func (s *V2StreamRecentchangeGetOKTextEventStream) decodeEvent(raw sse.Event,
 ) (V2StreamRecentchangeGetOKTextEventStreamEvent, error) {
 	var data V2StreamRecentchangeGetOKTextEventStreamEventData
-	buf := []byte(raw.Data)
-	d := jx.DecodeBytes(buf)
+	buf, err := raw.JSONData(false)
+	if err != nil {
+		var event V2StreamRecentchangeGetOKTextEventStreamEvent
+		return event, err
+	}
+	d := jsontext.NewDecoder(bytes.NewReader(buf))
 	if err := func() error {
-		if err := data.Decode(d); err != nil {
+		if err := jsonv2.UnmarshalDecode(d, &data); err != nil {
 			return err
 		}
-		if err := d.Skip(); err != io.EOF {
+		if err := d.SkipValue(); err != io.EOF {
 			return errors.New("unexpected trailing data")
 		}
 		return nil
@@ -1709,12 +1715,12 @@ func (s *V2StreamRecentchangeGetOKTextEventStreamEventData) SetAdditionalProps(v
 	s.AdditionalProps = val
 }
 
-type V2StreamRecentchangeGetOKTextEventStreamEventDataAdditional map[string]jx.Raw
+type V2StreamRecentchangeGetOKTextEventStreamEventDataAdditional map[string]jsontext.Value
 
 func (s *V2StreamRecentchangeGetOKTextEventStreamEventDataAdditional) init() V2StreamRecentchangeGetOKTextEventStreamEventDataAdditional {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m
@@ -1753,7 +1759,7 @@ func (s *V2StreamRecentchangeGetOKTextEventStreamEventDataLength) SetOld(val Opt
 type V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams struct {
 	// Type selects the active sum variant, switch on this field.
 	Type                                                        V2StreamRecentchangeGetOKTextEventStreamEventDataLogParamsType
-	AnyArray                                                    []jx.Raw
+	AnyArray                                                    []jsontext.Value
 	V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams1 V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams1
 	String                                                      string
 }
@@ -1763,12 +1769,12 @@ type V2StreamRecentchangeGetOKTextEventStreamEventDataLogParamsType string
 
 // Possible values for V2StreamRecentchangeGetOKTextEventStreamEventDataLogParamsType.
 const (
-	AnyArrayV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams                                                    V2StreamRecentchangeGetOKTextEventStreamEventDataLogParamsType = "[]jx.Raw"
+	AnyArrayV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams                                                    V2StreamRecentchangeGetOKTextEventStreamEventDataLogParamsType = "[]jsontext.Value"
 	V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams1V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams V2StreamRecentchangeGetOKTextEventStreamEventDataLogParamsType = "V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams1"
 	StringV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams                                                      V2StreamRecentchangeGetOKTextEventStreamEventDataLogParamsType = "string"
 )
 
-// IsAnyArray reports whether V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams is []jx.Raw.
+// IsAnyArray reports whether V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams is []jsontext.Value.
 func (s V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams) IsAnyArray() bool {
 	return s.Type == AnyArrayV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams
 }
@@ -1783,22 +1789,22 @@ func (s V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams) IsString() b
 	return s.Type == StringV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams
 }
 
-// SetAnyArray sets V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams to []jx.Raw.
-func (s *V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams) SetAnyArray(v []jx.Raw) {
+// SetAnyArray sets V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams to []jsontext.Value.
+func (s *V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams) SetAnyArray(v []jsontext.Value) {
 	s.Type = AnyArrayV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams
 	s.AnyArray = v
 }
 
-// GetAnyArray returns []jx.Raw and true boolean if V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams is []jx.Raw.
-func (s V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams) GetAnyArray() (v []jx.Raw, ok bool) {
+// GetAnyArray returns []jsontext.Value and true boolean if V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams is []jsontext.Value.
+func (s V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams) GetAnyArray() (v []jsontext.Value, ok bool) {
 	if !s.IsAnyArray() {
 		return v, false
 	}
 	return s.AnyArray, true
 }
 
-// NewAnyArrayV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams returns new V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams from []jx.Raw.
-func NewAnyArrayV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams(v []jx.Raw) V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams {
+// NewAnyArrayV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams returns new V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams from []jsontext.Value.
+func NewAnyArrayV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams(v []jsontext.Value) V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams {
 	var s V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams
 	s.SetAnyArray(v)
 	return s
@@ -1846,12 +1852,12 @@ func NewStringV2StreamRecentchangeGetOKTextEventStreamEventDataLogParams(v strin
 	return s
 }
 
-type V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams1 map[string]jx.Raw
+type V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams1 map[string]jsontext.Value
 
 func (s *V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams1) init() V2StreamRecentchangeGetOKTextEventStreamEventDataLogParams1 {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m

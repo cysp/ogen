@@ -63,8 +63,8 @@ func TestGenerateSchemaConstURICompiles(t *testing.T) {
 
 	// Regression for ogen-go/ogen#1751: const uri was passed as a string to
 	// json.EncodeURI, which expects url.URL, so generated code did not compile.
-	a.NotContains(got, `json.EncodeURI(e, "`+uri+`")`)
-	a.NotContains(got, `json.EncodeURI(e, "https://example.com/")`)
-	a.Contains(got, `e.Str("`+uri+`")`)
-	a.Contains(got, `e.Str("https://example.com/")`)
+	a.NotContains(got, `jsoncodec.EncodeURI(e, "`+uri+`")`)
+	a.NotContains(got, `jsoncodec.EncodeURI(e, "https://example.com/")`)
+	a.Contains(got, `e.WriteValue(jsontext.Value("\"`+uri+`\""))`)
+	a.Contains(got, `e.WriteValue(jsontext.Value("\"https://example.com/\""))`)
 }

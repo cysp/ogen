@@ -1,7 +1,10 @@
 package integration
 
 import (
+	"bytes"
 	"context"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"net"
@@ -12,10 +15,10 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 	"github.com/valyala/fasthttp"
 	"go.opentelemetry.io/otel/trace/noop"
@@ -24,7 +27,6 @@ import (
 	ht "github.com/ogen-go/ogen/http"
 	api "github.com/ogen-go/ogen/internal/integration/sample_api"
 	"github.com/ogen-go/ogen/internal/integration/techempower"
-	"github.com/ogen-go/ogen/json"
 )
 
 func newLocalListener() net.Listener {
@@ -295,28 +297,34 @@ func BenchmarkJSON(b *testing.B) {
 			h := &techempower.HelloWorld{
 				Message: "Hello, world!",
 			}
-			data := json.Encode(h)
+			data, err := jsonv2.Marshal(h)
+			require.NoError(b, err)
 			dataBytes := int64(len(data))
 
 			b.Run("Encode", func(b *testing.B) {
-				var e jx.Encoder
+				var buf bytes.Buffer
+				e := jsontext.NewEncoder(&buf)
 				b.ReportAllocs()
 				b.SetBytes(dataBytes)
 
 				for i := 0; i < b.N; i++ {
-					e.Reset()
-					h.Encode(&e)
+					buf.Reset()
+					if err := jsonv2.MarshalEncode(e, h); err != nil {
+						b.Fatal(err)
+					}
 				}
 			})
 			b.Run("Decode", func(b *testing.B) {
 				var v techempower.HelloWorld
 				b.ReportAllocs()
 				b.SetBytes(dataBytes)
-				d := jx.GetDecoder()
+				r := bytes.NewReader(data)
+				d := jsontext.NewDecoder(r)
 
 				for i := 0; i < b.N; i++ {
-					d.ResetBytes(data)
-					if err := v.Decode(d); err != nil {
+					r.Reset(data)
+					d.Reset(r)
+					if err := jsonv2.UnmarshalDecode(d, &v); err != nil {
 						b.Fatal(err)
 					}
 				}
@@ -327,28 +335,34 @@ func BenchmarkJSON(b *testing.B) {
 				ID:           367297,
 				RandomNumber: 4761696123,
 			}
-			data := json.Encode(h)
+			data, err := jsonv2.Marshal(h)
+			require.NoError(b, err)
 			dataBytes := int64(len(data))
 
 			b.Run("Encode", func(b *testing.B) {
-				var e jx.Encoder
+				var buf bytes.Buffer
+				e := jsontext.NewEncoder(&buf)
 				b.ReportAllocs()
 				b.SetBytes(dataBytes)
 
 				for i := 0; i < b.N; i++ {
-					e.Reset()
-					h.Encode(&e)
+					buf.Reset()
+					if err := jsonv2.MarshalEncode(e, h); err != nil {
+						b.Fatal(err)
+					}
 				}
 			})
 			b.Run("Decode", func(b *testing.B) {
 				var v techempower.WorldObject
 				b.ReportAllocs()
 				b.SetBytes(dataBytes)
-				j := jx.GetDecoder()
+				r := bytes.NewReader(data)
+				d := jsontext.NewDecoder(r)
 
 				for i := 0; i < b.N; i++ {
-					j.ResetBytes(data)
-					if err := v.Decode(j); err != nil {
+					r.Reset(data)
+					d.Reset(r)
+					if err := jsonv2.UnmarshalDecode(d, &v); err != nil {
 						b.Fatal(err)
 					}
 				}
@@ -387,30 +401,36 @@ func BenchmarkJSON(b *testing.B) {
 				TestTime:     api.NewOptTime(conv.Time(date)),
 				TestDateTime: api.NewOptDateTime(conv.DateTime(date)),
 			}
-			data := json.Encode(pet)
+			data, err := jsonv2.Marshal(pet)
+			require.NoError(b, err)
 			dataBytes := int64(len(data))
 			b.Run("Encode", func(b *testing.B) {
-				var e jx.Encoder
+				var buf bytes.Buffer
+				e := jsontext.NewEncoder(&buf)
 
 				b.ReportAllocs()
 				b.SetBytes(dataBytes)
 				b.ResetTimer()
 
 				for i := 0; i < b.N; i++ {
-					e.Reset()
-					pet.Encode(&e)
+					buf.Reset()
+					if err := jsonv2.MarshalEncode(e, pet); err != nil {
+						b.Fatal(err)
+					}
 				}
 			})
 			b.Run("Decode", func(b *testing.B) {
-				var d jx.Decoder
+				r := bytes.NewReader(data)
+				d := jsontext.NewDecoder(r)
 
 				b.ReportAllocs()
 				b.SetBytes(dataBytes)
 				b.ResetTimer()
 
 				for i := 0; i < b.N; i++ {
-					d.ResetBytes(data)
-					if err := pet.Decode(&d); err != nil {
+					r.Reset(data)
+					d.Reset(r)
+					if err := jsonv2.UnmarshalDecode(d, pet); err != nil {
 						b.Fatal(err)
 					}
 				}
@@ -418,30 +438,36 @@ func BenchmarkJSON(b *testing.B) {
 		})
 		b.Run("PetType", func(b *testing.B) {
 			pet := api.PetTypeFofa
-			data := json.Encode(pet)
+			data, err := jsonv2.Marshal(pet)
+			require.NoError(b, err)
 			dataBytes := int64(len(data))
 			b.Run("Encode", func(b *testing.B) {
-				var e jx.Encoder
+				var buf bytes.Buffer
+				e := jsontext.NewEncoder(&buf)
 
 				b.ReportAllocs()
 				b.SetBytes(dataBytes)
 				b.ResetTimer()
 
 				for i := 0; i < b.N; i++ {
-					e.Reset()
-					pet.Encode(&e)
+					buf.Reset()
+					if err := jsonv2.MarshalEncode(e, pet); err != nil {
+						b.Fatal(err)
+					}
 				}
 			})
 			b.Run("Decode", func(b *testing.B) {
-				var d jx.Decoder
+				r := bytes.NewReader(data)
+				d := jsontext.NewDecoder(r)
 
 				b.ReportAllocs()
 				b.SetBytes(dataBytes)
 				b.ResetTimer()
 
 				for i := 0; i < b.N; i++ {
-					d.ResetBytes(data)
-					if err := pet.Decode(&d); err != nil {
+					r.Reset(data)
+					d.Reset(r)
+					if err := jsonv2.UnmarshalDecode(d, &pet); err != nil {
 						b.Fatal(err)
 					}
 				}

@@ -3,29 +3,39 @@
 package api
 
 import (
+	jsonv2 "encoding/json/v2"
 	"io"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/trace"
 )
 
 func encodeAcceptQueryParameterResponse(response AcceptQueryParameterRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *AcceptQueryParameterOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *AcceptQueryParameterOKTextPlain:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.WriteHeader(200)
 
@@ -47,18 +57,26 @@ func encodeAcceptQueryParameterResponse(response AcceptQueryParameterRes, w http
 func encodeExplicitAcceptHeaderResponse(response ExplicitAcceptHeaderRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ExplicitAcceptHeaderOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *ExplicitAcceptHeaderOKTextPlain:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.WriteHeader(200)
 
@@ -80,18 +98,26 @@ func encodeExplicitAcceptHeaderResponse(response ExplicitAcceptHeaderRes, w http
 func encodeMultipleContentTypesWithParametersResponse(response MultipleContentTypesWithParametersRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *MultipleContentTypesWithParametersOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *MultipleContentTypesWithParametersOKApplicationOctetStream:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "application/octet-stream")
 		w.WriteHeader(200)
 
@@ -113,18 +139,26 @@ func encodeMultipleContentTypesWithParametersResponse(response MultipleContentTy
 func encodeMultipleContentTypesWithoutParametersResponse(response MultipleContentTypesWithoutParametersRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *MultipleContentTypesWithoutParametersOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *MultipleContentTypesWithoutParametersOKApplicationOctetStream:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "application/octet-stream")
 		w.WriteHeader(200)
 

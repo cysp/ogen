@@ -3,28 +3,38 @@
 package api
 
 import (
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/trace"
 )
 
 func encodeUpdateWorkflowMappingResponse(response UpdateWorkflowMappingRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *WorkflowScheme:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *UpdateWorkflowMappingBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
@@ -37,18 +47,26 @@ func encodeUpdateWorkflowMappingResponse(response UpdateWorkflowMappingRes, w ht
 func encodeUpdateWorkflowTransitionRulesResponse(response UpdateWorkflowTransitionRulesRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *WorkflowTransitionRulesUpdate:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *UpdateWorkflowTransitionRulesBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil

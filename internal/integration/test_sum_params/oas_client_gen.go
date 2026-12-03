@@ -134,7 +134,7 @@ func (c *Client) sendGetItemById(ctx context.Context, params GetItemByIdParams) 
 		if err := func() error {
 			switch params.ID.Type {
 			case UUIDGetItemByIdID:
-				return e.EncodeValue(conv.UUIDToString(params.ID.UUID))
+				return e.EncodeValue(conv.UUIDOfToString(params.ID.UUID))
 			case IntGetItemByIdID:
 				return e.EncodeValue(conv.IntToString(params.ID.Int))
 			default:

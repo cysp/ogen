@@ -3,109 +3,141 @@
 package api
 
 import (
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"math/bits"
 	"strconv"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/validate"
 )
 
-// Encode encodes ObjectEnum as json.
-func (s ObjectEnum) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s ObjectEnum) MarshalJSONTo(e *jsontext.Encoder) error {
 	switch s.Type {
 	case ObjectEnumFooObjectEnum:
-		s.ObjectEnumFoo.Encode(e)
+
+		if err := jsonv2.MarshalEncode(e, s.ObjectEnumFoo); err != nil {
+			return err
+		}
 	case ObjectEnumBarObjectEnum:
-		s.ObjectEnumBar.Encode(e)
+
+		if err := jsonv2.MarshalEncode(e, s.ObjectEnumBar); err != nil {
+			return err
+		}
 	case ObjectEnumBazObjectEnum:
-		s.ObjectEnumBaz.Encode(e)
+
+		if err := jsonv2.MarshalEncode(e, s.ObjectEnumBaz); err != nil {
+			return err
+		}
+	default:
+		return errors.Errorf("unknown sum variant %q", s.Type)
 	}
+	return nil
 }
 
-func (s ObjectEnum) encodeFields(e *jx.Encoder) {
+func (s ObjectEnum) encodeFields(e *jsontext.Encoder) error {
 	switch s.Type {
 	case ObjectEnumFooObjectEnum:
-		s.ObjectEnumFoo.encodeFields(e)
+		if err := s.ObjectEnumFoo.encodeFields(e); err != nil {
+			return err
+		}
 	case ObjectEnumBarObjectEnum:
-		s.ObjectEnumBar.encodeFields(e)
+		if err := s.ObjectEnumBar.encodeFields(e); err != nil {
+			return err
+		}
 	case ObjectEnumBazObjectEnum:
-		s.ObjectEnumBaz.encodeFields(e)
+		if err := s.ObjectEnumBaz.encodeFields(e); err != nil {
+			return err
+		}
+	default:
+		return errors.Errorf("unknown sum variant %q", s.Type)
 	}
+	return nil
 }
 
-// Decode decodes ObjectEnum from json.
-func (s *ObjectEnum) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *ObjectEnum) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode ObjectEnum to nil")
 	}
 	// Sum type fields.
-	if typ := d.Next(); typ != jx.Object {
+	if typ := jsoncodec.DiscriminatorKind(d); typ != jsontext.KindBeginObject {
 		return errors.Errorf("unexpected json type %q", typ)
 	}
 
 	var found bool
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-			switch string(key) {
-			case "type":
-				// Value-based discrimination: check enum value
-				if typ := d.Next(); typ != jx.String {
-					return d.Skip()
-				}
-				value, err := d.StrBytes()
-				if err != nil {
-					return err
-				}
-				switch string(value) {
-				case "bar":
-					match := ObjectEnumBarObjectEnum
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
-				case "baz":
-					match := ObjectEnumBazObjectEnum
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
-				case "foo":
-					match := ObjectEnumFooObjectEnum
-					if found && s.Type != match {
-						s.Type = ""
-						return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-					}
-					found = true
-					s.Type = match
-				default:
-					// Unknown enum value, ignore and continue
-				}
-				return nil
+	raw, err := d.ReadValue()
+	if err != nil {
+		return err
+	}
+	scan := jsoncodec.Replay(raw, d)
+	if err := jsoncodec.Object(scan, func(key string) error {
+		d := scan
+
+		switch key {
+		case "type":
+			// Value-based discrimination: check enum value
+			if typ := jsoncodec.DiscriminatorKind(d); typ != jsontext.KindString {
+				return d.SkipValue()
 			}
-			return d.Skip()
-		})
+			value, err := d.ReadToken()
+			if err != nil {
+				return err
+			}
+			switch value.String() {
+			case "bar":
+				match := ObjectEnumBarObjectEnum
+				if found && s.Type != match {
+					s.Type = ""
+					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				}
+				found = true
+				s.Type = match
+			case "baz":
+				match := ObjectEnumBazObjectEnum
+				if found && s.Type != match {
+					s.Type = ""
+					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				}
+				found = true
+				s.Type = match
+			case "foo":
+				match := ObjectEnumFooObjectEnum
+				if found && s.Type != match {
+					s.Type = ""
+					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				}
+				found = true
+				s.Type = match
+			default:
+				// Unknown enum value, ignore and continue
+			}
+			return nil
+		}
+		return d.SkipValue()
 	}); err != nil {
-		return errors.Wrap(err, "capture")
+		return err
 	}
 	if !found {
 		return errors.New("unable to detect sum type variant")
 	}
+	d = jsoncodec.Replay(raw, d)
 	switch s.Type {
 	case ObjectEnumFooObjectEnum:
-		if err := s.ObjectEnumFoo.Decode(d); err != nil {
+
+		if err := jsonv2.UnmarshalDecode(d, &s.ObjectEnumFoo); err != nil {
 			return err
 		}
 	case ObjectEnumBarObjectEnum:
-		if err := s.ObjectEnumBar.Decode(d); err != nil {
+
+		if err := jsonv2.UnmarshalDecode(d, &s.ObjectEnumBar); err != nil {
 			return err
 		}
 	case ObjectEnumBazObjectEnum:
-		if err := s.ObjectEnumBaz.Decode(d); err != nil {
+
+		if err := jsonv2.UnmarshalDecode(d, &s.ObjectEnumBaz); err != nil {
 			return err
 		}
 	default:
@@ -114,36 +146,40 @@ func (s *ObjectEnum) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s ObjectEnum) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ObjectEnum) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *ObjectEnumBar) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *ObjectEnumBar) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *ObjectEnumBar) encodeFields(e *jx.Encoder) {
+func (s *ObjectEnumBar) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("type")
-		e.Str(s.Type)
+
+		if err := e.WriteToken(jsontext.String("type")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Type); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("value")
-		e.Int64(s.Value)
+
+		if err := e.WriteToken(jsontext.String("value")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Value); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfObjectEnumBar = [2]string{
@@ -151,45 +187,46 @@ var jsonFieldsNameOfObjectEnumBar = [2]string{
 	1: "value",
 }
 
-// Decode decodes ObjectEnumBar from json.
-func (s *ObjectEnumBar) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *ObjectEnumBar) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode ObjectEnumBar to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "type":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Type); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
+				return err
 			}
 		case "value":
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				v, err := d.Int64()
-				s.Value = int64(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Value); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"value\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode ObjectEnumBar")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -227,36 +264,40 @@ func (s *ObjectEnumBar) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *ObjectEnumBar) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ObjectEnumBar) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *ObjectEnumBaz) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *ObjectEnumBaz) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *ObjectEnumBaz) encodeFields(e *jx.Encoder) {
+func (s *ObjectEnumBaz) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("type")
-		e.Str(s.Type)
+
+		if err := e.WriteToken(jsontext.String("type")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Type); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("value")
-		e.Int64(s.Value)
+
+		if err := e.WriteToken(jsontext.String("value")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Value); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfObjectEnumBaz = [2]string{
@@ -264,45 +305,46 @@ var jsonFieldsNameOfObjectEnumBaz = [2]string{
 	1: "value",
 }
 
-// Decode decodes ObjectEnumBaz from json.
-func (s *ObjectEnumBaz) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *ObjectEnumBaz) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode ObjectEnumBaz to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "type":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Type); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
+				return err
 			}
 		case "value":
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				v, err := d.Int64()
-				s.Value = int64(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Value); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"value\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode ObjectEnumBaz")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -340,36 +382,40 @@ func (s *ObjectEnumBaz) Decode(d *jx.Decoder) error {
 	return nil
 }
 
-// MarshalJSON implements stdjson.Marshaler.
-func (s *ObjectEnumBaz) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ObjectEnumBaz) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *ObjectEnumFoo) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s *ObjectEnumFoo) MarshalJSONTo(e *jsontext.Encoder) error {
+	if err := e.WriteToken(jsontext.BeginObject); err != nil {
+		return err
+	}
+	if err := s.encodeFields(e); err != nil {
+		return err
+	}
+	return e.WriteToken(jsontext.EndObject)
 }
 
 // encodeFields encodes fields.
-func (s *ObjectEnumFoo) encodeFields(e *jx.Encoder) {
+func (s *ObjectEnumFoo) encodeFields(e *jsontext.Encoder) error {
 	{
-		e.FieldStart("type")
-		e.Str(s.Type)
+
+		if err := e.WriteToken(jsontext.String("type")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Type); err != nil {
+			return err
+		}
 	}
 	{
-		e.FieldStart("value")
-		e.Int64(s.Value)
+
+		if err := e.WriteToken(jsontext.String("value")); err != nil {
+			return err
+		}
+
+		if err := jsonv2.MarshalEncode(e, s.Value); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
 var jsonFieldsNameOfObjectEnumFoo = [2]string{
@@ -377,45 +423,46 @@ var jsonFieldsNameOfObjectEnumFoo = [2]string{
 	1: "value",
 }
 
-// Decode decodes ObjectEnumFoo from json.
-func (s *ObjectEnumFoo) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *ObjectEnumFoo) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode ObjectEnumFoo to nil")
 	}
 	var requiredBitSet [1]uint8
 
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
+	if err := jsoncodec.Object(d, func(k string) error {
+		switch k {
 		case "type":
 			requiredBitSet[0] |= 1 << 0
+
 			if err := func() error {
-				v, err := d.Str()
-				s.Type = string(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Type); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"type\"")
+				return err
 			}
 		case "value":
 			requiredBitSet[0] |= 1 << 1
+
 			if err := func() error {
-				v, err := d.Int64()
-				s.Value = int64(v)
-				if err != nil {
+				if err := jsoncodec.ReadNonNull(d, &s.Value); err != nil {
 					return err
 				}
 				return nil
 			}(); err != nil {
-				return errors.Wrap(err, "decode field \"value\"")
+				return err
 			}
 		default:
-			return d.Skip()
+			if jsoncodec.RejectUnknown(d) {
+				return jsoncodec.Unknown(d)
+			}
+			return d.SkipValue()
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode ObjectEnumFoo")
+		return err
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
@@ -451,17 +498,4 @@ func (s *ObjectEnumFoo) Decode(d *jx.Decoder) error {
 	}
 
 	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *ObjectEnumFoo) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *ObjectEnumFoo) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
 }

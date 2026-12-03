@@ -4,13 +4,13 @@ package api
 
 import (
 	"context"
+	"encoding/json/jsontext"
 	"net"
 	"net/netip"
 	"net/url"
 	"time"
+	"uuid"
 
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
 )
 
@@ -23,7 +23,7 @@ type Handler interface {
 	// TestRequestAny implements test_request_Any operation.
 	//
 	// POST /test_request_Any
-	TestRequestAny(ctx context.Context, req jx.Raw) (*Error, error)
+	TestRequestAny(ctx context.Context, req jsontext.Value) (*Error, error)
 	// TestRequestBoolean implements test_request_boolean operation.
 	//
 	// POST /test_request_boolean
@@ -611,7 +611,7 @@ type Handler interface {
 	// TestRequestRequiredAny implements test_request_required_Any operation.
 	//
 	// POST /test_request_required_Any
-	TestRequestRequiredAny(ctx context.Context, req jx.Raw) (*Error, error)
+	TestRequestRequiredAny(ctx context.Context, req jsontext.Value) (*Error, error)
 	// TestRequestRequiredBoolean implements test_request_required_boolean operation.
 	//
 	// POST /test_request_required_boolean
@@ -2975,7 +2975,7 @@ type Handler interface {
 	// TestResponseAny implements test_response_Any operation.
 	//
 	// POST /test_response_Any
-	TestResponseAny(ctx context.Context, req string) (jx.Raw, error)
+	TestResponseAny(ctx context.Context, req string) (jsontext.Value, error)
 	// TestResponseBoolean implements test_response_boolean operation.
 	//
 	// POST /test_response_boolean

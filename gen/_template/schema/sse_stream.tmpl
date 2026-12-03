@@ -230,22 +230,14 @@ func (s *{{ $.Name }}) decodeEvent(raw sse.Event,
 	{{- if $.SSE.DataType.IsString }}
 	data = raw.Data
 	{{- else }}
-	buf := []byte(raw.Data)
-	{{- if $.SSE.DataType.AcceptsJSONString }}
-	if !jx.Valid(buf) {
-		e := jx.GetEncoder()
-		e.Str(raw.Data)
-		buf = append([]byte(nil), e.Bytes()...)
-		jx.PutEncoder(e)
+	buf, err := raw.JSONData({{ $.SSE.DataType.AcceptsJSONString }})
+	if err != nil {
+		var event {{ $.SSE.EventType.Go }}
+		return event, err
 	}
-	{{- end }}
-	d := jx.DecodeBytes(buf)
+	d := jsontext.NewDecoder(bytes.NewReader(buf))
 	if err := func() error {
-		{{- template "json/dec" elem $.SSE.DataType "data" }}
-		if err := d.Skip(); err != io.EOF {
-			return errors.New("unexpected trailing data")
-		}
-		return nil
+		{{- template "transport/decode_document" elem $.SSE.DataType "data" }}
 	}(); err != nil {
 		var event {{ $.SSE.EventType.Go }}
 		return event, err
@@ -269,67 +261,28 @@ func (s *{{ $.Name }}) decodeEvent(raw sse.Event,
 	}
 	return event, nil
 {{- else if or (eq $.SSE.Shape "full") (eq $.SSE.Shape "full-array") }}
-	e := jx.GetEncoder()
-	e.ObjStart()
-	e.FieldStart("id")
-	e.Str(raw.ID)
-	e.FieldStart("event")
-	e.Str(raw.Type)
-	e.FieldStart("data")
+	var event {{ $.SSE.EventType.Go }}
 	{{- if $.SSE.EventType.IsSum }}
+	acceptsString := true
 	switch raw.Type {
 	{{- range $variant := $.SSE.EventType.SumOf }}
 	{{- $entries := $.SSE.EventType.SumSpec.PickMappingEntriesFor $.SSE.EventType $variant }}
 	{{- $dataField := $variant.MustField "Data" }}
 	{{- range $entry := $entries }}
 	case {{ quote $entry.Key }}:
-		{{- if $dataField.Type.AcceptsJSONString }}
-		if jx.Valid([]byte(raw.Data)) {
-			e.Raw([]byte(raw.Data))
-		} else {
-			e.Str(raw.Data)
-		}
-		{{- else }}
-		e.Raw([]byte(raw.Data))
-		{{- end }}
+		acceptsString = {{ $dataField.Type.AcceptsJSONString }}
 	{{- end }}
 	{{- end }}
-	default:
-		if jx.Valid([]byte(raw.Data)) {
-			e.Raw([]byte(raw.Data))
-		} else {
-			e.Str(raw.Data)
-		}
 	}
+	buf, err := raw.JSONEnvelope(acceptsString)
 	{{- else }}
 	{{- $dataField := $.SSE.EventType.MustField "Data" }}
-	{{- if $dataField.Type.AcceptsJSONString }}
-	if jx.Valid([]byte(raw.Data)) {
-	e.Raw([]byte(raw.Data))
-	} else {
-		e.Str(raw.Data)
-	}
-	{{- else }}
-	e.Raw([]byte(raw.Data))
+	buf, err := raw.JSONEnvelope({{ $dataField.Type.AcceptsJSONString }})
 	{{- end }}
-	{{- end }}
-	if raw.Retry != nil {
-		e.FieldStart("retry")
-		e.Int(int((*raw.Retry) / time.Millisecond))
+	if err != nil {
+		return event, err
 	}
-	e.ObjEnd()
-	buf := e.Bytes()
-	jx.PutEncoder(e)
-
-	d := jx.DecodeBytes(buf)
-	var event {{ $.SSE.EventType.Go }}
-	if err := func() error {
-		{{- template "json/dec" elem $.SSE.EventType "event" }}
-		if err := d.Skip(); err != io.EOF {
-			return errors.New("unexpected trailing data")
-		}
-		return nil
-	}(); err != nil {
+	if err := jsonv2.Unmarshal(buf, &event); err != nil {
 		return event, err
 	}
 	{{- if $.SSE.EventType.NeedValidation }}

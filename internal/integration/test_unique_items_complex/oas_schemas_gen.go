@@ -3,7 +3,7 @@
 package api
 
 import (
-	"github.com/go-faster/jx"
+	"encoding/json/jsontext"
 )
 
 // CheckOK is response for Check operation.
@@ -333,7 +333,7 @@ type Payload struct {
 	Sums    []Sum             `json:"sums"`
 	Aliases []Strings         `json:"aliases"`
 	Arrays  [][]int           `json:"arrays"`
-	Anys    []jx.Raw          `json:"anys"`
+	Anys    []jsontext.Value  `json:"anys"`
 	Nodes   []Node            `json:"nodes"`
 }
 
@@ -363,7 +363,7 @@ func (s *Payload) GetArrays() [][]int {
 }
 
 // GetAnys returns the value of Anys.
-func (s *Payload) GetAnys() []jx.Raw {
+func (s *Payload) GetAnys() []jsontext.Value {
 	return s.Anys
 }
 
@@ -398,7 +398,7 @@ func (s *Payload) SetArrays(val [][]int) {
 }
 
 // SetAnys sets the value of Anys.
-func (s *Payload) SetAnys(val []jx.Raw) {
+func (s *Payload) SetAnys(val []jsontext.Value) {
 	s.Anys = val
 }
 
@@ -407,12 +407,12 @@ func (s *Payload) SetNodes(val []Node) {
 	s.Nodes = val
 }
 
-type PayloadMapsItem map[string]jx.Raw
+type PayloadMapsItem map[string]jsontext.Value
 
 func (s *PayloadMapsItem) init() PayloadMapsItem {
 	m := *s
 	if m == nil {
-		m = map[string]jx.Raw{}
+		m = map[string]jsontext.Value{}
 		*s = m
 	}
 	return m

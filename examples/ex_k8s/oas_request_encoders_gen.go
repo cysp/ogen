@@ -4,11 +4,12 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodePatchAdmissionregistrationV1MutatingWebhookConfigurationRequest(
@@ -17,30 +18,36 @@ func encodePatchAdmissionregistrationV1MutatingWebhookConfigurationRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAdmissionregistrationV1MutatingWebhookConfigurationApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAdmissionregistrationV1MutatingWebhookConfigurationApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAdmissionregistrationV1MutatingWebhookConfigurationApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -54,30 +61,36 @@ func encodePatchAdmissionregistrationV1ValidatingWebhookConfigurationRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAdmissionregistrationV1ValidatingWebhookConfigurationApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAdmissionregistrationV1ValidatingWebhookConfigurationApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAdmissionregistrationV1ValidatingWebhookConfigurationApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -91,30 +104,36 @@ func encodePatchApiextensionsV1CustomResourceDefinitionRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchApiextensionsV1CustomResourceDefinitionApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchApiextensionsV1CustomResourceDefinitionApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchApiextensionsV1CustomResourceDefinitionApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -128,30 +147,36 @@ func encodePatchApiextensionsV1CustomResourceDefinitionStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchApiextensionsV1CustomResourceDefinitionStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchApiextensionsV1CustomResourceDefinitionStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchApiextensionsV1CustomResourceDefinitionStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -165,30 +190,36 @@ func encodePatchApiregistrationV1APIServiceRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchApiregistrationV1APIServiceApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchApiregistrationV1APIServiceApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchApiregistrationV1APIServiceApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -202,30 +233,36 @@ func encodePatchApiregistrationV1APIServiceStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchApiregistrationV1APIServiceStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchApiregistrationV1APIServiceStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchApiregistrationV1APIServiceStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -239,30 +276,36 @@ func encodePatchAppsV1NamespacedControllerRevisionRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedControllerRevisionApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedControllerRevisionApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedControllerRevisionApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -276,30 +319,36 @@ func encodePatchAppsV1NamespacedDaemonSetRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedDaemonSetApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDaemonSetApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDaemonSetApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -313,30 +362,36 @@ func encodePatchAppsV1NamespacedDaemonSetStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedDaemonSetStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDaemonSetStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDaemonSetStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -350,30 +405,36 @@ func encodePatchAppsV1NamespacedDeploymentRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedDeploymentApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDeploymentApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDeploymentApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -387,30 +448,36 @@ func encodePatchAppsV1NamespacedDeploymentScaleRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedDeploymentScaleApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDeploymentScaleApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDeploymentScaleApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -424,30 +491,36 @@ func encodePatchAppsV1NamespacedDeploymentStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedDeploymentStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDeploymentStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedDeploymentStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -461,30 +534,36 @@ func encodePatchAppsV1NamespacedReplicaSetRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedReplicaSetApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedReplicaSetApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedReplicaSetApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -498,30 +577,36 @@ func encodePatchAppsV1NamespacedReplicaSetScaleRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedReplicaSetScaleApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedReplicaSetScaleApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedReplicaSetScaleApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -535,30 +620,36 @@ func encodePatchAppsV1NamespacedReplicaSetStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedReplicaSetStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedReplicaSetStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedReplicaSetStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -572,30 +663,36 @@ func encodePatchAppsV1NamespacedStatefulSetRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedStatefulSetApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedStatefulSetApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedStatefulSetApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -609,30 +706,36 @@ func encodePatchAppsV1NamespacedStatefulSetScaleRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedStatefulSetScaleApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedStatefulSetScaleApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedStatefulSetScaleApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -646,30 +749,36 @@ func encodePatchAppsV1NamespacedStatefulSetStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAppsV1NamespacedStatefulSetStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedStatefulSetStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAppsV1NamespacedStatefulSetStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -683,30 +792,36 @@ func encodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -720,30 +835,36 @@ func encodePatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -757,30 +878,36 @@ func encodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -794,30 +921,36 @@ func encodePatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusRequest
 ) error {
 	switch req := req.(type) {
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV2beta1NamespacedHorizontalPodAutoscalerStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -831,30 +964,36 @@ func encodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -868,30 +1007,36 @@ func encodePatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusRequest
 ) error {
 	switch req := req.(type) {
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchAutoscalingV2beta2NamespacedHorizontalPodAutoscalerStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -905,30 +1050,36 @@ func encodePatchBatchV1NamespacedCronJobRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchBatchV1NamespacedCronJobApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1NamespacedCronJobApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1NamespacedCronJobApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -942,30 +1093,36 @@ func encodePatchBatchV1NamespacedCronJobStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchBatchV1NamespacedCronJobStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1NamespacedCronJobStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1NamespacedCronJobStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -979,30 +1136,36 @@ func encodePatchBatchV1NamespacedJobRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchBatchV1NamespacedJobApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1NamespacedJobApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1NamespacedJobApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1016,30 +1179,36 @@ func encodePatchBatchV1NamespacedJobStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchBatchV1NamespacedJobStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1NamespacedJobStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1NamespacedJobStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1053,30 +1222,36 @@ func encodePatchBatchV1beta1NamespacedCronJobRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchBatchV1beta1NamespacedCronJobApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1beta1NamespacedCronJobApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1beta1NamespacedCronJobApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1090,30 +1265,36 @@ func encodePatchBatchV1beta1NamespacedCronJobStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchBatchV1beta1NamespacedCronJobStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1beta1NamespacedCronJobStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchBatchV1beta1NamespacedCronJobStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1127,30 +1308,36 @@ func encodePatchCertificatesV1CertificateSigningRequestRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCertificatesV1CertificateSigningRequestApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCertificatesV1CertificateSigningRequestApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCertificatesV1CertificateSigningRequestApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1164,30 +1351,36 @@ func encodePatchCertificatesV1CertificateSigningRequestApprovalRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCertificatesV1CertificateSigningRequestApprovalApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCertificatesV1CertificateSigningRequestApprovalApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCertificatesV1CertificateSigningRequestApprovalApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1201,30 +1394,36 @@ func encodePatchCertificatesV1CertificateSigningRequestStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCertificatesV1CertificateSigningRequestStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCertificatesV1CertificateSigningRequestStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCertificatesV1CertificateSigningRequestStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1238,30 +1437,36 @@ func encodePatchCoordinationV1NamespacedLeaseRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoordinationV1NamespacedLeaseApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoordinationV1NamespacedLeaseApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoordinationV1NamespacedLeaseApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1275,30 +1480,36 @@ func encodePatchCoreV1NamespaceRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespaceApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespaceApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespaceApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1312,30 +1523,36 @@ func encodePatchCoreV1NamespaceStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespaceStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespaceStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespaceStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1349,30 +1566,36 @@ func encodePatchCoreV1NamespacedConfigMapRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedConfigMapApplicationJSON:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedConfigMapApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedConfigMapApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1386,30 +1609,36 @@ func encodePatchCoreV1NamespacedEndpointsRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedEndpointsApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedEndpointsApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedEndpointsApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1423,30 +1652,36 @@ func encodePatchCoreV1NamespacedEventRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedEventApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedEventApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedEventApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1460,30 +1695,36 @@ func encodePatchCoreV1NamespacedLimitRangeRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedLimitRangeApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedLimitRangeApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedLimitRangeApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1497,30 +1738,36 @@ func encodePatchCoreV1NamespacedPersistentVolumeClaimRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedPersistentVolumeClaimApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPersistentVolumeClaimApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPersistentVolumeClaimApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1534,30 +1781,36 @@ func encodePatchCoreV1NamespacedPersistentVolumeClaimStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedPersistentVolumeClaimStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPersistentVolumeClaimStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPersistentVolumeClaimStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1571,30 +1824,36 @@ func encodePatchCoreV1NamespacedPodRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedPodApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPodApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPodApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1608,30 +1867,36 @@ func encodePatchCoreV1NamespacedPodEphemeralcontainersRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedPodEphemeralcontainersApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPodEphemeralcontainersApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPodEphemeralcontainersApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1645,30 +1910,36 @@ func encodePatchCoreV1NamespacedPodStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedPodStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPodStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPodStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1682,30 +1953,36 @@ func encodePatchCoreV1NamespacedPodTemplateRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedPodTemplateApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPodTemplateApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedPodTemplateApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1719,30 +1996,36 @@ func encodePatchCoreV1NamespacedReplicationControllerRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedReplicationControllerApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedReplicationControllerApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedReplicationControllerApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1756,30 +2039,36 @@ func encodePatchCoreV1NamespacedReplicationControllerScaleRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedReplicationControllerScaleApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedReplicationControllerScaleApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedReplicationControllerScaleApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1793,30 +2082,36 @@ func encodePatchCoreV1NamespacedReplicationControllerStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedReplicationControllerStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedReplicationControllerStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedReplicationControllerStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1830,30 +2125,36 @@ func encodePatchCoreV1NamespacedResourceQuotaRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedResourceQuotaApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedResourceQuotaApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedResourceQuotaApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1867,30 +2168,36 @@ func encodePatchCoreV1NamespacedResourceQuotaStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedResourceQuotaStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedResourceQuotaStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedResourceQuotaStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1904,30 +2211,36 @@ func encodePatchCoreV1NamespacedSecretRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedSecretApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedSecretApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedSecretApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1941,30 +2254,36 @@ func encodePatchCoreV1NamespacedServiceRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedServiceApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedServiceApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedServiceApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -1978,30 +2297,36 @@ func encodePatchCoreV1NamespacedServiceAccountRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedServiceAccountApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedServiceAccountApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedServiceAccountApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2015,30 +2340,36 @@ func encodePatchCoreV1NamespacedServiceStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NamespacedServiceStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedServiceStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NamespacedServiceStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2052,30 +2383,36 @@ func encodePatchCoreV1NodeRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NodeApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NodeApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NodeApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2089,30 +2426,36 @@ func encodePatchCoreV1NodeStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1NodeStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NodeStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1NodeStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2126,30 +2469,36 @@ func encodePatchCoreV1PersistentVolumeRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1PersistentVolumeApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1PersistentVolumeApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1PersistentVolumeApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2163,30 +2512,36 @@ func encodePatchCoreV1PersistentVolumeStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchCoreV1PersistentVolumeStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1PersistentVolumeStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchCoreV1PersistentVolumeStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2200,30 +2555,36 @@ func encodePatchDiscoveryV1NamespacedEndpointSliceRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchDiscoveryV1NamespacedEndpointSliceApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchDiscoveryV1NamespacedEndpointSliceApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchDiscoveryV1NamespacedEndpointSliceApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2237,30 +2598,36 @@ func encodePatchDiscoveryV1beta1NamespacedEndpointSliceRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchDiscoveryV1beta1NamespacedEndpointSliceApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchDiscoveryV1beta1NamespacedEndpointSliceApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchDiscoveryV1beta1NamespacedEndpointSliceApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2274,30 +2641,36 @@ func encodePatchEventsV1NamespacedEventRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchEventsV1NamespacedEventApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchEventsV1NamespacedEventApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchEventsV1NamespacedEventApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2311,30 +2684,36 @@ func encodePatchEventsV1beta1NamespacedEventRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchEventsV1beta1NamespacedEventApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchEventsV1beta1NamespacedEventApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchEventsV1beta1NamespacedEventApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2348,30 +2727,36 @@ func encodePatchFlowcontrolApiserverV1beta1FlowSchemaRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2385,30 +2770,36 @@ func encodePatchFlowcontrolApiserverV1beta1FlowSchemaStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta1FlowSchemaStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2422,30 +2813,36 @@ func encodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2459,30 +2856,36 @@ func encodePatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusReque
 ) error {
 	switch req := req.(type) {
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta1PriorityLevelConfigurationStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2496,30 +2899,36 @@ func encodePatchFlowcontrolApiserverV1beta2FlowSchemaRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2533,30 +2942,36 @@ func encodePatchFlowcontrolApiserverV1beta2FlowSchemaStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta2FlowSchemaStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2570,30 +2985,36 @@ func encodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2607,30 +3028,36 @@ func encodePatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusReque
 ) error {
 	switch req := req.(type) {
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchFlowcontrolApiserverV1beta2PriorityLevelConfigurationStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2644,30 +3071,36 @@ func encodePatchInternalApiserverV1alpha1StorageVersionRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchInternalApiserverV1alpha1StorageVersionApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchInternalApiserverV1alpha1StorageVersionApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchInternalApiserverV1alpha1StorageVersionApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2681,30 +3114,36 @@ func encodePatchInternalApiserverV1alpha1StorageVersionStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchInternalApiserverV1alpha1StorageVersionStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchInternalApiserverV1alpha1StorageVersionStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchInternalApiserverV1alpha1StorageVersionStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2718,30 +3157,36 @@ func encodePatchNetworkingV1IngressClassRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchNetworkingV1IngressClassApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNetworkingV1IngressClassApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNetworkingV1IngressClassApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2755,30 +3200,36 @@ func encodePatchNetworkingV1NamespacedIngressRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchNetworkingV1NamespacedIngressApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNetworkingV1NamespacedIngressApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNetworkingV1NamespacedIngressApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2792,30 +3243,36 @@ func encodePatchNetworkingV1NamespacedIngressStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchNetworkingV1NamespacedIngressStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNetworkingV1NamespacedIngressStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNetworkingV1NamespacedIngressStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2829,30 +3286,36 @@ func encodePatchNetworkingV1NamespacedNetworkPolicyRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchNetworkingV1NamespacedNetworkPolicyApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNetworkingV1NamespacedNetworkPolicyApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNetworkingV1NamespacedNetworkPolicyApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2866,30 +3329,36 @@ func encodePatchNodeV1RuntimeClassRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchNodeV1RuntimeClassApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNodeV1RuntimeClassApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNodeV1RuntimeClassApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2903,30 +3372,36 @@ func encodePatchNodeV1alpha1RuntimeClassRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchNodeV1alpha1RuntimeClassApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNodeV1alpha1RuntimeClassApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNodeV1alpha1RuntimeClassApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2940,30 +3415,36 @@ func encodePatchNodeV1beta1RuntimeClassRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchNodeV1beta1RuntimeClassApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNodeV1beta1RuntimeClassApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchNodeV1beta1RuntimeClassApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -2977,30 +3458,36 @@ func encodePatchPolicyV1NamespacedPodDisruptionBudgetRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3014,30 +3501,36 @@ func encodePatchPolicyV1NamespacedPodDisruptionBudgetStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1NamespacedPodDisruptionBudgetStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3051,30 +3544,36 @@ func encodePatchPolicyV1beta1NamespacedPodDisruptionBudgetRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3088,30 +3587,36 @@ func encodePatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1beta1NamespacedPodDisruptionBudgetStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3125,30 +3630,36 @@ func encodePatchPolicyV1beta1PodSecurityPolicyRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchPolicyV1beta1PodSecurityPolicyApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1beta1PodSecurityPolicyApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchPolicyV1beta1PodSecurityPolicyApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3162,30 +3673,36 @@ func encodePatchRbacAuthorizationV1ClusterRoleRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchRbacAuthorizationV1ClusterRoleApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchRbacAuthorizationV1ClusterRoleApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchRbacAuthorizationV1ClusterRoleApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3199,30 +3716,36 @@ func encodePatchRbacAuthorizationV1ClusterRoleBindingRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchRbacAuthorizationV1ClusterRoleBindingApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchRbacAuthorizationV1ClusterRoleBindingApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchRbacAuthorizationV1ClusterRoleBindingApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3236,30 +3759,36 @@ func encodePatchRbacAuthorizationV1NamespacedRoleRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchRbacAuthorizationV1NamespacedRoleApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchRbacAuthorizationV1NamespacedRoleApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchRbacAuthorizationV1NamespacedRoleApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3273,30 +3802,36 @@ func encodePatchRbacAuthorizationV1NamespacedRoleBindingRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchRbacAuthorizationV1NamespacedRoleBindingApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchRbacAuthorizationV1NamespacedRoleBindingApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchRbacAuthorizationV1NamespacedRoleBindingApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3310,30 +3845,36 @@ func encodePatchSchedulingV1PriorityClassRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchSchedulingV1PriorityClassApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchSchedulingV1PriorityClassApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchSchedulingV1PriorityClassApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3347,30 +3888,36 @@ func encodePatchStorageV1CSIDriverRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchStorageV1CSIDriverApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1CSIDriverApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1CSIDriverApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3384,30 +3931,36 @@ func encodePatchStorageV1CSINodeRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchStorageV1CSINodeApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1CSINodeApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1CSINodeApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3421,30 +3974,36 @@ func encodePatchStorageV1StorageClassRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchStorageV1StorageClassApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1StorageClassApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1StorageClassApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3458,30 +4017,36 @@ func encodePatchStorageV1VolumeAttachmentRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchStorageV1VolumeAttachmentApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1VolumeAttachmentApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1VolumeAttachmentApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3495,30 +4060,36 @@ func encodePatchStorageV1VolumeAttachmentStatusRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchStorageV1VolumeAttachmentStatusApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1VolumeAttachmentStatusApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1VolumeAttachmentStatusApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3532,30 +4103,36 @@ func encodePatchStorageV1alpha1NamespacedCSIStorageCapacityRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchStorageV1alpha1NamespacedCSIStorageCapacityApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1alpha1NamespacedCSIStorageCapacityApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1alpha1NamespacedCSIStorageCapacityApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:
@@ -3569,30 +4146,36 @@ func encodePatchStorageV1beta1NamespacedCSIStorageCapacityRequest(
 ) error {
 	switch req := req.(type) {
 	case *PatchStorageV1beta1NamespacedCSIStorageCapacityApplicationJSONPatchJSON:
-		const contentType = "application/json-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1beta1NamespacedCSIStorageCapacityApplicationMergePatchJSON:
-		const contentType = "application/merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *PatchStorageV1beta1NamespacedCSIStorageCapacityApplicationStrategicMergePatchJSON:
-		const contentType = "application/strategic-merge-patch+json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/strategic-merge-patch+json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	default:

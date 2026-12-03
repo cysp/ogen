@@ -25,6 +25,11 @@ func encode{{ $op.Name }}Request(
 {{- $contents := $op.Request.Contents }}
 
 {{- if not $op.Request.Type.IsInterface }}
+	{{- if $op.Request.Type.DoPassByPointer }}
+	if req == nil {
+		return validate.ErrNilPointer
+	}
+	{{- end }}
 	{{- range $contentType, $media := $contents }}
 		{{- if not $contentType.Mask }}
 		const contentType = {{ quote $contentType }}
@@ -51,6 +56,9 @@ func encode{{ $op.Name }}Request(
     {{- end }}
 	{{- range $contentType, $media := $contents }}
 	case *{{ $media.Type.Go }}:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		{{- if not $contentType.Mask }}
 		const contentType = {{ quote $contentType }}
         {{- template "encode_request" $media }}
@@ -107,25 +115,15 @@ func encode{{ $op.Name }}Request(
 	return nil
 {{- else if or $encoding.JSON $encoding.ProblemJSON }}
 	{{- if $.JSONStreaming }}
-		body := ht.CreateBodyWriter(func(w io.Writer) (rerr error) {
-			e := jx.NewStreamingEncoder(w, -1)
-			defer func() {
-				if rerr == nil {
-					rerr = e.Close()
-				}
-			}()
-			{
-				{{- template "json/enc" elem $type "req" }}
-			}
-			return nil
+		body := ht.CreateBodyWriter(func(w io.Writer) error {
+			return jsonv2.MarshalWrite(w, {{ template "transport/json_value" elem $type "req" }})
 		})
 		ht.SetCloserBody(r, body, contentType)
 	{{- else }}
-	    e := new(jx.Encoder)
-		{
-		   {{- template "json/enc" elem $type "req" }}
+		encoded, err := jsonv2.Marshal({{ template "transport/json_value" elem $type "req" }})
+		if err != nil {
+			return err
 		}
-		encoded := e.Bytes()
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 	{{- end }}
 	return nil
@@ -155,11 +153,7 @@ func encode{{ $op.Name }}Request(
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			{{- $el := elem $param.Type (printf "request.%s" $param.Name) }}
 			{{- if $param.Spec.Content }}
-				var enc jx.Encoder
-				func(e *jx.Encoder) {
-					{{- template "json/enc" $el }}
-				}(&enc)
-				return e.EncodeValue(string(enc.Bytes()))
+				{{- template "transport/encode_parameter" $el }}
 			{{- else }}
 				{{- template "uri/encode" $el }}
 			{{- end }}

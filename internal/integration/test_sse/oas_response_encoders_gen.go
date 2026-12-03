@@ -4,16 +4,18 @@ package api
 
 import (
 	"context"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"net/http"
 	"time"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
-	"github.com/ogen-go/ogen/json"
+	"github.com/ogen-go/ogen/json/jsoncodec"
 	"github.com/ogen-go/ogen/sse"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -27,10 +29,11 @@ func encodeDataOnlyOKEvent(event DataOnlyOKEvent) (sse.Event, error) {
 		retry := time.Duration(v) * time.Millisecond
 		raw.Retry = &retry
 	}
-	e := jx.GetEncoder()
-	defer jx.PutEncoder(e)
-	event.Data.Encode(e)
-	raw.Data = string(e.Bytes())
+	encoded, err := jsonv2.Marshal(event.Data)
+	if err != nil {
+		return raw, errors.Wrap(err, "encode data")
+	}
+	raw.Data = string(encoded)
 	return raw, nil
 }
 
@@ -58,74 +61,30 @@ func encodeDataOnlyTimeOKEvent(event DataOnlyTimeOKEvent) (sse.Event, error) {
 		retry := time.Duration(v) * time.Millisecond
 		raw.Retry = &retry
 	}
-	e := jx.GetEncoder()
-	defer jx.PutEncoder(e)
-	json.EncodeDateTime(e, event.Data)
-	// Data is a string, so it is sent as-is, without JSON quoting.
-	data, err := jx.DecodeBytes(e.Bytes()).Str()
+	encoded, err := jsonv2.Marshal(jsoncodec.MarshalFunc(func(e *jsontext.Encoder) error {
+
+		if err := jsoncodec.EncodeDateTime(e, event.Data); err != nil {
+			return err
+		}
+		return nil
+	}))
 	if err != nil {
 		return raw, errors.Wrap(err, "encode data")
 	}
-	raw.Data = data
+	if err := jsonv2.Unmarshal(encoded, &raw.Data); err != nil {
+		return raw, errors.Wrap(err, "decode string data")
+	}
 	return raw, nil
 }
 
 // encodeFullEventsOKEvent encodes FullEventsOKEvent as a Server-Sent Event.
 func encodeFullEventsOKEvent(event FullEventsOKEvent) (sse.Event, error) {
 	var raw sse.Event
-	e := jx.GetEncoder()
-	defer jx.PutEncoder(e)
-	event.Encode(e)
-
-	// Event schema describes the full event envelope, so the standard fields
-	// are taken from the encoded object.
-	if err := jx.DecodeBytes(e.Bytes()).ObjBytes(func(d *jx.Decoder, key []byte) error {
-		if d.Next() == jx.Null {
-			return d.Skip()
-		}
-		switch string(key) {
-		case "id":
-			v, err := d.Str()
-			if err != nil {
-				return err
-			}
-			raw.ID = v
-		case "event":
-			v, err := d.Str()
-			if err != nil {
-				return err
-			}
-			raw.Type = v
-		case "retry":
-			v, err := d.Int64()
-			if err != nil {
-				return err
-			}
-			retry := time.Duration(v) * time.Millisecond
-			raw.Retry = &retry
-		case "data":
-			v, err := d.Raw()
-			if err != nil {
-				return err
-			}
-			// String data is sent as-is, any other value is sent as JSON.
-			if v.Type() == jx.String {
-				data, err := jx.DecodeBytes(v).Str()
-				if err != nil {
-					return err
-				}
-				raw.Data = data
-				return nil
-			}
-			raw.Data = string(v)
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
+	encoded, err := jsonv2.Marshal(event)
+	if err != nil {
 		return raw, errors.Wrap(err, "encode event")
 	}
-	return raw, nil
+	return sse.ParseJSONEnvelope(encoded)
 }
 
 // encodeOptionalStreamOKEvent encodes OptionalStreamOKEvent as a Server-Sent Event.
@@ -138,10 +97,11 @@ func encodeOptionalStreamOKEvent(event OptionalStreamOKEvent) (sse.Event, error)
 		retry := time.Duration(v) * time.Millisecond
 		raw.Retry = &retry
 	}
-	e := jx.GetEncoder()
-	defer jx.PutEncoder(e)
-	event.Data.Encode(e)
-	raw.Data = string(e.Bytes())
+	encoded, err := jsonv2.Marshal(event.Data)
+	if err != nil {
+		return raw, errors.Wrap(err, "encode data")
+	}
+	raw.Data = string(encoded)
 	return raw, nil
 }
 
@@ -155,14 +115,18 @@ func encodeWithHeadersOKEvent(event WithHeadersOKEvent) (sse.Event, error) {
 		retry := time.Duration(v) * time.Millisecond
 		raw.Retry = &retry
 	}
-	e := jx.GetEncoder()
-	defer jx.PutEncoder(e)
-	event.Data.Encode(e)
-	raw.Data = string(e.Bytes())
+	encoded, err := jsonv2.Marshal(event.Data)
+	if err != nil {
+		return raw, errors.Wrap(err, "encode data")
+	}
+	raw.Data = string(encoded)
 	return raw, nil
 }
 
 func encodeDataOnlyResponse(ctx context.Context, response *DataOnlyOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Content-Type", "text/event-stream")
 	// Event stream must not be cached, otherwise events may be delayed.
 	w.Header().Set("Cache-Control", "no-cache")
@@ -207,6 +171,9 @@ func encodeDataOnlyResponse(ctx context.Context, response *DataOnlyOK, w http.Re
 }
 
 func encodeDataOnlyStringResponse(ctx context.Context, response *DataOnlyStringOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Content-Type", "text/event-stream")
 	// Event stream must not be cached, otherwise events may be delayed.
 	w.Header().Set("Cache-Control", "no-cache")
@@ -251,6 +218,9 @@ func encodeDataOnlyStringResponse(ctx context.Context, response *DataOnlyStringO
 }
 
 func encodeDataOnlyTimeResponse(ctx context.Context, response *DataOnlyTimeOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Content-Type", "text/event-stream")
 	// Event stream must not be cached, otherwise events may be delayed.
 	w.Header().Set("Cache-Control", "no-cache")
@@ -295,6 +265,9 @@ func encodeDataOnlyTimeResponse(ctx context.Context, response *DataOnlyTimeOK, w
 }
 
 func encodeFullEventsResponse(ctx context.Context, response *FullEventsOK, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Content-Type", "text/event-stream")
 	// Event stream must not be cached, otherwise events may be delayed.
 	w.Header().Set("Cache-Control", "no-cache")
@@ -341,6 +314,9 @@ func encodeFullEventsResponse(ctx context.Context, response *FullEventsOK, w htt
 func encodeOptionalStreamResponse(ctx context.Context, response OptionalStreamRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *OptionalStreamOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "text/event-stream")
 		// Event stream must not be cached, otherwise events may be delayed.
 		w.Header().Set("Cache-Control", "no-cache")
@@ -384,13 +360,18 @@ func encodeOptionalStreamResponse(ctx context.Context, response OptionalStreamRe
 		return nil
 
 	case *Error:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(400)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
@@ -401,6 +382,9 @@ func encodeOptionalStreamResponse(ctx context.Context, response OptionalStreamRe
 }
 
 func encodeWithHeadersResponse(ctx context.Context, response *WithHeadersOKHeaders, w http.ResponseWriter, span trace.Span) error {
+	if response == nil {
+		return validate.ErrNilPointer
+	}
 	w.Header().Set("Content-Type", "text/event-stream")
 	// Event stream must not be cached, otherwise events may be delayed.
 	w.Header().Set("Cache-Control", "no-cache")

@@ -44,14 +44,14 @@ func TestSchemaGenNilSchema(t *testing.T) {
 		})
 		s.request = false // response
 
-		// Test that nil schema in responses is handled as "any" (jx.Raw).
+		// Test that nil schema in responses is handled as "any" (jsontext.Value).
 		// This occurs when response has content without a schema field,
 		// e.g., default error responses: {"content": {"application/json": {}}}
 		typ, err := s.generate("test", nil, false)
 		a.NoError(err)
 		a.NotNil(typ)
 		a.Equal(ir.KindAny, typ.Kind)
-		a.Equal("jx.Raw", typ.Go())
+		a.Equal("jsontext.Value", typ.Go())
 	})
 
 	t.Run("Request", func(t *testing.T) {

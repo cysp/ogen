@@ -4,13 +4,13 @@ package api
 
 import (
 	"context"
+	"encoding/json/jsontext"
 	"net"
 	"net/netip"
 	"net/url"
 	"time"
+	"uuid"
 
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/shopspring/decimal"
 )
@@ -30,7 +30,7 @@ func (UnimplementedHandler) TestQueryParameter(ctx context.Context, req string, 
 // TestRequestAny implements test_request_Any operation.
 //
 // POST /test_request_Any
-func (UnimplementedHandler) TestRequestAny(ctx context.Context, req jx.Raw) (r *Error, _ error) {
+func (UnimplementedHandler) TestRequestAny(ctx context.Context, req jsontext.Value) (r *Error, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -1059,7 +1059,7 @@ func (UnimplementedHandler) TestRequestNumberNullableArrayArray(ctx context.Cont
 // TestRequestRequiredAny implements test_request_required_Any operation.
 //
 // POST /test_request_required_Any
-func (UnimplementedHandler) TestRequestRequiredAny(ctx context.Context, req jx.Raw) (r *Error, _ error) {
+func (UnimplementedHandler) TestRequestRequiredAny(ctx context.Context, req jsontext.Value) (r *Error, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
@@ -5196,7 +5196,7 @@ func (UnimplementedHandler) TestRequestStringUnixtimeNullableArrayArray(ctx cont
 // TestResponseAny implements test_response_Any operation.
 //
 // POST /test_response_Any
-func (UnimplementedHandler) TestResponseAny(ctx context.Context, req string) (r jx.Raw, _ error) {
+func (UnimplementedHandler) TestResponseAny(ctx context.Context, req string) (r jsontext.Value, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

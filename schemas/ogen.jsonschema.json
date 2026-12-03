@@ -274,7 +274,7 @@
         },
         "go_version": {
           "type": "string",
-          "description": "Go language version of the module the code is generated for, like \"1.27\". Detected from the go.mod of the target directory by default. Enables features that require a newer Go version, like \"format/stdlib_uuid\".\n"
+          "description": "Go language version of the module the code is generated for, like \"1.27\". Generated JSON codecs require Go 1.27 or newer. Detected from the go.mod of the target directory by default. Enables features that require a newer Go version, like \"format/stdlib_uuid\".\n"
         },
         "spec_source": {
           "type": "string",

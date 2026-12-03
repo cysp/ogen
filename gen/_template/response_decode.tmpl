@@ -121,22 +121,18 @@ func decode{{ $op.Name }}Response(resp *http.Response) (res {{ $op.Responses.GoT
 			{{- end }}
 		{{- else if or $encoding.JSON $encoding.ProblemJSON }}
 			{{- if $media.JSONStreaming }}
-			d := jx.Decode(resp.Body, -1)
+			d := jsontext.NewDecoder(resp.Body)
 			{{- else }}
 			buf, err := io.ReadAll(resp.Body)
 			if err != nil {
 				return res, err
 			}
-			d := jx.DecodeBytes(buf)
+			d := jsontext.NewDecoder(bytes.NewReader(buf))
 			{{- end }}
 
 			var response {{ $type.Go }}
 			if err := func() error {
-				{{- template "json/dec" elem $type "response" }}
-				if err := d.Skip(); err != io.EOF {
-					return errors.New("unexpected trailing data")
-				}
-				return nil
+				{{- template "transport/decode_document" elem $type "response" }}
 			}(); err != nil {
         		{{- if not $media.JSONStreaming }}
 				err = &ogenerrors.DecodeBodyError{
@@ -215,17 +211,7 @@ h := uri.NewHeaderDecoder(resp.Header)
 		if err := h.HasParam(cfg); err == nil {
 			if err := h.DecodeParam(cfg, func(d uri.Decoder) error {
 				{{- if $header.Spec.Content }}
-					val, err := d.DecodeValue()
-					if err != nil {
-						return err
-					}
-					if err := func(d *jx.Decoder) error {
-						{{- template "json/dec" $el }}
-						return nil
-					}(jx.DecodeStr(val)); err != nil {
-						return err
-					}
-					return nil
+					{{- template "transport/decode_parameter" $el }}
 				{{- else }}
 					{{- template "uri/decode" $el }}
 				{{- end }}

@@ -3,8 +3,10 @@
 package api
 
 import (
-	"github.com/go-faster/jx"
-	"github.com/ogen-go/ogen/json"
+	"encoding/json/jsontext"
+	"strings"
+
+	"github.com/ogen-go/ogen/json/jsoncodec"
 )
 
 // setDefaults set default value of fields.
@@ -50,15 +52,15 @@ func (s *DeploymentStatus) setDefaults() {
 		s.Environment.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeURI(jx.DecodeStr("\"\""))
+		val, _ := jsoncodec.DecodeURI(jsontext.NewDecoder(strings.NewReader("\"\"")))
 		s.TargetURL = val
 	}
 	{
-		val, _ := json.DecodeURI(jx.DecodeStr("\"\""))
+		val, _ := jsoncodec.DecodeURI(jsontext.NewDecoder(strings.NewReader("\"\"")))
 		s.EnvironmentURL.SetTo(val)
 	}
 	{
-		val, _ := json.DecodeURI(jx.DecodeStr("\"\""))
+		val, _ := jsoncodec.DecodeURI(jsontext.NewDecoder(strings.NewReader("\"\"")))
 		s.LogURL.SetTo(val)
 	}
 }

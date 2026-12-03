@@ -1,8 +1,8 @@
 {{- /*gotype: github.com/ogen-go/ogen/gen/ir.Type*/ -}}
 {{- define "json/encoders_alias" }}
 {{- $a := $.AliasTo }}
-// Encode encodes {{ $.Name }} as json.
-func (s {{ $.ReadOnlyReceiver }}) Encode(e *jx.Encoder) {
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s {{ $.ReadOnlyReceiver }}) MarshalJSONTo(e *jsontext.Encoder) error {
 	{{- if and $.AliasEmbed $a.DoPassByPointer }}
 		unwrapped := &s.{{ $a.Go }}
 	{{- else if $.AliasEmbed }}
@@ -12,17 +12,12 @@ func (s {{ $.ReadOnlyReceiver }}) Encode(e *jx.Encoder) {
 	{{- else }}
 		unwrapped := {{ $a.Go }}(s)
 	{{- end }}
-	{{- if and $a.IsArray $a.NilSemantic.Optional }}{{/* Prevents empty value encoding */}}
-		if unwrapped == nil {
-			e.ArrEmpty()
-			return
-		}
-	{{- end }}
-	{{ template "json/enc" elem $a "unwrapped" -}}
+	{{ template "json/enc" elem $a "unwrapped" }}
+	return nil
 }
 
-// Decode decodes {{ $.Name }} from json.
-func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *{{ $.Name }}) UnmarshalJSONFrom(d *jsontext.Decoder) error {
 	if s == nil {
 		return errors.New({{ printf "invalid: unable to decode %s to nil" $.Name | quote }})
 	}
@@ -31,7 +26,7 @@ func (s *{{ $.Name }}) Decode(d *jx.Decoder) error {
 		{{- template "json/dec" elem $a "unwrapped" }}
 		return nil
 	}(); err != nil {
-		return errors.Wrap(err, "alias")
+		return err
 	}
 	{{- if $.AliasEmbed }}
 	*s = {{ $.Go }}{unwrapped}

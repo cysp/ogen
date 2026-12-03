@@ -3,31 +3,41 @@
 package api
 
 import (
+	jsonv2 "encoding/json/v2"
 	"io"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
+	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/trace"
 )
 
 func encodeGetBookResponse(response GetBookRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *Book:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetBookForbidden:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(403)
 
 		return nil
@@ -40,6 +50,9 @@ func encodeGetBookResponse(response GetBookRes, w http.ResponseWriter, span trac
 func encodeGetPageCoverImageResponse(response GetPageCoverImageRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *GetPageCoverImageOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -69,6 +82,9 @@ func encodeGetPageCoverImageResponse(response GetPageCoverImageRes, w http.Respo
 		return nil
 
 	case *GetPageCoverImageForbidden:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(403)
 
 		return nil
@@ -81,6 +97,9 @@ func encodeGetPageCoverImageResponse(response GetPageCoverImageRes, w http.Respo
 func encodeGetPageImageResponse(response GetPageImageRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *GetPageImageOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -110,6 +129,9 @@ func encodeGetPageImageResponse(response GetPageImageRes, w http.ResponseWriter,
 		return nil
 
 	case *GetPageImageForbidden:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(403)
 
 		return nil
@@ -122,6 +144,9 @@ func encodeGetPageImageResponse(response GetPageImageRes, w http.ResponseWriter,
 func encodeGetPageThumbnailImageResponse(response GetPageThumbnailImageRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *GetPageThumbnailImageOKHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		// Encoding response headers.
 		{
 			h := uri.NewHeaderEncoder(w.Header())
@@ -151,6 +176,9 @@ func encodeGetPageThumbnailImageResponse(response GetPageThumbnailImageRes, w ht
 		return nil
 
 	case *GetPageThumbnailImageForbidden:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(403)
 
 		return nil
@@ -163,18 +191,26 @@ func encodeGetPageThumbnailImageResponse(response GetPageThumbnailImageRes, w ht
 func encodeSearchResponse(response SearchRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *SearchOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *SearchForbidden:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(403)
 
 		return nil
@@ -187,18 +223,26 @@ func encodeSearchResponse(response SearchRes, w http.ResponseWriter, span trace.
 func encodeSearchByTagIDResponse(response SearchByTagIDRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *SearchByTagIDOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *SearchByTagIDForbidden:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(403)
 
 		return nil

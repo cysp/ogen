@@ -4,22 +4,26 @@ package api
 
 import (
 	"bytes"
+	jsonv2 "encoding/json/v2"
 	"mime"
 	"mime/multipart"
 	"net/http"
 	"strings"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func encodeOnlyFormRequest(
 	req *OnlyFormReq,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "application/x-www-form-urlencoded"
 	request := req
 
@@ -46,6 +50,9 @@ func encodeOnlyMultipartFileRequest(
 	req *OnlyMultipartFileReq,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 
@@ -67,6 +74,9 @@ func encodeOnlyMultipartFormRequest(
 	req *OnlyMultipartFormReq,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 
@@ -98,6 +108,9 @@ func encodeTestFormURLEncodedRequest(
 	req *TestForm,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "application/x-www-form-urlencoded"
 	request := req
 
@@ -127,7 +140,7 @@ func encodeTestFormURLEncodedRequest(
 		}
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := request.UUID.Get(); ok {
-				return e.EncodeValue(conv.UUIDToString(val))
+				return e.EncodeValue(conv.UUIDOfToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -213,6 +226,9 @@ func encodeTestMultipartRequest(
 	req *TestFormMultipart,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 
@@ -244,7 +260,7 @@ func encodeTestMultipartRequest(
 		}
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := request.UUID.Get(); ok {
-				return e.EncodeValue(conv.UUIDToString(val))
+				return e.EncodeValue(conv.UUIDOfToString(val))
 			}
 			return nil
 		}); err != nil {
@@ -297,13 +313,14 @@ func encodeTestMultipartRequest(
 			Explode: true,
 		}
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			var enc jx.Encoder
-			func(e *jx.Encoder) {
-				if request.Object.Set {
-					request.Object.Encode(e)
-				}
-			}(&enc)
-			return e.EncodeValue(string(enc.Bytes()))
+			if !request.Object.Set {
+				return nil
+			}
+			encoded, err := jsonv2.Marshal(request.Object)
+			if err != nil {
+				return err
+			}
+			return e.EncodeValue(string(encoded))
 		}); err != nil {
 			return errors.Wrap(err, "encode query")
 		}
@@ -338,6 +355,9 @@ func encodeTestMultipartUploadRequest(
 	req *TestMultipartUploadReq,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 
@@ -449,6 +469,9 @@ func encodeTestReuseFormSchemaRequest(
 	req *SharedRequestMultipart,
 	r *http.Request,
 ) error {
+	if req == nil {
+		return validate.ErrNilPointer
+	}
 	const contentType = "multipart/form-data"
 	request := req
 
@@ -490,15 +513,20 @@ func encodeTestShareFormSchemaRequest(
 ) error {
 	switch req := req.(type) {
 	case *SharedRequest:
-		const contentType = "application/json"
-		e := new(jx.Encoder)
-		{
-			req.Encode(e)
+		if req == nil {
+			return validate.ErrNilPointer
 		}
-		encoded := e.Bytes()
+		const contentType = "application/json"
+		encoded, err := jsonv2.Marshal(req)
+		if err != nil {
+			return err
+		}
 		ht.SetBody(r, bytes.NewReader(encoded), contentType)
 		return nil
 	case *SharedRequestMultipart:
+		if req == nil {
+			return validate.ErrNilPointer
+		}
 		const contentType = "multipart/form-data"
 		request := req
 

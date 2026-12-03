@@ -89,16 +89,7 @@ cookie := uri.NewCookieEncoder(r)
 {{- $param := $ }}
 {{- $el := elem $param.Type (printf "params.%s" $param.Name) }}
 {{- if $param.Spec.Content }}
-	{{- if and $param.Type.IsGeneric $param.Type.GenericVariant.Optional }}
-		if !{{ $el.Var }}.Set {
-			return nil
-		}
-	{{- end }}
-	var enc jx.Encoder
-	func(e *jx.Encoder) {
-    	{{- template "json/enc" $el }}
-	}(&enc)
-	return e.EncodeValue(string(enc.Bytes()))
+	{{- template "transport/encode_parameter" $el }}
 {{- else }}
     {{- template "uri/encode" $el }}
 {{- end }}

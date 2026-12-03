@@ -4,16 +4,16 @@ package api
 
 import (
 	"context"
+	"encoding/json/jsontext"
 	"io"
 	"net"
 	"net/netip"
 	"net/url"
 	"strings"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
-	"github.com/google/uuid"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/otelogen"
@@ -40,7 +40,7 @@ type Invoker interface {
 	// TestRequestAny invokes test_request_Any operation.
 	//
 	// POST /test_request_Any
-	TestRequestAny(ctx context.Context, request jx.Raw) (*Error, error)
+	TestRequestAny(ctx context.Context, request jsontext.Value) (*Error, error)
 	// TestRequestBoolean invokes test_request_boolean operation.
 	//
 	// POST /test_request_boolean
@@ -628,7 +628,7 @@ type Invoker interface {
 	// TestRequestRequiredAny invokes test_request_required_Any operation.
 	//
 	// POST /test_request_required_Any
-	TestRequestRequiredAny(ctx context.Context, request jx.Raw) (*Error, error)
+	TestRequestRequiredAny(ctx context.Context, request jsontext.Value) (*Error, error)
 	// TestRequestRequiredBoolean invokes test_request_required_boolean operation.
 	//
 	// POST /test_request_required_boolean
@@ -2992,7 +2992,7 @@ type Invoker interface {
 	// TestResponseAny invokes test_response_Any operation.
 	//
 	// POST /test_response_Any
-	TestResponseAny(ctx context.Context, request string) (jx.Raw, error)
+	TestResponseAny(ctx context.Context, request string) (jsontext.Value, error)
 	// TestResponseBoolean invokes test_response_boolean operation.
 	//
 	// POST /test_response_boolean
@@ -6749,7 +6749,7 @@ func (c *Client) sendTestQueryParameter(ctx context.Context, request string, par
 		}
 
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
-			return e.EncodeValue(conv.UUIDToString(params.StringUUID))
+			return e.EncodeValue(conv.UUIDOfToString(params.StringUUID))
 		}); err != nil {
 			return res, errors.Wrap(err, "encode query")
 		}
@@ -6766,7 +6766,7 @@ func (c *Client) sendTestQueryParameter(ctx context.Context, request string, par
 			return e.EncodeArray(func(e uri.Encoder) error {
 				for i, item := range params.StringUUIDArray {
 					if err := func() error {
-						return e.EncodeValue(conv.UUIDToString(item))
+						return e.EncodeValue(conv.UUIDOfToString(item))
 					}(); err != nil {
 						return errors.Wrapf(err, "[%d]", i)
 					}
@@ -6814,12 +6814,12 @@ func (c *Client) sendTestQueryParameter(ctx context.Context, request string, par
 // TestRequestAny invokes test_request_Any operation.
 //
 // POST /test_request_Any
-func (c *Client) TestRequestAny(ctx context.Context, request jx.Raw) (*Error, error) {
+func (c *Client) TestRequestAny(ctx context.Context, request jsontext.Value) (*Error, error) {
 	res, err := c.sendTestRequestAny(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendTestRequestAny(ctx context.Context, request jx.Raw) (res *Error, err error) {
+func (c *Client) sendTestRequestAny(ctx context.Context, request jsontext.Value) (res *Error, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("test_request_Any"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -18721,12 +18721,12 @@ func (c *Client) sendTestRequestNumberNullableArrayArray(ctx context.Context, re
 // TestRequestRequiredAny invokes test_request_required_Any operation.
 //
 // POST /test_request_required_Any
-func (c *Client) TestRequestRequiredAny(ctx context.Context, request jx.Raw) (*Error, error) {
+func (c *Client) TestRequestRequiredAny(ctx context.Context, request jsontext.Value) (*Error, error) {
 	res, err := c.sendTestRequestRequiredAny(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendTestRequestRequiredAny(ctx context.Context, request jx.Raw) (res *Error, err error) {
+func (c *Client) sendTestRequestRequiredAny(ctx context.Context, request jsontext.Value) (res *Error, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("test_request_required_Any"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -66592,12 +66592,12 @@ func (c *Client) sendTestRequestStringUnixtimeNullableArrayArray(ctx context.Con
 // TestResponseAny invokes test_response_Any operation.
 //
 // POST /test_response_Any
-func (c *Client) TestResponseAny(ctx context.Context, request string) (jx.Raw, error) {
+func (c *Client) TestResponseAny(ctx context.Context, request string) (jsontext.Value, error) {
 	res, err := c.sendTestResponseAny(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendTestResponseAny(ctx context.Context, request string) (res jx.Raw, err error) {
+func (c *Client) sendTestResponseAny(ctx context.Context, request string) (res jsontext.Value, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("test_response_Any"),
 		semconv.HTTPRequestMethodKey.String("POST"),

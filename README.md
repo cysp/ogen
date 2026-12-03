@@ -32,8 +32,8 @@ docker run --rm \
 
 # Features
 
-- No reflection or `interface{}`
-  - The json encoding is code-generated, optimized and uses [go-faster/jx](https://github.com/go-faster/jx) for speed and overcoming `encoding/json` limitations
+- Generated JSON codecs
+  - Models implement the Go 1.27 streaming interfaces in `encoding/json/v2`
   - Validation is code-generated according to spec
 - Code-generated static radix router
 - No more boilerplate
@@ -285,28 +285,13 @@ components:
 
 ### Generated code
 
-The generated struct includes the field, but the encoder hardcodes the const value:
+The generated struct exposes the constant fields. Its JSON encoder writes their schema values directly.
 
 ```go
 type ErrorResponse struct {
     Code    int64  `json:"code"`    // const: 400
     Status  string `json:"status"`  // const: "error"
     Message string `json:"message"`
-}
-
-func (s *ErrorResponse) encodeFields(e *jx.Encoder) {
-    {
-        e.FieldStart("code")
-        e.Int64(400)  // Const value encoded directly
-    }
-    {
-        e.FieldStart("status")
-        e.Str("error")  // Const value encoded directly
-    }
-    {
-        e.FieldStart("message")
-        e.Str(s.Message)  // Regular field
-    }
 }
 ```
 
@@ -622,44 +607,18 @@ type Handler interface {
 
 ## JSON
 
-Code generation provides very efficient and flexible encoding and decoding of json:
+Generated models implement `MarshalJSONTo(*jsontext.Encoder) error` and
+`UnmarshalJSONFrom(*jsontext.Decoder) error` on Go 1.27. Generated clients and
+servers use the same codecs for JSON bodies. To encode or decode one value,
+use `encoding/json/v2` directly.
 
 ```go
-// Decode decodes Error from json.
-func (s *Error) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode Error to nil")
-	}
-	return d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "code":
-			if err := func() error {
-				v, err := d.Int64()
-				s.Code = int64(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"code\"")
-			}
-		case "message":
-			if err := func() error {
-				v, err := d.Str()
-				s.Message = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"message\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	})
+data, err := jsonv2.Marshal(pet)
+if err != nil {
+    return err
 }
+var decoded api.Pet
+return jsonv2.Unmarshal(data, &decoded)
 ```
 
 ## SSE

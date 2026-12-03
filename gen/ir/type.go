@@ -40,12 +40,12 @@ type SumSpecMap struct {
 type UniqueFieldVariant struct {
 	VariantName string // e.g., "SystemEvent"
 	VariantType string // e.g., "SystemEventEvent"
-	FieldType   string // jx.Type constant, e.g., "jx.String"
-	Nullable    bool   // true if field is nullable (accepts both base type and jx.Null)
+	FieldType   string // jsontext.Kind constant, e.g., "jsontext.KindString"
+	Nullable    bool   // true if field is nullable (accepts both base type and null)
 
-	// ArrayElementType is the jx.Type of array elements for array element discrimination.
-	// Only set when FieldType is "jx.Array" and element type can distinguish variants.
-	// e.g., "jx.String" for array[string], "jx.Number" for array[integer], "jx.Object" for array[object]
+	// ArrayElementType is the jsontext.Kind of array elements for array element discrimination.
+	// Only set when FieldType is "jsontext.KindBeginArray" and element type can distinguish variants.
+	// e.g., "jsontext.KindString" for array[string], "jsontext.KindNumber" for array[integer], "jsontext.KindBeginObject" for array[object]
 	ArrayElementType string
 
 	// ArrayElementTypeID is the full type ID for array elements (e.g., "string", "integer", "object").
@@ -74,8 +74,8 @@ type SumSpec struct {
 	// TypeDiscriminator denotes to distinguish variants by type.
 	TypeDiscriminator bool
 
-	// UniqueFieldTypes maps field JSON names to their expected jx.Type for type-based discrimination.
-	// Key: field JSON name, Value: jx.Type constant name (e.g., "jx.String", "jx.Number")
+	// UniqueFieldTypes maps field JSON names to their expected jsontext.Kind for type-based discrimination.
+	// Key: field JSON name, Value: jsontext.Kind constant name (e.g., "jsontext.KindString", "jsontext.KindNumber")
 	// Only populated for fields that require runtime type checking.
 	UniqueFieldTypes map[string]string
 
@@ -332,7 +332,7 @@ func (t *Type) Go() string {
 		if t.HasFeature("uri") {
 			return "any"
 		}
-		return "jx.Raw"
+		return "jsontext.Value"
 	case KindArray:
 		return "[]" + t.Item.Go()
 	case KindPointer:

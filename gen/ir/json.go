@@ -240,14 +240,27 @@ func collectTypes(t *Type, types map[string]struct{}) {
 	}
 }
 
-// SumTypes returns jx.Type list for this sum type.
+// JSONKindExpr returns the generated jsontext.Kind expression for a schema kind.
+// The union discriminator normalizes true and false to KindTrue.
+func JSONKindExpr(kind string) string {
+	switch kind {
+	case "Bool":
+		return "jsontext.KindTrue"
+	case "Array", "Object":
+		return "jsontext.KindBegin" + kind
+	default:
+		return "jsontext.Kind" + kind
+	}
+}
+
+// SumTypes returns the list of JSON kinds for this sum type.
 func (j JSON) SumTypes() string {
 	types := map[string]struct{}{}
 	collectTypes(j.t, types)
 
 	sortedTypes := make([]string, 0, len(types))
 	for k := range types {
-		sortedTypes = append(sortedTypes, "jx."+k)
+		sortedTypes = append(sortedTypes, JSONKindExpr(k))
 	}
 	slices.Sort(sortedTypes)
 
@@ -292,62 +305,6 @@ func jsonType(t *Type) string {
 	}
 }
 
-// raw denotes whether Type can be encoded or decoded using simple
-// json method, e.g. j.WriteString.
-//
-// Mostly true for primitives or enums.
-func (j JSON) raw() bool {
-	if !j.t.Is(KindPrimitive, KindEnum, KindAny) {
-		return false
-	}
-
-	if j.t.IsNumeric() {
-		return true
-	}
-	switch j.t.Primitive {
-	case Bool, String, ByteSlice:
-		return true
-	default:
-		return j.t.Kind == KindAny
-	}
-}
-
-func (j JSON) Decode() string {
-	if j.t.IsAny() {
-		// Copy to prevent referencing internal buffer.
-		return "RawAppend(nil)"
-	}
-	// No arguments.
-	return j.Fn() + "()"
-}
-
-// Fn returns jx.Encoder or jx.Decoder method name.
-//
-// If blank, value cannot be encoded with single method call.
-func (j JSON) Fn() string {
-	if !j.raw() {
-		return ""
-	}
-	if j.t.IsAny() {
-		return "Raw"
-	}
-	switch j.t.Primitive {
-	case String:
-		return "Str"
-	case ByteSlice:
-		return "Base64"
-	case Uint,
-		Uint8,
-		Uint16,
-		Uint32,
-		Uint64:
-		s := j.t.Primitive.String()
-		return strings.ToUpper(s[:2]) + s[2:]
-	default:
-		return naming.Capitalize(j.t.Primitive.String())
-	}
-}
-
 // IsBase64 whether field has base64 encoding.
 func (j JSON) IsBase64() bool {
 	return j.t.Primitive == ByteSlice
@@ -369,14 +326,33 @@ func (j JSON) TimeFormat() string {
 // UUID is Encoder.
 func (j JSON) Encoder() string {
 	if j.t.IsExternal() {
-		external := j.t.externalType(j.t.External.Encode, ExternalJSON)
-		var prefix string
-		if j.t.Schema.Type == jsonschema.String && external == ExternalText {
-			prefix = "String"
-		}
-		return prefix + external.String()
+		return j.externalCodec(j.t.External.Encode)
 	}
-	return j.Format()
+	return j.codecFormat()
+}
+
+// External JSON and string text methods participate in v2's normal dispatch.
+// A binary format or a text method that represents raw non-string JSON requires
+// an explicit conversion to match its OpenAPI representation.
+func (j JSON) externalCodec(methods ExternalEncoding) string {
+	switch j.t.externalType(methods, ExternalJSON) {
+	case ExternalBinary:
+		return "Binary"
+	case ExternalText:
+		if j.t.Schema.Type != jsonschema.String {
+			return "Text"
+		}
+	}
+	return "External"
+}
+
+// codecFormat shares one v2 number codec across all quoted numeric formats.
+func (j JSON) codecFormat() string {
+	f := j.Format()
+	if strings.HasPrefix(f, "StringInt") || strings.HasPrefix(f, "StringUint") || strings.HasPrefix(f, "StringFloat") {
+		return "StringNumber[" + j.t.Primitive.String() + "]"
+	}
+	return f
 }
 
 // Decoder returns format name for handling json decoding.
@@ -385,18 +361,13 @@ func (j JSON) Encoder() string {
 // UUID is Decoder.
 func (j JSON) Decoder() string {
 	if j.t.IsExternal() {
-		external := j.t.externalType(j.t.External.Decode, ExternalJSON)
-		var prefix string
-		if j.t.Schema.Type == jsonschema.String && external == ExternalText {
-			prefix = "String"
-		}
-		return prefix + external.String() + "[" + j.t.Primitive.String() + "]"
+		return j.externalCodec(j.t.External.Decode) + "[" + j.t.Primitive.String() + "]"
 	}
 	if f := j.Format(); f == "UUIDOf" {
 		// Type argument of a generic decoder can't be inferred.
 		return f + "[" + StdUUID.String() + "]"
 	}
-	return j.Format()
+	return j.codecFormat()
 }
 
 // Sum returns specification for parsing value as sum type.

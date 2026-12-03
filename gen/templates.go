@@ -144,6 +144,8 @@ type Elem struct {
 	Var string
 	// Tag contains info about field tags, if any.
 	Tag ir.Tag
+	// TrackName records emitted names when an object also inlines union members.
+	TrackName bool
 	// First whether this field is first.
 	First bool
 }
@@ -213,11 +215,12 @@ func templateFunctions() template.FuncMap {
 			}
 		},
 		// Field of structure.
-		"field_elem": func(f *ir.Field) Elem {
+		"field_elem": func(f *ir.Field, trackName ...bool) Elem {
 			return Elem{
-				Type: f.Type,
-				Var:  fmt.Sprintf("s.%s", f.Name),
-				Tag:  f.Tag,
+				Type:      f.Type,
+				Var:       fmt.Sprintf("s.%s", f.Name),
+				Tag:       f.Tag,
+				TrackName: len(trackName) != 0 && trackName[0],
 			}
 		},
 		"first_field_elem": func(f *ir.Field) Elem {
@@ -264,6 +267,7 @@ func templateFunctions() template.FuncMap {
 		"default_slice":         defaultSlice,
 		"default_struct_fields": defaultStructFields,
 		"default_map_entries":   defaultMapEntries,
+		"json_models":           jsonModels,
 		"default_json":          defaultJSON,
 		"op_elem": func(op *ir.Operation, cfg TemplateConfig) OperationElem {
 			return OperationElem{
@@ -457,7 +461,7 @@ func needsArrayElementDiscrimination(variants []ir.UniqueFieldVariant) bool {
 
 	// All variants must be arrays
 	for _, v := range variants {
-		if v.FieldType != jxTypeArray {
+		if v.FieldType != jsonKindArray {
 			return false
 		}
 	}

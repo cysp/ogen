@@ -2,6 +2,8 @@ package integration
 
 import (
 	std "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"strconv"
 	"strings"
@@ -14,43 +16,36 @@ import (
 	"github.com/ogen-go/ogen/json"
 )
 
-func decodeObject(t testing.TB, data []byte, v json.Unmarshaler) {
-	d := jx.GetDecoder()
-	d.ResetBytes(data)
-	defer jx.PutDecoder(d)
+func decodeObject(t testing.TB, data []byte, v jsonv2.UnmarshalerFrom) {
+	t.Helper()
 	if rs, ok := v.(json.Resettable); ok {
 		rs.Reset()
 	}
-	require.NoError(t, d.ObjBytes(func(d *jx.Decoder, _ []byte) error {
-		return v.Decode(d)
-	}))
+	var fields map[string]jsontext.Value
+	require.NoError(t, jsonv2.Unmarshal(data, &fields))
+	if value, ok := fields["key"]; ok {
+		require.NoError(t, jsonv2.Unmarshal(value, v))
+	}
 }
 
-func encodeObject(v json.Marshaler) []byte {
-	e := &jx.Encoder{}
-	e.ObjStart()
-	if settable, ok := v.(json.Settable); ok && !settable.IsSet() {
-		e.ObjEnd()
-		return e.Bytes()
+func encodeObject(t testing.TB, v jsonv2.MarshalerTo) []byte {
+	t.Helper()
+	fields := map[string]any{}
+	if s, ok := v.(json.Settable); !ok || s.IsSet() {
+		fields["key"] = v
 	}
-	e.FieldStart("key")
-	v.Encode(e)
-	e.ObjEnd()
-	return e.Bytes()
+	data, err := jsonv2.Marshal(fields)
+	require.NoError(t, err)
+	return data
 }
 
-func testEncode(t *testing.T, encoder json.Marshaler, expected string) {
-	e := jx.GetEncoder()
-	defer jx.PutEncoder(e)
-
-	encoder.Encode(e)
-	if expected == "" {
-		require.Empty(t, e.Bytes())
-		return
-	}
-	require.True(t, std.Valid(e.Bytes()), string(e.Bytes()))
-	require.JSONEq(t, expected, string(e.Bytes()), "encoding result mismatch")
-	require.NoError(t, validProperties(jx.DecodeBytes(e.Bytes()), []string{"$"}))
+func testEncode(t *testing.T, encoder jsonv2.MarshalerTo, expected string) {
+	t.Helper()
+	data, err := jsonv2.Marshal(encoder)
+	require.NoError(t, err)
+	require.True(t, std.Valid(data), string(data))
+	require.JSONEq(t, expected, string(data), "encoding result mismatch")
+	require.NoError(t, validProperties(jx.DecodeBytes(data), []string{"$"}))
 }
 
 func validProperties(d *jx.Decoder, path []string) error {
@@ -106,25 +101,25 @@ func TestJSONGenerics(t *testing.T) {
 			t.Run(tc.Name, func(t *testing.T) {
 				t.Parallel()
 
-				result := encodeObject(tc.Value)
+				result := encodeObject(t, tc.Value)
 				require.Equal(t, tc.Result, string(result), "encoding result mismatch")
 				var v api.OptNilString
 				decodeObject(t, result, &v)
 				require.Equal(t, tc.Value, v)
-				require.Equal(t, tc.Result, string(encodeObject(v)))
+				require.Equal(t, tc.Result, string(encodeObject(t, v)))
 			})
 		}
 	})
 	t.Run("Encode", func(t *testing.T) {
 		for _, tc := range []struct {
 			Name     string
-			Value    json.Marshaler
+			Value    jsonv2.MarshalerTo
 			Expected string
 		}{
 			{
 				Name:     "ZeroPrimitive",
 				Value:    api.OptNilString{},
-				Expected: "",
+				Expected: "null",
 			},
 			{
 				Name:     "SetPrimitive",
@@ -139,7 +134,7 @@ func TestJSONGenerics(t *testing.T) {
 			{
 				Name:     "ZeroAlias",
 				Value:    api.OptPetName{},
-				Expected: "",
+				Expected: "null",
 			},
 			{
 				Name:     "SetAlias",
@@ -149,7 +144,7 @@ func TestJSONGenerics(t *testing.T) {
 			{
 				Name:     "ZeroEnum",
 				Value:    api.OptPetType{},
-				Expected: "",
+				Expected: "null",
 			},
 			{
 				Name:     "SetEnum",
@@ -159,7 +154,7 @@ func TestJSONGenerics(t *testing.T) {
 			{
 				Name:     "ZeroSum",
 				Value:    api.OptID{},
-				Expected: "",
+				Expected: "null",
 			},
 			{
 				Name:     "SetSum",
@@ -190,12 +185,12 @@ func TestJSONGenerics(t *testing.T) {
 			Details:    api.NewOptString("This is an example error"),
 			Properties: api.NewOptIssue1310Properties(&api.Issue1310Properties{}),
 		}
-		encoded := encodeObject(&val)
+		encoded := encodeObject(t, &val)
 
 		var decoded api.Issue1310
 		decodeObject(t, encoded, &decoded)
 		require.Equal(t, val, decoded)
-		require.JSONEq(t, string(encoded), string(encodeObject(&decoded)))
+		require.JSONEq(t, string(encoded), string(encodeObject(t, &decoded)))
 	})
 	t.Run("Issue1785", func(t *testing.T) {
 		t.Parallel()
@@ -213,7 +208,7 @@ func TestJSONGenerics(t *testing.T) {
 		} {
 			t.Run(tc.Name, func(t *testing.T) {
 				var decoded api.Issue1310
-				require.NoError(t, decoded.Decode(jx.DecodeStr(tc.Input)))
+				require.NoError(t, jsonv2.Unmarshal([]byte(tc.Input), &decoded))
 				require.Equal(t, tc.Expected, decoded.Properties)
 				testEncode(t, &decoded, tc.Input)
 			})
@@ -285,7 +280,7 @@ func TestJSONArray(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := api.ArrayTest{}
-				if err := r.Decode(jx.DecodeStr(tc.Input)); tc.Error {
+				if err := jsonv2.Unmarshal([]byte(tc.Input), &r); tc.Error {
 					require.Error(t, err)
 				} else {
 					require.Equal(t, tc.Expected, r)
@@ -296,10 +291,10 @@ func TestJSONArray(t *testing.T) {
 	})
 	t.Run("DecodeNullResetsValue", func(t *testing.T) {
 		value := api.ArrayTest{}
-		require.NoError(t, value.Decode(jx.DecodeStr(`{"required":[],"nullable_required":["old"]}`)))
+		require.NoError(t, jsonv2.Unmarshal([]byte(`{"required":[],"nullable_required":["old"]}`), &value))
 		require.Equal(t, []string{"old"}, value.NullableRequired)
 
-		require.NoError(t, value.Decode(jx.DecodeStr(`{"required":[],"nullable_required":null}`)))
+		require.NoError(t, jsonv2.Unmarshal([]byte(`{"required":[],"nullable_required":null}`), &value))
 		require.Nil(t, value.NullableRequired)
 	})
 	t.Run("Encode", func(t *testing.T) {
@@ -371,7 +366,7 @@ func TestJSONRecursiveArray(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := api.RecursiveArray{}
-				require.NoError(t, r.Decode(jx.DecodeStr(tc.Input)))
+				require.NoError(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				testEncode(t, tc.Value, tc.Input)
 			})
 		}
@@ -509,7 +504,7 @@ func TestJSONAdditionalProperties(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := api.MapWithProperties{}
-				if err := r.Decode(jx.DecodeStr(tc.Input)); tc.Error {
+				if err := jsonv2.Unmarshal([]byte(tc.Input), &r); tc.Error {
 					require.Error(t, err)
 				} else {
 					require.NoError(t, err)
@@ -520,7 +515,7 @@ func TestJSONAdditionalProperties(t *testing.T) {
 	})
 	t.Run("Encode", func(t *testing.T) {
 		for i, tc := range []struct {
-			Value    json.Marshaler
+			Value    jsonv2.MarshalerTo
 			Expected string
 		}{
 			{
@@ -599,19 +594,19 @@ func TestJSONAdditionalProperties(t *testing.T) {
 
 func TestJSONNoAdditionalProperties(t *testing.T) {
 	t.Run("Decode", func(t *testing.T) {
-		empty := func() json.Unmarshaler {
+		empty := func() jsonv2.UnmarshalerFrom {
 			return &api.OnlyEmptyObject{}
 		}
-		one := func() json.Unmarshaler {
+		one := func() jsonv2.UnmarshalerFrom {
 			return &api.OnePropertyObject{}
 		}
-		patterned := func() json.Unmarshaler {
+		patterned := func() jsonv2.UnmarshalerFrom {
 			return &api.OnlyPatternedPropsObject{}
 		}
 		for i, tc := range []struct {
 			Input    string
-			Expected json.Unmarshaler
-			Creator  func() json.Unmarshaler
+			Expected jsonv2.UnmarshalerFrom
+			Creator  func() jsonv2.UnmarshalerFrom
 			Error    bool
 		}{
 			{
@@ -670,7 +665,7 @@ func TestJSONNoAdditionalProperties(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := tc.Creator()
-				if err := r.Decode(jx.DecodeStr(tc.Input)); tc.Error {
+				if err := jsonv2.Unmarshal([]byte(tc.Input), r); tc.Error {
 					require.Error(t, err)
 				} else {
 					require.NoError(t, err)
@@ -718,7 +713,7 @@ func TestJSONPatternProperties(t *testing.T) {
 				// Make range value copy to prevent data races.
 				t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 					r := api.PatternRecursiveMap{}
-					if err := r.Decode(jx.DecodeStr(tc.Input)); tc.Error {
+					if err := jsonv2.Unmarshal([]byte(tc.Input), &r); tc.Error {
 						require.Error(t, err)
 					} else {
 						require.NoError(t, err)
@@ -763,7 +758,7 @@ func TestJSONPatternProperties(t *testing.T) {
 				// Make range value copy to prevent data races.
 				t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 					r := api.StringIntMap{}
-					if err := r.Decode(jx.DecodeStr(tc.Input)); tc.Error {
+					if err := jsonv2.Unmarshal([]byte(tc.Input), &r); tc.Error {
 						require.Error(t, err)
 					} else {
 						require.NoError(t, err)
@@ -777,7 +772,7 @@ func TestJSONPatternProperties(t *testing.T) {
 
 func TestJSONNullableEnum(t *testing.T) {
 	for _, tc := range []struct {
-		Type  json.Unmarshaler
+		Type  jsonv2.UnmarshalerFrom
 		Error bool
 	}{
 		{new(api.NullableEnumsOnlyNullable), true},
@@ -789,8 +784,8 @@ func TestJSONNullableEnum(t *testing.T) {
 			if tc.Error {
 				checker = require.Error
 			}
-			checker(t, tc.Type.Decode(jx.DecodeStr(`null`)))
-			require.NoError(t, tc.Type.Decode(jx.DecodeStr(`"asc"`)))
+			checker(t, jsonv2.Unmarshal([]byte(`null`), tc.Type))
+			require.NoError(t, jsonv2.Unmarshal([]byte(`"asc"`), tc.Type))
 		})
 	}
 }
@@ -831,7 +826,7 @@ func TestJSONPropertiesCount(t *testing.T) {
 			if tc.Error {
 				checker = require.Error
 			}
-			checker(t, m.Decode(jx.DecodeStr(tc.Input)))
+			checker(t, jsonv2.Unmarshal([]byte(tc.Input), &m))
 		})
 	}
 }
@@ -859,7 +854,7 @@ func TestJSONSum(t *testing.T) {
 					checker = require.Error
 				}
 				r := api.Issue143{}
-				checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+				checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				require.Equal(t, tc.Expected, r.Type)
 			})
 		}
@@ -894,7 +889,7 @@ func TestJSONSum(t *testing.T) {
 					checker = require.Error
 				}
 				r := api.OneVariantHasNoUniqueFields{}
-				checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+				checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				require.Equal(t, tc.Expected, r.Type)
 			})
 		}
@@ -914,7 +909,7 @@ func TestJSONSum(t *testing.T) {
 			{`10`, variant(api.OneOfUUIDAndIntEnum1OneOfUUIDAndIntEnum), false},
 			{`"fc9d49c6-1f3d-4ecb-92c7-be6d5049b3c8"`, variant(api.UUIDOneOfUUIDAndIntEnum), false},
 			{`true`, empty, true},
-			{`null`, empty, true},
+			{`null`, empty, false},
 		} {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -923,7 +918,10 @@ func TestJSONSum(t *testing.T) {
 					checker = require.Error
 				}
 				r := api.OptOneOfUUIDAndIntEnum{}
-				checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+				checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
+				if tc.Input == "null" {
+					require.False(t, r.Set)
+				}
 				expected, val := tc.Expected.Value, r.Value
 				require.Equal(t, expected.Type, val.Type)
 			})
@@ -948,7 +946,7 @@ func TestJSONSum(t *testing.T) {
 						checker = require.Error
 					}
 					r := api.OneOfWithNullable{}
-					checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+					checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 					expected, val := tc.Expected, r
 					require.Equal(t, expected.Type, val.Type)
 				})
@@ -972,7 +970,7 @@ func TestJSONSum(t *testing.T) {
 						checker = require.Error
 					}
 					r := api.OneOfNullables{}
-					checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+					checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 					expected, val := tc.Expected, r
 					require.Equal(t, expected.Type, val.Type)
 				})
@@ -997,7 +995,7 @@ func TestJSONSum(t *testing.T) {
 						checker = require.Error
 					}
 					r := api.OneOfBooleanSumNullables{}
-					checker(t, r.Decode(jx.DecodeStr(tc.Input)))
+					checker(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 					expected, val := tc.Expected, r
 					require.Equal(t, expected.Type, val.Type)
 				})
@@ -1038,7 +1036,7 @@ func TestJSONSum(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := api.OneOfMappingReference{}
-				require.NoError(t, r.Decode(jx.DecodeStr(tc.Input)))
+				require.NoError(t, jsonv2.Unmarshal([]byte(tc.Input), &r))
 				testEncode(t, r, tc.Input)
 			})
 		}
@@ -1112,7 +1110,7 @@ func TestJSONSum(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := api.Issue943{}
-				err := r.Decode(jx.DecodeStr(tc.Input))
+				err := jsonv2.Unmarshal([]byte(tc.Input), &r)
 				if tc.ExpectErr {
 					require.Error(t, err)
 					return
@@ -1188,7 +1186,7 @@ func TestJSONAny(t *testing.T) {
 					if tc.Error {
 						checker = require.Error
 					}
-					checker(t, typ.Decode(jx.DecodeStr(input)))
+					checker(t, jsonv2.Unmarshal([]byte(input), typ))
 					if !tc.Error {
 						testEncode(t, typ, input)
 					}
@@ -1218,7 +1216,7 @@ func TestJSONNull(t *testing.T) {
 			if tc.Error {
 				checker = require.Error
 			}
-			checker(t, m.Decode(jx.DecodeStr(tc.Input)))
+			checker(t, jsonv2.Unmarshal([]byte(tc.Input), &m))
 		})
 	}
 }
@@ -1231,14 +1229,14 @@ func TestJSONIP(t *testing.T) {
 	)
 
 	a := require.New(t)
-	a.NoError(ipv4.Decode(jx.DecodeStr(`"1.1.1.1"`)))
-	a.Error(ipv4.Decode(jx.DecodeStr(`"2001:db8::68"`)))
+	a.NoError(jsonv2.Unmarshal([]byte(`"1.1.1.1"`), &ipv4))
+	a.Error(jsonv2.Unmarshal([]byte(`"2001:db8::68"`), &ipv4))
 
-	a.NoError(ipv6.Decode(jx.DecodeStr(`"2001:db8::68"`)))
-	a.Error(ipv6.Decode(jx.DecodeStr(`"1.1.1.1"`)))
+	a.NoError(jsonv2.Unmarshal([]byte(`"2001:db8::68"`), &ipv6))
+	a.Error(jsonv2.Unmarshal([]byte(`"1.1.1.1"`), &ipv6))
 
-	a.NoError(ip.Decode(jx.DecodeStr(`"2001:db8::68"`)))
-	a.NoError(ip.Decode(jx.DecodeStr(`"1.1.1.1"`)))
+	a.NoError(jsonv2.Unmarshal([]byte(`"2001:db8::68"`), &ip))
+	a.NoError(jsonv2.Unmarshal([]byte(`"1.1.1.1"`), &ip))
 }
 
 func TestTupleJSON(t *testing.T) {
@@ -1261,7 +1259,7 @@ func TestTupleJSON(t *testing.T) {
 		// Make range value copy to prevent data races.
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 			r := &api.TupleTest{}
-			err := r.Decode(jx.DecodeStr(tc.Input))
+			err := jsonv2.Unmarshal([]byte(tc.Input), r)
 			if tc.ExpectErr {
 				require.Error(t, err)
 				return
@@ -1332,7 +1330,7 @@ func TestInlineOneOf(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := &api.InlineDiscriminatorOneOf{}
-				err := r.Decode(jx.DecodeStr(tc.Input))
+				err := jsonv2.Unmarshal([]byte(tc.Input), r)
 				if tc.ExpectErr {
 					require.Error(t, err)
 					return
@@ -1401,7 +1399,7 @@ func TestInlineOneOf(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := &api.MergeDiscriminatorOneOf{}
-				err := r.Decode(jx.DecodeStr(tc.Input))
+				err := jsonv2.Unmarshal([]byte(tc.Input), r)
 				if tc.ExpectErr {
 					require.Error(t, err)
 					return
@@ -1449,7 +1447,7 @@ func TestInlineOneOf(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := &api.InlineUniqueFieldsOneOf{}
-				err := r.Decode(jx.DecodeStr(tc.Input))
+				err := jsonv2.Unmarshal([]byte(tc.Input), r)
 				if tc.ExpectErr {
 					require.Error(t, err)
 					return
@@ -1497,7 +1495,7 @@ func TestInlineOneOf(t *testing.T) {
 			// Make range value copy to prevent data races.
 			t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
 				r := &api.MergeUniqueFieldsOneOf{}
-				err := r.Decode(jx.DecodeStr(tc.Input))
+				err := jsonv2.Unmarshal([]byte(tc.Input), r)
 				if tc.ExpectErr {
 					require.Error(t, err)
 					return

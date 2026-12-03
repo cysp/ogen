@@ -75,7 +75,7 @@
 {{- else if $t.IsSum -}}
 	// The default is well-formed JSON from the spec; a value that does not match a
 	// variant decodes to the zero value (defaults are not variant-checked at gen time).
-	_ = {{ $.Var }}.Decode(jx.DecodeStr({{ quote (default_json $.Default.Value) }}))
+	_ = jsonv2.Unmarshal([]byte({{ quote (default_json $.Default.Value) }}), &{{ $.Var }})
 {{- else -}}
 	{{ errorf "unsupported %#v: %s" $.Default.Value $t }}
 {{- end }}
@@ -85,11 +85,11 @@
 
 {{ $t := $.Type }}{{ $j := $t.JSON }}{{- $val := print_go $.Default.Value }}
 {{- if $j.TimeFormat }}
-	val, _ := json.DecodeTimeFormat(jx.DecodeStr({{ quote $val }}), {{ $j.TimeFormat }})
+	val, _ := jsoncodec.DecodeTimeFormat(jsontext.NewDecoder(strings.NewReader({{ quote $val }})), {{ $j.TimeFormat }})
 {{- else if $j.Decoder }}
-	val, _ := json.Decode{{ $j.Decoder }}(jx.DecodeStr({{ quote $val }}))
+	val, _ := jsoncodec.Decode{{ $j.Decoder }}(jsontext.NewDecoder(strings.NewReader({{ quote $val }})))
 {{- else if $j.IsBase64 }}
-	val, _ := jx.DecodeStr({{ quote $val }}).Base64()
+	val, _ := base64.StdEncoding.DecodeString({{ $val }})
 {{- else }}
 	val := {{ $t.Go }}({{ $val }})
 {{- end }}

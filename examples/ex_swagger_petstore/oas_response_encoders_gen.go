@@ -3,14 +3,15 @@
 package api
 
 import (
+	jsonv2 "encoding/json/v2"
 	"io"
 	"net/http"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 )
@@ -18,28 +19,42 @@ import (
 func encodeAddPetResponse(response AddPetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *Pet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *AddPetBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *AddPetUnprocessableEntity:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(422)
 
 		return nil
 
 	case *AddPetDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -63,18 +78,26 @@ func encodeAddPetResponse(response AddPetRes, w http.ResponseWriter, span trace.
 func encodeCreateUserResponse(response CreateUserRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *User:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *CreateUserDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -98,18 +121,26 @@ func encodeCreateUserResponse(response CreateUserRes, w http.ResponseWriter, spa
 func encodeCreateUsersWithListInputResponse(response CreateUsersWithListInputRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *User:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *CreateUsersWithListInputDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -133,21 +164,33 @@ func encodeCreateUsersWithListInputResponse(response CreateUsersWithListInputRes
 func encodeDeleteOrderResponse(response DeleteOrderRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *DeleteOrderOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(200)
 
 		return nil
 
 	case *DeleteOrderBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *DeleteOrderNotFound:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(404)
 
 		return nil
 
 	case *DeleteOrderDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -171,16 +214,25 @@ func encodeDeleteOrderResponse(response DeleteOrderRes, w http.ResponseWriter, s
 func encodeDeletePetResponse(response DeletePetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *DeletePetOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(200)
 
 		return nil
 
 	case *DeletePetBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *DeletePetDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -204,21 +256,33 @@ func encodeDeletePetResponse(response DeletePetRes, w http.ResponseWriter, span 
 func encodeDeleteUserResponse(response DeleteUserRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *DeleteUserOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(200)
 
 		return nil
 
 	case *DeleteUserBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *DeleteUserNotFound:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(404)
 
 		return nil
 
 	case *DeleteUserDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -242,23 +306,34 @@ func encodeDeleteUserResponse(response DeleteUserRes, w http.ResponseWriter, spa
 func encodeFindPetsByStatusResponse(response FindPetsByStatusRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *FindPetsByStatusOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *FindPetsByStatusBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *FindPetsByStatusDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -282,23 +357,34 @@ func encodeFindPetsByStatusResponse(response FindPetsByStatusRes, w http.Respons
 func encodeFindPetsByTagsResponse(response FindPetsByTagsRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *FindPetsByTagsOKApplicationJSON:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *FindPetsByTagsBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *FindPetsByTagsDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -322,18 +408,26 @@ func encodeFindPetsByTagsResponse(response FindPetsByTagsRes, w http.ResponseWri
 func encodeGetInventoryResponse(response GetInventoryRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *GetInventoryOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetInventoryDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -357,28 +451,42 @@ func encodeGetInventoryResponse(response GetInventoryRes, w http.ResponseWriter,
 func encodeGetOrderByIdResponse(response GetOrderByIdRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *Order:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetOrderByIdBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *GetOrderByIdNotFound:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(404)
 
 		return nil
 
 	case *GetOrderByIdDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -402,28 +510,42 @@ func encodeGetOrderByIdResponse(response GetOrderByIdRes, w http.ResponseWriter,
 func encodeGetPetByIdResponse(response GetPetByIdRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *Pet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetPetByIdBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *GetPetByIdNotFound:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(404)
 
 		return nil
 
 	case *GetPetByIdDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -447,28 +569,42 @@ func encodeGetPetByIdResponse(response GetPetByIdRes, w http.ResponseWriter, spa
 func encodeGetUserByNameResponse(response GetUserByNameRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *User:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *GetUserByNameBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *GetUserByNameNotFound:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(404)
 
 		return nil
 
 	case *GetUserByNameDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -492,6 +628,13 @@ func encodeGetUserByNameResponse(response GetUserByNameRes, w http.ResponseWrite
 func encodeLoginUserResponse(response LoginUserRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *LoginUserOKApplicationJSONHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response.Response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.Header().Set("Access-Control-Expose-Headers", "X-Expires-After,X-Rate-Limit")
 		// Encoding response headers.
@@ -530,15 +673,16 @@ func encodeLoginUserResponse(response LoginUserRes, w http.ResponseWriter, span 
 		}
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		e.Str(response.Response)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *LoginUserOKApplicationXMLHeaders:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.Header().Set("Content-Type", "application/xml")
 		w.Header().Set("Access-Control-Expose-Headers", "X-Expires-After,X-Rate-Limit")
 		// Encoding response headers.
@@ -588,11 +732,17 @@ func encodeLoginUserResponse(response LoginUserRes, w http.ResponseWriter, span 
 		return nil
 
 	case *LoginUserBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *LoginUserDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -616,11 +766,17 @@ func encodeLoginUserResponse(response LoginUserRes, w http.ResponseWriter, span 
 func encodeLogoutUserResponse(response LogoutUserRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *LogoutUserOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(200)
 
 		return nil
 
 	case *LogoutUserDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -644,28 +800,42 @@ func encodeLogoutUserResponse(response LogoutUserRes, w http.ResponseWriter, spa
 func encodePlaceOrderResponse(response PlaceOrderRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *Order:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *PlaceOrderBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *PlaceOrderUnprocessableEntity:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(422)
 
 		return nil
 
 	case *PlaceOrderDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -689,33 +859,50 @@ func encodePlaceOrderResponse(response PlaceOrderRes, w http.ResponseWriter, spa
 func encodeUpdatePetResponse(response UpdatePetRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *Pet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *UpdatePetBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *UpdatePetNotFound:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(404)
 
 		return nil
 
 	case *UpdatePetUnprocessableEntity:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(422)
 
 		return nil
 
 	case *UpdatePetDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -739,23 +926,34 @@ func encodeUpdatePetResponse(response UpdatePetRes, w http.ResponseWriter, span 
 func encodeUpdatePetWithFormResponse(response UpdatePetWithFormRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *Pet:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *UpdatePetWithFormBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *UpdatePetWithFormDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -779,21 +977,33 @@ func encodeUpdatePetWithFormResponse(response UpdatePetWithFormRes, w http.Respo
 func encodeUpdateUserResponse(response UpdateUserRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *UpdateUserOK:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(200)
 
 		return nil
 
 	case *UpdateUserBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *UpdateUserNotFound:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(404)
 
 		return nil
 
 	case *UpdateUserDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.
@@ -817,28 +1027,42 @@ func encodeUpdateUserResponse(response UpdateUserRes, w http.ResponseWriter, spa
 func encodeUploadFileResponse(response UploadFileRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
 	case *ApiResponse:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
+		encoded, err := jsonv2.Marshal(response)
+		if err != nil {
+			return errors.Wrap(err, "encode response")
+		}
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(200)
 
-		e := new(jx.Encoder)
-		response.Encode(e)
-		if _, err := e.WriteTo(w); err != nil {
-			return errors.Wrap(err, "write")
+		if _, err := w.Write(encoded); err != nil {
+			return errors.Join(ht.ErrResponseSent, errors.Wrap(err, "write"))
 		}
 
 		return nil
 
 	case *UploadFileBadRequest:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(400)
 
 		return nil
 
 	case *UploadFileNotFound:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		w.WriteHeader(404)
 
 		return nil
 
 	case *UploadFileDef:
+		if response == nil {
+			return validate.ErrNilPointer
+		}
 		code := response.StatusCode
 		if code == 0 {
 			// Set default status code.

@@ -3,46 +3,23 @@
 package api
 
 import (
-	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
+
+	"github.com/ogen-go/ogen/json/jsoncodec"
 )
 
-// Encode encodes DesktopImageType as json.
-func (s DesktopImageType) Encode(e *jx.Encoder) {
-	e.Str(string(s))
+// MarshalJSONTo implements jsonv2.MarshalerTo.
+func (s DesktopImageType) MarshalJSONTo(e *jsontext.Encoder) error {
+	return jsonv2.MarshalEncode(e, string(s))
 }
 
-// Decode decodes DesktopImageType from json.
-func (s *DesktopImageType) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode DesktopImageType to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
+// UnmarshalJSONFrom implements jsonv2.UnmarshalerFrom.
+func (s *DesktopImageType) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+	var value string
+	if err := jsoncodec.ReadNonNull(d, &value); err != nil {
 		return err
 	}
-	// Try to use constant string.
-	switch DesktopImageType(v) {
-	case DesktopImageTypeStock:
-		*s = DesktopImageTypeStock
-	case DesktopImageTypeUser:
-		*s = DesktopImageTypeUser
-	default:
-		*s = DesktopImageType(v)
-	}
-
+	*s = DesktopImageType(value)
 	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s DesktopImageType) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *DesktopImageType) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
 }

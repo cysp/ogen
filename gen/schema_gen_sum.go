@@ -40,34 +40,34 @@ const (
 	typeIDAlias   = "alias"
 	typeIDPointer = "pointer"
 
-	// jxTypeArray is the string representation of jx.Array for template generation.
-	jxTypeArray = "jx.Array"
+	// jsonKindArray is the jsontext.Kind name for an array for template generation.
+	jsonKindArray = "jsontext.KindBeginArray"
 )
 
-// jxTypeForFieldType returns the jx.Type constant name for runtime type checking.
+// jsonKindForFieldType returns the jsontext.Kind constant name for runtime type checking.
 // Returns empty string if the type is not distinguishable at JSON level.
-func jxTypeForFieldType(ft *ir.Type) string {
+func jsonKindForFieldType(ft *ir.Type) string {
 	typeID := getFieldTypeID(ft)
-	const strType = "jx.String"
+	const strType = "jsontext.KindString"
 	switch {
 	case typeID == typeIDBoolean:
-		return "jx.Bool"
+		return "jsontext.KindTrue"
 	case typeID == typeIDInteger, typeID == typeIDNumber:
 		if s := ft.Schema; s != nil && s.Type == jsonschema.String {
 			// TODO(tdakkota): properly figure out JSON type.
 			return strType
 		}
-		return "jx.Number"
+		return "jsontext.KindNumber"
 	case typeID == typeIDString:
 		return strType
 	case typeID == typeIDNull:
-		return "jx.Null"
+		return "jsontext.KindNull"
 	case typeID == typeIDObject:
-		return "jx.Object"
+		return "jsontext.KindBeginObject"
 	case strings.HasPrefix(typeID, "array["):
-		return jxTypeArray
+		return jsonKindArray
 	case strings.HasPrefix(typeID, "map["):
-		return "jx.Object"
+		return "jsontext.KindBeginObject"
 	case strings.HasPrefix(typeID, "enum_"):
 		// Enums serialize as strings in JSON
 		return strType
@@ -77,9 +77,9 @@ func jxTypeForFieldType(ft *ir.Type) string {
 }
 
 // getArrayElementTypeInfo extracts element type information from an array type ID.
-// Returns the element type ID and its corresponding jx.Type.
+// Returns the element type ID and its corresponding jsontext.Kind.
 // For non-array types, returns empty strings.
-func getArrayElementTypeInfo(t *ir.Type) (elementTypeID, elementJxType string) {
+func getArrayElementTypeInfo(t *ir.Type) (elementTypeID, elementKind string) {
 	typeID := getFieldTypeID(t)
 	if !strings.HasPrefix(typeID, "array[") || t.Item == nil {
 		return "", ""
@@ -89,10 +89,10 @@ func getArrayElementTypeInfo(t *ir.Type) (elementTypeID, elementJxType string) {
 	elementTypeID = strings.TrimPrefix(typeID, "array[")
 	elementTypeID = strings.TrimSuffix(elementTypeID, "]")
 
-	// Get the jx.Type for the element
-	elementJxType = jxTypeForFieldType(t.Item)
+	// Get the jsontext.Kind for the element
+	elementKind = jsonKindForFieldType(t.Item)
 
-	return elementTypeID, elementJxType
+	return elementTypeID, elementKind
 }
 
 // getFieldTypeID returns a type identifier for discrimination purposes.
@@ -390,31 +390,31 @@ func (g *schemaGen) handleExplicitDiscriminator(sum *ir.Type, schema *jsonschema
 
 	// Validate: Check if discriminator field uses value-based discrimination
 	// Collect the discriminator field type from each variant
-	discriminatorFieldTypes := make(map[string]string) // variant name -> jxType
+	discriminatorFieldTypes := make(map[string]string) // variant name -> jsonKind
 	for _, mapping := range sum.SumSpec.Mapping {
 		variant := mapping.Type
 		// Find the discriminator field in this variant
 		for _, f := range variant.JSON().Fields() {
 			if f.Tag.JSON == propName {
-				jxType := jxTypeForFieldType(f.Type)
-				discriminatorFieldTypes[variant.Name] = jxType
+				jsonKind := jsonKindForFieldType(f.Type)
+				discriminatorFieldTypes[variant.Name] = jsonKind
 				break
 			}
 		}
 	}
 
-	// Check if all discriminator fields have the same empty jxType (value-based discrimination)
+	// Check if all discriminator fields have the same empty jsonKind (value-based discrimination)
 	if len(discriminatorFieldTypes) > 1 {
-		firstJxType := ""
+		firstKind := ""
 		allSameAndEmpty := true
-		for _, jxType := range discriminatorFieldTypes {
-			if firstJxType == "" {
-				firstJxType = jxType
-			} else if jxType != firstJxType {
+		for _, jsonKind := range discriminatorFieldTypes {
+			if firstKind == "" {
+				firstKind = jsonKind
+			} else if jsonKind != firstKind {
 				allSameAndEmpty = false
 				break
 			}
-			if jxType != "" {
+			if jsonKind != "" {
 				allSameAndEmpty = false
 			}
 		}
@@ -576,25 +576,25 @@ func (g *schemaGen) oneOf(name string, schema *jsonschema.Schema, side bool) (*i
 			for _, variant := range variants {
 				for _, f := range variant.JSON().Fields() {
 					if f.Tag.JSON == propName {
-						jxType := jxTypeForFieldType(f.Type)
-						discriminatorFieldTypes[variant.Name] = jxType
+						jsonKind := jsonKindForFieldType(f.Type)
+						discriminatorFieldTypes[variant.Name] = jsonKind
 						break
 					}
 				}
 			}
 
-			// Check if all discriminator fields have same empty jxType (value-based)
+			// Check if all discriminator fields have same empty jsonKind (value-based)
 			if len(discriminatorFieldTypes) > 1 {
-				firstJxType := ""
+				firstKind := ""
 				allSameAndEmpty := true
-				for _, jxType := range discriminatorFieldTypes {
-					if firstJxType == "" {
-						firstJxType = jxType
-					} else if jxType != firstJxType {
+				for _, jsonKind := range discriminatorFieldTypes {
+					if firstKind == "" {
+						firstKind = jsonKind
+					} else if jsonKind != firstKind {
 						allSameAndEmpty = false
 						break
 					}
-					if jxType != "" {
+					if jsonKind != "" {
 						allSameAndEmpty = false
 					}
 				}
@@ -919,10 +919,10 @@ func (g *schemaGen) oneOf(name string, schema *jsonschema.Schema, side bool) (*i
 					s.SumSpec.Unique = append(s.SumSpec.Unique, f)
 				}
 
-				// Store expected jx.Type for runtime type checking
-				jxType := jxTypeForFieldType(f.Type)
-				if jxType != "" {
-					s.SumSpec.UniqueFieldTypes[sig.name] = jxType
+				// Store expected jsontext.Kind for runtime type checking
+				jsonKind := jsonKindForFieldType(f.Type)
+				if jsonKind != "" {
+					s.SumSpec.UniqueFieldTypes[sig.name] = jsonKind
 				}
 
 				// Check if field is nullable (can be null in JSON)
@@ -933,16 +933,16 @@ func (g *schemaGen) oneOf(name string, schema *jsonschema.Schema, side bool) (*i
 					(f.Type.IsPointer() && f.Type.NilSemantic.Null())
 
 				// Get array element type info for array element discrimination
-				elemTypeID, elemJxType := getArrayElementTypeInfo(f.Type)
+				elemTypeID, elementKind := getArrayElementTypeInfo(f.Type)
 
 				// Add to UniqueFields map for template iteration
-				// Include entries even when jxType is empty (simple field-name discrimination)
+				// Include entries even when jsonKind is empty (simple field-name discrimination)
 				sum.SumSpec.UniqueFields[f.Tag.JSON] = append(sum.SumSpec.UniqueFields[f.Tag.JSON], ir.UniqueFieldVariant{
 					VariantName:        s.Name,
 					VariantType:        s.Name + sum.Name,
-					FieldType:          jxType,     // Empty string means no runtime type check needed
+					FieldType:          jsonKind,   // Empty string means no runtime type check needed
 					Nullable:           isNullable, // true if field accepts null values
-					ArrayElementType:   elemJxType,
+					ArrayElementType:   elementKind,
 					ArrayElementTypeID: elemTypeID,
 				})
 			}
@@ -1081,8 +1081,8 @@ func (g *schemaGen) oneOf(name string, schema *jsonschema.Schema, side bool) (*i
 		}, nil
 	}
 
-	// Validate that we can actually discriminate variants after jxType deduplication
-	// This catches cases like arrays with different element types that both map to jx.Array
+	// Validate that we can actually discriminate variants after jsonKind deduplication
+	// This catches cases like arrays with different element types that both have the same JSON array kind
 	//
 	// We need to find at least one field that can discriminate all variants.
 	// If a field has overlapping enum values, we skip it and try other fields.
@@ -1102,16 +1102,16 @@ func (g *schemaGen) oneOf(name string, schema *jsonschema.Schema, side bool) (*i
 			continue // Single variant, no need to discriminate
 		}
 
-		// Count unique jxTypes for this field
-		uniqueJxTypes := make(map[string]bool)
+		// Count unique jsonKinds for this field
+		uniqueKinds := make(map[string]bool)
 		for _, fv := range fieldVariants {
 			if fv.FieldType != "" {
-				uniqueJxTypes[fv.FieldType] = true
+				uniqueKinds[fv.FieldType] = true
 			}
 		}
 
-		// If all variants have the same jxType (or empty), try value-based or array element discrimination
-		if len(uniqueJxTypes) <= 1 {
+		// If all variants have the same jsonKind (or empty), try value-based or array element discrimination
+		if len(uniqueKinds) <= 1 {
 			// Try value-based discrimination (enum values)
 			canUse, discriminator, err := canUseValueDiscrimination(fieldName, fieldVariants)
 			if err != nil {
@@ -1155,7 +1155,7 @@ func (g *schemaGen) oneOf(name string, schema *jsonschema.Schema, side bool) (*i
 			allArrays := true
 			uniqueArrayElemTypes := make(map[string]bool)
 			for _, fv := range fieldVariants {
-				if fv.FieldType != jxTypeArray {
+				if fv.FieldType != jsonKindArray {
 					allArrays = false
 					break
 				}
@@ -1240,6 +1240,7 @@ func (g *schemaGen) oneOf(name string, schema *jsonschema.Schema, side bool) (*i
 		// Use the first undiscriminable field for the error message
 		f := undiscriminableFields[0]
 		return nil, errors.Wrapf(
+			// The name is part of the generator.ignore_not_implemented configuration.
 			&ErrNotImplemented{Name: "type-based discrimination with same jxType"},
 			"field %q cannot discriminate variants (%s): %v",
 			f.fieldName,
