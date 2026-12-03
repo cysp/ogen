@@ -1,0 +1,4 @@
+generator:
+  go_version: '1.27'
+  features:
+    disable: [ogen/otel]
